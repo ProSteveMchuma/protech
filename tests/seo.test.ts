@@ -12,3 +12,19 @@ test("product titles are tidy for search results", () => {
 test("product slugs are unique", () => {
   assert.equal(new Set(products.map((product) => product.slug)).size, products.length);
 });
+
+test("every town page features real products and a unique slug", async () => {
+  const { towns } = await import("../lib/printshop/towns.ts");
+  const { productBySlug } = await import("../lib/printshop/catalog.ts");
+  assert.equal(new Set(towns.map((town) => town.slug)).size, towns.length);
+  for (const town of towns) {
+    assert.ok(town.featured.length >= 4, `${town.slug} needs at least 4 featured products`);
+    for (const slug of town.featured) assert.ok(productBySlug(slug), `${town.slug} features unknown product ${slug}`);
+  }
+});
+
+test("town delivery lines use the published fees", async () => {
+  const { townDeliveryLine } = await import("../lib/printshop/towns.ts");
+  assert.match(townDeliveryLine({ slug: "nairobi" }), /KES 400/);
+  assert.match(townDeliveryLine({ slug: "mombasa" }), /KES 850/);
+});

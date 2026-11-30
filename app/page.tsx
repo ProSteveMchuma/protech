@@ -45,7 +45,7 @@ export default function HomePage() {
             <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/35 to-transparent" />
             <div className="absolute inset-0 flex max-w-2xl flex-col justify-center px-5 pb-8 text-white sm:px-10 md:px-16">
               <span className="mb-4 w-fit rounded-lg bg-[#ff0030] px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.2em]">Nairobi press</span>
-              <h1 className="font-display text-4xl font-medium leading-[0.95] tracking-tight sm:text-6xl">Print, made to order.</h1>
+              <h1 className="font-display text-4xl font-medium leading-[0.95] tracking-tight sm:text-6xl">Online printing in Kenya, made to order.</h1>
               <p className="mt-4 max-w-sm text-sm font-medium leading-relaxed text-white/80 sm:text-lg">Business cards, banners, T-shirts and packaging, printed in Nairobi and delivered across Kenya. The price is on the product. You pay by M-Pesa.</p>
               <Link href="/shop" className="mt-6 inline-flex h-12 w-fit items-center gap-2 rounded-2xl bg-white px-8 text-xs font-black uppercase tracking-widest text-neutral-950">
                 Shop now <span aria-hidden="true">→</span>
