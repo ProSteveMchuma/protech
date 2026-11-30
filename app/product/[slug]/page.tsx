@@ -7,7 +7,7 @@ import { groupBySlug, productBySlug, products, productsInGroup } from "@/lib/pri
 import { describe } from "@/lib/printshop/content";
 import { productImage } from "@/lib/printshop/images";
 import { JsonLd } from "@/components/JsonLd";
-import { breadcrumbJsonLd, productJsonLd, productSeoDescription, productSeoTitle } from "@/lib/seo";
+import { breadcrumbJsonLd, faqJsonLd, productFaqs, productJsonLd, productSeoDescription, productSeoTitle } from "@/lib/seo";
 import { FREE_DELIVERY_FROM_KES, formatKes, NAIROBI_DELIVERY_KES, OUTSIDE_NAIROBI_DELIVERY_KES, shelfOffer, shelfPriceLabel } from "@/lib/printshop/pricing";
 import { pickup } from "@/lib/config";
 import { whatsappDisplay, whatsappHref } from "@/lib/whatsapp";
@@ -44,6 +44,7 @@ export default async function ProductPage({ params, searchParams }: { params: Pr
   const shelfLabel = shelfPriceLabel(product);
   const priceLine = offer ? `${shelfLabel.price} ${shelfLabel.detail}` : "Quoted per specification";
   const details = describe(product);
+  const faqs = productFaqs(product);
   const structuredData = [
     productJsonLd(product, details),
     breadcrumbJsonLd([
@@ -52,6 +53,7 @@ export default async function ProductPage({ params, searchParams }: { params: Pr
       ...(group ? [{ name: group.label, path: `/category/${group.slug}` }] : []),
       { name: product.title, path: `/product/${product.slug}` },
     ]),
+    faqJsonLd(faqs),
   ];
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 pb-24 sm:px-6 lg:py-10">
@@ -77,6 +79,18 @@ export default async function ProductPage({ params, searchParams }: { params: Pr
       <section className="mt-12 max-w-3xl">
         <h2 className="font-display text-2xl font-medium">Details</h2>
         <p className="mt-3 leading-7 text-neutral-600">{details}</p>
+      </section>
+      <section className="mt-10 max-w-3xl" aria-labelledby="product-faqs">
+        <h2 id="product-faqs" className="font-display text-2xl font-medium">Common questions</h2>
+        <dl className="mt-4 divide-y divide-neutral-100">
+          {faqs.map((item) => (
+            <div key={item.q} className="py-4">
+              <dt className="font-semibold text-neutral-950">{item.q}</dt>
+              <dd className="mt-1 leading-7 text-neutral-600">{item.a}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-2 text-sm text-neutral-600">Ordering from outside Nairobi? See <Link href="/printing" className="font-semibold text-neutral-950 underline decoration-red-200 underline-offset-2">delivery by town</Link>.</p>
       </section>
       {related.length > 0 && (
         <section className="mt-16">

@@ -2,6 +2,7 @@ import { business, pickup } from "./config.ts";
 import { groupBySlug, products, type CatalogProduct, type ShopGroupSlug } from "./printshop/catalog.ts";
 import { faqs } from "./printshop/content.ts";
 import { absoluteImage, groupImage, productImage } from "./printshop/images.ts";
+import { towns } from "./printshop/towns.ts";
 import { FREE_DELIVERY_FROM_KES, formatKes, NAIROBI_DELIVERY_KES, OUTSIDE_NAIROBI_DELIVERY_KES, shelfOffer } from "./printshop/pricing.ts";
 import { whatsappNumber } from "./whatsapp.ts";
 
@@ -50,7 +51,7 @@ export const localBusinessJsonLd = {
     addressRegion: "Nairobi",
     addressCountry: "KE",
   },
-  areaServed: { "@type": "Country", name: "Kenya" },
+  areaServed: [{ "@type": "Country", name: "Kenya" }, ...towns.map((town) => ({ "@type": "City", name: town.name }))],
   openingHoursSpecification: [
     { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "18:00" },
     { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "09:00", closes: "16:00" },
@@ -136,6 +137,27 @@ export function shopFaqs() {
       .replace("KES 850", formatKes(OUTSIDE_NAIROBI_DELIVERY_KES))
       .replace("KES 10,000", formatKes(FREE_DELIVERY_FROM_KES)),
   }));
+}
+
+// Short product-specific answers, shown on the product page and marked up as FAQPage.
+export function productFaqs(product: CatalogProduct) {
+  const offer = shelfOffer(product);
+  return [
+    {
+      q: `How much does ${product.title} cost in Kenya?`,
+      a: offer
+        ? `${product.title} starts from ${formatKes(offer.totalKes)}${offer.quantity > 1 ? ` for ${offer.quantity.toLocaleString("en-KE")} pcs` : " each"}. The price updates as you change size, finish and quantity, and you see the total before you pay.`
+        : `${product.title} is priced per specification. Send the size, quantity and deadline and we reply with a fixed quote.`,
+    },
+    {
+      q: `How long does ${product.title} take?`,
+      a: "Standard production is 3 business days after you approve the proof. Delivery then takes 2 to 3 business days outside Nairobi.",
+    },
+    {
+      q: `Do you deliver ${product.title} outside Nairobi?`,
+      a: `Yes, to all 47 counties. Delivery is ${formatKes(NAIROBI_DELIVERY_KES)} in Nairobi and ${formatKes(OUTSIDE_NAIROBI_DELIVERY_KES)} elsewhere, free on orders over ${formatKes(FREE_DELIVERY_FROM_KES)}. You can also collect free at ${pickup.address}.`,
+    },
+  ];
 }
 
 export function faqJsonLd(items: { q: string; a: string }[]) {

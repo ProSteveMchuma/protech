@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { business, pickup } from "@/lib/config";
 import { shopGroups } from "@/lib/printshop/catalog";
+import { towns } from "@/lib/printshop/towns";
 import { whatsappDisplay, whatsappHref } from "@/lib/whatsapp";
 
 export function StoreFooter() {
@@ -50,6 +51,15 @@ export function StoreFooter() {
           <Link href="/terms" className="hover:text-white">Print terms</Link>
           <span className="mx-2">·</span>
           <Link href="/about" className="hover:text-white">About</Link>
+        </p>
+        <p className="mx-auto mt-4 max-w-3xl leading-6">
+          <Link href="/printing" className="hover:text-white">Printing delivered to</Link>:{" "}
+          {towns.map((town, index) => (
+            <span key={town.slug}>
+              {index > 0 && " · "}
+              <Link href={`/printing/${town.slug}`} className="hover:text-white">{town.name}</Link>
+            </span>
+          ))}
         </p>
       </div>
     </footer>
