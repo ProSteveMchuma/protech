@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
 import { ProductCard } from "@/components/store/ProductCard";
 import { business, pickup } from "@/lib/config";
 import { productBySlug, shopGroups } from "@/lib/printshop/catalog";
 import { groupImage } from "@/lib/printshop/images";
 import { formatKes, FREE_DELIVERY_FROM_KES, NAIROBI_DELIVERY_KES, OUTSIDE_NAIROBI_DELIVERY_KES, turnaroundChoices } from "@/lib/printshop/pricing";
+import { solutions } from "@/lib/printshop/solutions";
+import { towns } from "@/lib/printshop/towns";
+import { faqJsonLd, shopFaqs } from "@/lib/seo";
 import { whatsappDisplay, whatsappHref } from "@/lib/whatsapp";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -34,9 +38,13 @@ const tiles = [
   { href: "/category/apparel", label: "Apparel", hint: "T-shirts, hoodies, jackets" },
 ];
 
+const linkClass = "font-semibold text-neutral-950 underline decoration-red-200 underline-offset-2 hover:text-[#ff0030]";
+
 export default function HomePage() {
+  const faqs = shopFaqs();
   return (
     <div>
+      <JsonLd data={faqJsonLd(faqs)} />
       <section className="bg-white py-3 sm:py-6">
         <div className="mx-auto max-w-7xl px-4 sm:px-8 lg:px-12">
           <p className="mb-3 text-[10px] font-black uppercase tracking-[0.2em] text-[#ff0030]">ProPrint · Online printing in Nairobi</p>
@@ -131,6 +139,45 @@ export default function HomePage() {
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-4">
               {featured.map((product) => <ProductCard key={product.slug} product={product} />)}
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-neutral-100 bg-[#fffafa]" aria-labelledby="services-heading">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-8 lg:grid-cols-2 lg:px-12">
+          <div>
+            <h2 id="services-heading" className="font-display text-3xl font-medium tracking-tight">Printing and branding services in Kenya</h2>
+            <p className="mt-4 leading-7 text-neutral-600">
+              ProPrint is an online print shop run by {business.name}, printing in Nairobi since 2018 and delivering to all 47 counties. Order <Link href="/category/business-cards" className={linkClass}>business card printing</Link>, <Link href="/category/flyers-posters" className={linkClass}>flyers and posters</Link>, <Link href="/category/banners" className={linkClass}>roll-up banners</Link>, <Link href="/category/apparel" className={linkClass}>T-shirt printing</Link>, <Link href="/category/mugs-promo" className={linkClass}>branded mugs and corporate gifts</Link>, <Link href="/category/stickers-signage" className={linkClass}>stickers and car branding</Link> and <Link href="/category/stationery" className={linkClass}>letterheads and receipt books</Link>, with the price shown before you pay.
+            </p>
+            <p className="mt-4 leading-7 text-neutral-600">
+              Organisations use us for {solutions.map((solution, index) => (
+                <span key={solution.slug}>
+                  {index > 0 && (index === solutions.length - 1 ? " and " : ", ")}
+                  <Link href={`/solutions/${solution.slug}`} className={linkClass}>{solution.nav.toLowerCase()}</Link>
+                </span>
+              ))}.
+            </p>
+            <p className="mt-4 leading-7 text-neutral-600">
+              We deliver to {towns.map((town, index) => (
+                <span key={town.slug}>
+                  {index > 0 && (index === towns.length - 1 ? " and " : ", ")}
+                  <Link href={`/printing/${town.slug}`} className={linkClass}>{town.name}</Link>
+                </span>
+              ))}, and every other county.
+            </p>
+          </div>
+          <div>
+            <h2 className="font-display text-3xl font-medium tracking-tight">Common questions</h2>
+            <dl className="mt-4 divide-y divide-neutral-100">
+              {faqs.slice(0, 5).map((item) => (
+                <div key={item.q} className="py-4">
+                  <dt className="font-semibold text-neutral-950">{item.q}</dt>
+                  <dd className="mt-1 text-sm leading-6 text-neutral-600">{item.a}</dd>
+                </div>
+              ))}
+            </dl>
+            <Link href="/print-on-demand" className="mt-2 inline-flex text-xs font-black uppercase tracking-widest text-[#ff0030]">How ordering works</Link>
           </div>
         </div>
       </section>

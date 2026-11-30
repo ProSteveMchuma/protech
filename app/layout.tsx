@@ -12,9 +12,9 @@ const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta",
 const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
 
-const shopDescription = "Order business cards, flyers, banners, branded apparel and packaging online. Printed in Nairobi, paid by M-Pesa, delivered across Kenya or collected at Karen.";
+const shopDescription = "Online printing and branding in Kenya: business cards, flyers, roll-up banners, branded T-shirts, corporate gifts and AGM kits. Ready in about 3 days, pay by M-Pesa, delivered to all 47 counties.";
 
-const homeTitle = "ProPrint — Online Printing in Nairobi, Kenya";
+const homeTitle = "Online Printing and Branding in Nairobi, Kenya | ProPrint";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
