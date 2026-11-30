@@ -50,13 +50,13 @@ test("banners, shirts and books price from their own rules", () => {
   const shirtSpec = defaultSpec(shirt);
   const bookSpec = defaultSpec(book);
   assert.ok(bannerSpec && shirtSpec && bookSpec);
-  assert.equal(quoteProduct(banner, { ...bannerSpec, width: 2, height: 1, quantity: 1 })?.totalKes, 2400);
-  assert.equal(quoteProduct(banner, { ...bannerSpec, width: 1, height: 1, quantity: 1, options: { Finishing: "Add Eyelets/Grommets" } })?.totalKes, 1300);
-  assert.equal(quoteProduct(banner, { ...bannerSpec, width: 2, height: 1, quantity: 1, turnaround: "rush" })?.totalKes, 2400);
+  assert.equal(quoteProduct(banner, { ...bannerSpec, width: 2, height: 1, quantity: 1 })?.totalKes, 1700);
+  assert.equal(quoteProduct(banner, { ...bannerSpec, width: 1, height: 1, quantity: 1, options: { Finishing: "Add Eyelets/Grommets" } })?.totalKes, 950);
+  assert.equal(quoteProduct(banner, { ...bannerSpec, width: 2, height: 1, quantity: 1, turnaround: "rush" })?.totalKes, 1700);
   assert.equal(allowsRush("banner-printing", { group: bannerSpec.group }), false);
   const cardSpec = defaultSpec(productBySlug("business-cards-printing")!);
   assert.equal(allowsRush("business-cards-printing", cardSpec!), true);
-  assert.equal(quoteProduct(shirt, { ...shirtSpec, group: "Round Neck", quantity: 10 })?.totalKes, 9500);
+  assert.equal(quoteProduct(shirt, { ...shirtSpec, group: "Round Neck", quantity: 10 })?.totalKes, 7000);
   assert.equal(quoteProduct(book, { ...bookSpec, size: "A5 Size", quantity: 1, pages: 100, color: "color" })?.totalKes, 470);
   const spot = productBySlug("spot-uv-business-cards");
   assert.ok(spot);
@@ -111,4 +111,22 @@ test("package products exist in the catalogue", () => {
     "nametags",
   ];
   assert.equal(slugs.filter((slug) => productBySlug(slug)).length, slugs.length);
+});
+
+test("shelf prices match the 2027 catalogue", () => {
+  const expected: Record<string, number> = {
+    "roll-up-banner-printing": 6000,
+    "branded-t-shirt": 850,
+    "letterheads-printing": 1500,
+    "popup-banner-printing": 15000,
+    "telescopic-banners-printing": 11000,
+    "nametags": 180,
+    "branded-caps": 400,
+    "branded-2027-diary": 1150,
+  };
+  for (const [slug, kes] of Object.entries(expected)) {
+    const product = productBySlug(slug);
+    assert.ok(product, slug);
+    assert.equal(shelfKes(product), kes, slug);
+  }
 });

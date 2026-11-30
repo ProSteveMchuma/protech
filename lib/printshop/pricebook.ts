@@ -114,40 +114,40 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 1,
     "maxQty": 20,
     "step": 1,
-    "unitKes": 4500
+    "unitKes": 5000
   },
   "roll-up-banner-printing": {
     "minQty": 1,
     "maxQty": 10,
     "step": 1,
-    "unitKes": 8500,
+    "unitKes": 6000,
     "groups": [
       {
         "label": "NarrowBase",
         "tiers": [
           {
             "qty": 1,
-            "total": 8500
+            "total": 6000
           },
           {
             "qty": 2,
-            "total": 16500
+            "total": 11650
           },
           {
             "qty": 3,
-            "total": 17900
+            "total": 12650
           },
           {
             "qty": 4,
-            "total": 23200
+            "total": 16400
           },
           {
             "qty": 5,
-            "total": 28000
+            "total": 19750
           },
           {
             "qty": 10,
-            "total": 54000
+            "total": 38100
           }
         ]
       },
@@ -156,27 +156,27 @@ export const priceBooks: Record<string, PriceEntry> = {
         "tiers": [
           {
             "qty": 1,
-            "total": 10500
+            "total": 8000
           },
           {
             "qty": 2,
-            "total": 20000
+            "total": 15250
           },
           {
             "qty": 3,
-            "total": 28500
+            "total": 21700
           },
           {
             "qty": 4,
-            "total": 36000
+            "total": 27450
           },
           {
             "qty": 5,
-            "total": 43500
+            "total": 33150
           },
           {
             "qty": 10,
-            "total": 85000
+            "total": 64750
           }
         ]
       }
@@ -293,34 +293,34 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 1,
     "maxQty": 5000,
     "step": 1,
-    "unitKes": 796,
+    "unitKes": 950,
     "variations": [
       {
-        "price": 6466,
+        "price": 7700,
         "attrs": {
           "Size": "A1 Size"
         }
       },
       {
-        "price": 4177,
+        "price": 5000,
         "attrs": {
           "Size": "A2 Size"
         }
       },
       {
-        "price": 2189,
+        "price": 2600,
         "attrs": {
           "Size": "A3 Size"
         }
       },
       {
-        "price": 1193,
+        "price": 1400,
         "attrs": {
           "Size": "A4 Size"
         }
       },
       {
-        "price": 796,
+        "price": 950,
         "attrs": {
           "Size": "A5 Size"
         }
@@ -358,54 +358,54 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 1,
     "maxQty": 300,
     "step": 1,
-    "unitKes": 1000,
+    "unitKes": 740,
     "groups": [
       {
         "label": "Round Neck",
         "tiers": [
           {
             "qty": 1,
-            "total": 1150
+            "total": 850
           },
           {
             "qty": 2,
-            "total": 2200
+            "total": 1650
           },
           {
             "qty": 3,
-            "total": 3150
+            "total": 2350
           },
           {
             "qty": 4,
-            "total": 4100
+            "total": 3050
           },
           {
             "qty": 5,
-            "total": 5000
+            "total": 3700
           },
           {
             "qty": 10,
-            "total": 9500
+            "total": 7000
           },
           {
             "qty": 20,
-            "total": 18000
+            "total": 13300
           },
           {
             "qty": 50,
-            "total": 43500
+            "total": 32150
           },
           {
             "qty": 100,
-            "total": 85000
+            "total": 62850
           },
           {
             "qty": 200,
-            "total": 164000
+            "total": 121200
           },
           {
             "qty": 300,
-            "total": 240000
+            "total": 177400
           }
         ]
       },
@@ -414,35 +414,35 @@ export const priceBooks: Record<string, PriceEntry> = {
         "tiers": [
           {
             "qty": 1,
-            "total": 1250
+            "total": 925
           },
           {
             "qty": 2,
-            "total": 2400
+            "total": 1750
           },
           {
             "qty": 3,
-            "total": 3450
+            "total": 2550
           },
           {
             "qty": 4,
-            "total": 4400
+            "total": 3250
           },
           {
             "qty": 5,
-            "total": 5250
+            "total": 3900
           },
           {
             "qty": 10,
-            "total": 10000
+            "total": 7400
           },
           {
             "qty": 20,
-            "total": 19000
+            "total": 14050
           },
           {
             "qty": 50,
-            "total": 43500
+            "total": 32150
           }
         ]
       },
@@ -451,39 +451,39 @@ export const priceBooks: Record<string, PriceEntry> = {
         "tiers": [
           {
             "qty": 1,
-            "total": 1400
+            "total": 1050
           },
           {
             "qty": 2,
-            "total": 2700
+            "total": 2000
           },
           {
             "qty": 3,
-            "total": 3900
+            "total": 2900
           },
           {
             "qty": 4,
-            "total": 5000
+            "total": 3700
           },
           {
             "qty": 5,
-            "total": 6000
+            "total": 4450
           },
           {
             "qty": 10,
-            "total": 11500
+            "total": 8500
           },
           {
             "qty": 20,
-            "total": 23000
+            "total": 17000
           },
           {
             "qty": 50,
-            "total": 55000
+            "total": 40650
           },
           {
             "qty": 100,
-            "total": 105000
+            "total": 77600
           }
         ]
       }
@@ -531,7 +531,7 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 1,
     "maxQty": 500,
     "step": 1,
-    "unitKes": 250
+    "unitKes": 300
   },
   "certificates-printing": {
     "minQty": 1,
@@ -583,10 +583,10 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 1,
     "maxQty": 100,
     "step": 1,
-    "unitKes": 5500,
+    "unitKes": 5200,
     "variations": [
       {
-        "price": 5500,
+        "price": 5200,
         "attrs": {
           "Material": "Banner"
         }
@@ -597,87 +597,87 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 1,
     "maxQty": 50,
     "step": 1,
-    "unitKes": 1600,
+    "unitKes": 1550,
     "variations": [
       {
-        "price": 1600,
+        "price": 1550,
         "attrs": {
           "Size": "A4 Size",
           "Frame Colour": "Black"
         }
       },
       {
-        "price": 1600,
+        "price": 1550,
         "attrs": {
           "Size": "A4 Size",
           "Frame Colour": "White"
         }
       },
       {
-        "price": 1600,
+        "price": 1550,
         "attrs": {
           "Size": "A4 Size",
           "Frame Colour": "Gold"
         }
       },
       {
-        "price": 2500,
+        "price": 2400,
         "attrs": {
           "Size": "A3 Size",
           "Frame Colour": "Black"
         }
       },
       {
-        "price": 2500,
+        "price": 2400,
         "attrs": {
           "Size": "A3 Size",
           "Frame Colour": "White"
         }
       },
       {
-        "price": 2500,
+        "price": 2400,
         "attrs": {
           "Size": "A3 Size",
           "Frame Colour": "Gold"
         }
       },
       {
-        "price": 4200,
+        "price": 4050,
         "attrs": {
           "Size": "A2 Size",
           "Frame Colour": "Black"
         }
       },
       {
-        "price": 4200,
+        "price": 4050,
         "attrs": {
           "Size": "A2 Size",
           "Frame Colour": "White"
         }
       },
       {
-        "price": 4200,
+        "price": 4050,
         "attrs": {
           "Size": "A2 Size",
           "Frame Colour": "Gold"
         }
       },
       {
-        "price": 5500,
+        "price": 5350,
         "attrs": {
           "Size": "A1 Size",
           "Frame Colour": "Black"
         }
       },
       {
-        "price": 5500,
+        "price": 5350,
         "attrs": {
           "Size": "A1 Size",
           "Frame Colour": "White"
         }
       },
       {
-        "price": 5500,
+        "price": 5350,
         "attrs": {
           "Size": "A1 Size",
           "Frame Colour": "Gold"
@@ -689,10 +689,10 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 1,
     "maxQty": 20,
     "step": 1,
-    "unitKes": 1200,
+    "unitKes": 850,
     "size": {
       "unit": "m",
-      "rate": 1200,
+      "rate": 850,
       "minW": 1,
       "maxW": 30,
       "minH": 1,
@@ -725,42 +725,42 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 50,
     "maxQty": 3000,
     "step": 1,
-    "unitKes": 20,
+    "unitKes": 22,
     "groups": [
       {
         "label": "Size: A4 Size, Printing Side: Single-Sided",
         "tiers": [
           {
             "qty": 50,
-            "total": 1750
+            "total": 1950
           },
           {
             "qty": 100,
-            "total": 3200
+            "total": 3500
           },
           {
             "qty": 200,
-            "total": 6000
+            "total": 6600
           },
           {
             "qty": 400,
-            "total": 11200
+            "total": 12300
           },
           {
             "qty": 500,
-            "total": 13500
+            "total": 14850
           },
           {
             "qty": 1000,
-            "total": 26000
+            "total": 28600
           },
           {
             "qty": 2000,
-            "total": 44000
+            "total": 48400
           },
           {
             "qty": 3000,
-            "total": 54000
+            "total": 59400
           }
         ]
       },
@@ -769,35 +769,35 @@ export const priceBooks: Record<string, PriceEntry> = {
         "tiers": [
           {
             "qty": 50,
-            "total": 2250
+            "total": 2500
           },
           {
             "qty": 100,
-            "total": 4200
+            "total": 4600
           },
           {
             "qty": 200,
-            "total": 8000
+            "total": 8800
           },
           {
             "qty": 400,
-            "total": 15200
+            "total": 16700
           },
           {
             "qty": 500,
-            "total": 17500
+            "total": 19250
           },
           {
             "qty": 1000,
-            "total": 30000
+            "total": 33000
           },
           {
             "qty": 2000,
-            "total": 50000
+            "total": 55000
           },
           {
             "qty": 3000,
-            "total": 60000
+            "total": 66000
           }
         ]
       },
@@ -806,118 +806,7 @@ export const priceBooks: Record<string, PriceEntry> = {
         "tiers": [
           {
             "qty": 50,
-            "total": 1250
-          },
-          {
-            "qty": 100,
-            "total": 2200
-          },
-          {
-            "qty": 200,
-            "total": 4000
-          },
-          {
-            "qty": 400,
-            "total": 7200
-          },
-          {
-            "qty": 500,
-            "total": 8500
-          },
-          {
-            "qty": 1000,
-            "total": 15000
-          },
-          {
-            "qty": 2000,
-            "total": 28000
-          },
-          {
-            "qty": 3000,
-            "total": 39000
-          }
-        ]
-      },
-      {
-        "label": "Size: A5 Size, Printing Side: Double-Sided",
-        "tiers": [
-          {
-            "qty": 50,
-            "total": 1500
-          },
-          {
-            "qty": 100,
-            "total": 2800
-          },
-          {
-            "qty": 200,
-            "total": 5000
-          },
-          {
-            "qty": 400,
-            "total": 9200
-          },
-          {
-            "qty": 500,
-            "total": 11000
-          },
-          {
-            "qty": 1000,
-            "total": 20000
-          },
-          {
-            "qty": 2000,
-            "total": 36000
-          },
-          {
-            "qty": 3000,
-            "total": 48000
-          }
-        ]
-      },
-      {
-        "label": "Size: A6 Size, Printing Side: Single-Sided",
-        "tiers": [
-          {
-            "qty": 50,
-            "total": 1000
-          },
-          {
-            "qty": 100,
-            "total": 1800
-          },
-          {
-            "qty": 200,
-            "total": 3400
-          },
-          {
-            "qty": 400,
-            "total": 6000
-          },
-          {
-            "qty": 500,
-            "total": 7000
-          },
-          {
-            "qty": 1000,
-            "total": 12000
-          },
-          {
-            "qty": 2000,
-            "total": 20000
-          },
-          {
-            "qty": 3000,
-            "total": 24000
-          }
-        ]
-      },
-      {
-        "label": "Size: A6 Size, Printing Side: Double-Sided",
-        "tiers": [
-          {
-            "qty": 50,
-            "total": 1300
+            "total": 1400
           },
           {
             "qty": 100,
@@ -929,23 +818,134 @@ export const priceBooks: Record<string, PriceEntry> = {
           },
           {
             "qty": 400,
-            "total": 8000
+            "total": 7900
           },
           {
             "qty": 500,
-            "total": 9000
+            "total": 9350
           },
           {
             "qty": 1000,
-            "total": 14000
+            "total": 16500
           },
           {
             "qty": 2000,
-            "total": 24000
+            "total": 30800
           },
           {
             "qty": 3000,
-            "total": 27000
+            "total": 42900
+          }
+        ]
+      },
+      {
+        "label": "Size: A5 Size, Printing Side: Double-Sided",
+        "tiers": [
+          {
+            "qty": 50,
+            "total": 1650
+          },
+          {
+            "qty": 100,
+            "total": 3100
+          },
+          {
+            "qty": 200,
+            "total": 5500
+          },
+          {
+            "qty": 400,
+            "total": 10100
+          },
+          {
+            "qty": 500,
+            "total": 12100
+          },
+          {
+            "qty": 1000,
+            "total": 22000
+          },
+          {
+            "qty": 2000,
+            "total": 39600
+          },
+          {
+            "qty": 3000,
+            "total": 52800
+          }
+        ]
+      },
+      {
+        "label": "Size: A6 Size, Printing Side: Single-Sided",
+        "tiers": [
+          {
+            "qty": 50,
+            "total": 1100
+          },
+          {
+            "qty": 100,
+            "total": 2000
+          },
+          {
+            "qty": 200,
+            "total": 3750
+          },
+          {
+            "qty": 400,
+            "total": 6600
+          },
+          {
+            "qty": 500,
+            "total": 7700
+          },
+          {
+            "qty": 1000,
+            "total": 13200
+          },
+          {
+            "qty": 2000,
+            "total": 22000
+          },
+          {
+            "qty": 3000,
+            "total": 26400
+          }
+        ]
+      },
+      {
+        "label": "Size: A6 Size, Printing Side: Double-Sided",
+        "tiers": [
+          {
+            "qty": 50,
+            "total": 1450
+          },
+          {
+            "qty": 100,
+            "total": 2650
+          },
+          {
+            "qty": 200,
+            "total": 4850
+          },
+          {
+            "qty": 400,
+            "total": 8800
+          },
+          {
+            "qty": 500,
+            "total": 9900
+          },
+          {
+            "qty": 1000,
+            "total": 15400
+          },
+          {
+            "qty": 2000,
+            "total": 26400
+          },
+          {
+            "qty": 3000,
+            "total": 29700
           }
         ]
       }
@@ -1026,31 +1026,31 @@ export const priceBooks: Record<string, PriceEntry> = {
         "tiers": [
           {
             "qty": 1,
-            "total": 1200
+            "total": 800
           },
           {
             "qty": 2,
-            "total": 2300
+            "total": 1550
           },
           {
             "qty": 3,
-            "total": 3400
+            "total": 2250
           },
           {
             "qty": 4,
-            "total": 4500
+            "total": 3000
           },
           {
             "qty": 5,
-            "total": 5600
+            "total": 3750
           },
           {
             "qty": 10,
-            "total": 10500
+            "total": 7000
           },
           {
             "qty": 20,
-            "total": 19000
+            "total": 12650
           }
         ]
       },
@@ -1126,10 +1126,10 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 1,
     "maxQty": 20,
     "step": 1,
-    "unitKes": 1200,
+    "unitKes": 1000,
     "size": {
       "unit": "m",
-      "rate": 1200,
+      "rate": 1000,
       "minW": 1,
       "maxW": 20,
       "minH": 1,
@@ -1205,59 +1205,59 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 1,
     "maxQty": 5000,
     "step": 1,
-    "unitKes": 200,
+    "unitKes": 315,
     "book": {
       "perPage": false,
       "base": 0,
       "sizes": [
         {
           "name": "A5 Size Artpaper130gsm",
-          "bw": 20,
-          "color": 20
+          "bw": 32,
+          "color": 32
         },
         {
           "name": "A5 Size Artpaper150gsm",
-          "bw": 25,
-          "color": 25
+          "bw": 39,
+          "color": 39
         },
         {
           "name": "A4 Size Artpaper130gsm",
-          "bw": 25,
-          "color": 35
+          "bw": 39,
+          "color": 55
         },
         {
           "name": "A4 Size Artpaper150gsm",
-          "bw": 45,
-          "color": 45
+          "bw": 71,
+          "color": 71
         }
       ],
       "papers": [],
       "covers": [
         {
           "name": "Artcard 300gsm",
-          "price": 70
+          "price": 110
         },
         {
           "name": "Artcard 250gsm",
-          "price": 50
+          "price": 79
         },
         {
           "name": "Artpaper 200gsm",
-          "price": 50
+          "price": 79
         },
         {
           "name": "Artpaper 170gsm",
-          "price": 40
+          "price": 63
         }
       ],
       "bindings": [
         {
           "name": "Perfect Binding",
-          "price": 100
+          "price": 160
         },
         {
           "name": "Saddle Stitch(Staples)",
-          "price": 50
+          "price": 79
         }
       ],
       "discounts": [
@@ -1288,38 +1288,38 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 50,
     "maxQty": 2000,
     "step": 1,
-    "unitKes": 45,
+    "unitKes": 30,
     "groups": [
       {
         "label": "New Group",
         "tiers": [
           {
             "qty": 50,
-            "total": 2250
+            "total": 1500
           },
           {
             "qty": 100,
-            "total": 4000
+            "total": 2650
           },
           {
             "qty": 200,
-            "total": 7000
+            "total": 4650
           },
           {
             "qty": 400,
-            "total": 12000
+            "total": 8000
           },
           {
             "qty": 500,
-            "total": 14000
+            "total": 9350
           },
           {
             "qty": 1000,
-            "total": 25000
+            "total": 16650
           },
           {
             "qty": 2000,
-            "total": 40000
+            "total": 26650
           }
         ]
       }
@@ -1498,7 +1498,7 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 1,
     "maxQty": 20,
     "step": 1,
-    "unitKes": 8500
+    "unitKes": 7500
   },
   "brochure-stand": {
     "minQty": 1,
@@ -1517,32 +1517,32 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 1,
     "maxQty": 500,
     "step": 1,
-    "unitKes": 12500
+    "unitKes": 9000
   },
   "adjustable-backdrop-banner-printing": {
     "minQty": 1,
     "maxQty": 5000,
     "step": 1,
-    "unitKes": 27000
+    "unitKes": 26000
   },
   "funeral-programs-printing": {
     "minQty": 1,
     "maxQty": 5000,
     "step": 1,
-    "unitKes": 150,
+    "unitKes": 145,
     "book": {
       "perPage": false,
       "base": 0,
       "sizes": [
         {
           "name": "A4 Size",
-          "bw": 45,
-          "color": 45
+          "bw": 44,
+          "color": 44
         },
         {
           "name": "A5 Size",
-          "bw": 35,
-          "color": 35
+          "bw": 34,
+          "color": 34
         }
       ],
       "papers": [
@@ -1565,17 +1565,17 @@ export const priceBooks: Record<string, PriceEntry> = {
       "covers": [
         {
           "name": "Artpaper 200gsm",
-          "price": 60
+          "price": 58
         },
         {
           "name": "Artpaper 250gsm",
-          "price": 80
+          "price": 77
         }
       ],
       "bindings": [
         {
           "name": "Saddle Stitch(Staples)",
-          "price": 50
+          "price": 48
         }
       ],
       "discounts": [
@@ -1601,10 +1601,10 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 1,
     "maxQty": 5000,
     "step": 1,
-    "unitKes": 3600,
+    "unitKes": 2500,
     "size": {
       "unit": "m",
-      "rate": 3600,
+      "rate": 2500,
       "minW": 1,
       "maxW": 3,
       "minH": 1,
@@ -1635,10 +1635,10 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 1,
     "maxQty": 500,
     "step": 1,
-    "unitKes": 30,
+    "unitKes": 25,
     "variations": [
       {
-        "price": 70,
+        "price": 58,
         "attrs": {
           "Select Size": "A5 Size",
           "Paper": "Ivory Board 300gsm",
@@ -1646,7 +1646,7 @@ export const priceBooks: Record<string, PriceEntry> = {
         }
       },
       {
-        "price": 50,
+        "price": 42,
         "attrs": {
           "Select Size": "A5 Size",
           "Paper": "Artcard 300gsm",
@@ -1654,7 +1654,7 @@ export const priceBooks: Record<string, PriceEntry> = {
         }
       },
       {
-        "price": 40,
+        "price": 33,
         "attrs": {
           "Select Size": "A5 Size",
           "Paper": "Artcard 300gsm",
@@ -1662,7 +1662,7 @@ export const priceBooks: Record<string, PriceEntry> = {
         }
       },
       {
-        "price": 45,
+        "price": 38,
         "attrs": {
           "Select Size": "A5 Size",
           "Paper": "Artcard 300gsm",
@@ -1670,7 +1670,7 @@ export const priceBooks: Record<string, PriceEntry> = {
         }
       },
       {
-        "price": 35,
+        "price": 29,
         "attrs": {
           "Select Size": "A6 Size",
           "Paper": "Artcard 300gsm",
@@ -1678,7 +1678,7 @@ export const priceBooks: Record<string, PriceEntry> = {
         }
       },
       {
-        "price": 30,
+        "price": 25,
         "attrs": {
           "Select Size": "A6 Size",
           "Paper": "Artcard 300gsm",
@@ -1691,16 +1691,16 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 1,
     "maxQty": 5000,
     "step": 1,
-    "unitKes": 15418,
+    "unitKes": 11000,
     "variations": [
       {
-        "price": 16711,
+        "price": 11900,
         "attrs": {
           "Size": "4.5 Metres"
         }
       },
       {
-        "price": 15418,
+        "price": 11000,
         "attrs": {
           "Size": "3.5 Metres"
         }
@@ -1737,10 +1737,10 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 1,
     "maxQty": 1000,
     "step": 1,
-    "unitKes": 1260,
+    "unitKes": 1600,
     "size": {
       "unit": "in",
-      "rate": 35,
+      "rate": 44,
       "minW": 6,
       "maxW": 24,
       "minH": 6,
@@ -1751,50 +1751,50 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 1,
     "maxQty": 250,
     "step": 1,
-    "unitKes": 420,
+    "unitKes": 360,
     "groups": [
       {
         "label": "Type: Normal Mug",
         "tiers": [
           {
             "qty": 1,
-            "total": 490
+            "total": 420
           },
           {
             "qty": 2,
-            "total": 970
+            "total": 830
           },
           {
             "qty": 3,
-            "total": 1440
+            "total": 1250
           },
           {
             "qty": 4,
-            "total": 1900
+            "total": 1650
           },
           {
             "qty": 5,
-            "total": 2350
+            "total": 2000
           },
           {
             "qty": 10,
-            "total": 4500
+            "total": 3850
           },
           {
             "qty": 20,
-            "total": 8800
+            "total": 7550
           },
           {
             "qty": 50,
-            "total": 21000
+            "total": 18000
           },
           {
             "qty": 100,
-            "total": 40000
+            "total": 34300
           },
           {
             "qty": 250,
-            "total": 95000
+            "total": 81450
           }
         ]
       },
@@ -1803,31 +1803,31 @@ export const priceBooks: Record<string, PriceEntry> = {
         "tiers": [
           {
             "qty": 1,
-            "total": 750
+            "total": 645
           },
           {
             "qty": 2,
-            "total": 1460
+            "total": 1250
           },
           {
             "qty": 3,
-            "total": 2010
+            "total": 1700
           },
           {
             "qty": 4,
-            "total": 2600
+            "total": 2250
           },
           {
             "qty": 5,
-            "total": 3200
+            "total": 2750
           },
           {
             "qty": 10,
-            "total": 6300
+            "total": 5400
           },
           {
             "qty": 20,
-            "total": 12400
+            "total": 10650
           }
         ]
       },
@@ -1836,31 +1836,31 @@ export const priceBooks: Record<string, PriceEntry> = {
         "tiers": [
           {
             "qty": 1,
-            "total": 850
+            "total": 730
           },
           {
             "qty": 2,
-            "total": 1880
+            "total": 1600
           },
           {
             "qty": 3,
-            "total": 2490
+            "total": 2150
           },
           {
             "qty": 4,
-            "total": 3280
+            "total": 2800
           },
           {
             "qty": 5,
-            "total": 4050
+            "total": 3450
           },
           {
             "qty": 10,
-            "total": 8000
+            "total": 6850
           },
           {
             "qty": 20,
-            "total": 15800
+            "total": 13550
           }
         ]
       },
@@ -1869,43 +1869,43 @@ export const priceBooks: Record<string, PriceEntry> = {
         "tiers": [
           {
             "qty": 1,
-            "total": 520
+            "total": 445
           },
           {
             "qty": 2,
-            "total": 1020
+            "total": 875
           },
           {
             "qty": 3,
-            "total": 1500
+            "total": 1300
           },
           {
             "qty": 4,
-            "total": 1960
+            "total": 1700
           },
           {
             "qty": 5,
-            "total": 2400
+            "total": 2050
           },
           {
             "qty": 10,
-            "total": 4700
+            "total": 4050
           },
           {
             "qty": 20,
-            "total": 9200
+            "total": 7900
           },
           {
             "qty": 50,
-            "total": 22500
+            "total": 19300
           },
           {
             "qty": 100,
-            "total": 44000
+            "total": 37700
           },
           {
             "qty": 250,
-            "total": 107500
+            "total": 92150
           }
         ]
       },
@@ -1914,31 +1914,31 @@ export const priceBooks: Record<string, PriceEntry> = {
         "tiers": [
           {
             "qty": 1,
-            "total": 750
+            "total": 645
           },
           {
             "qty": 2,
-            "total": 1460
+            "total": 1250
           },
           {
             "qty": 3,
-            "total": 2010
+            "total": 1700
           },
           {
             "qty": 4,
-            "total": 2600
+            "total": 2250
           },
           {
             "qty": 5,
-            "total": 3200
+            "total": 2750
           },
           {
             "qty": 10,
-            "total": 6300
+            "total": 5400
           },
           {
             "qty": 20,
-            "total": 12400
+            "total": 10650
           }
         ]
       },
@@ -1947,35 +1947,35 @@ export const priceBooks: Record<string, PriceEntry> = {
         "tiers": [
           {
             "qty": 1,
-            "total": 900
+            "total": 770
           },
           {
             "qty": 2,
-            "total": 1780
+            "total": 1550
           },
           {
             "qty": 3,
-            "total": 2610
+            "total": 2250
           },
           {
             "qty": 4,
-            "total": 3440
+            "total": 2950
           },
           {
             "qty": 5,
-            "total": 3200
+            "total": 2750
           },
           {
             "qty": 10,
-            "total": 8500
+            "total": 7300
           },
           {
             "qty": 20,
-            "total": 16600
+            "total": 14250
           },
           {
             "qty": 50,
-            "total": 40000
+            "total": 34300
           }
         ]
       }
@@ -2005,7 +2005,7 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 1,
     "maxQty": 500,
     "step": 1,
-    "unitKes": 90
+    "unitKes": 180
   },
   "rigid-sign-boards-printing": {
     "minQty": 1,
@@ -2025,7 +2025,7 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 1,
     "maxQty": 500,
     "step": 1,
-    "unitKes": 1800
+    "unitKes": 1200
   },
   "book-printing": {
     "minQty": 1,
@@ -2134,7 +2134,7 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 1,
     "maxQty": 500,
     "step": 1,
-    "unitKes": 25862
+    "unitKes": 15000
   },
   "notebook-printing": {
     "minQty": 10,
@@ -2176,7 +2176,7 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 1,
     "maxQty": 500,
     "step": 1,
-    "unitKes": 370
+    "unitKes": 350
   },
   "branded-jute-bags": {
     "minQty": 1,
@@ -2218,28 +2218,28 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 1,
     "maxQty": 5000,
     "step": 1,
-    "unitKes": 1492
+    "unitKes": 1200
   },
   "branded-2027-diary": {
     "minQty": 1,
     "maxQty": 5000,
     "step": 1,
-    "unitKes": 1450,
+    "unitKes": 1150,
     "variations": [
       {
-        "price": 1450,
+        "price": 1150,
         "attrs": {
           "Size": "A5 Size"
         }
       },
       {
-        "price": 1800,
+        "price": 1450,
         "attrs": {
           "Size": "B5 Size"
         }
       },
       {
-        "price": 2100,
+        "price": 1650,
         "attrs": {
           "Size": "A4 Size"
         }
@@ -2354,34 +2354,34 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 1,
     "maxQty": 5000,
     "step": 1,
-    "unitKes": 2700,
+    "unitKes": 2500,
     "variations": [
       {
-        "price": 3000,
+        "price": 2800,
         "attrs": {
           "Size": "XXL"
         }
       },
       {
-        "price": 2800,
+        "price": 2600,
         "attrs": {
           "Size": "XL"
         }
       },
       {
-        "price": 2800,
+        "price": 2600,
         "attrs": {
           "Size": "Large"
         }
       },
       {
-        "price": 2700,
+        "price": 2500,
         "attrs": {
           "Size": "Medium"
         }
       },
       {
-        "price": 2700,
+        "price": 2500,
         "attrs": {
           "Size": "Small"
         }
@@ -2392,10 +2392,10 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 1,
     "maxQty": 12,
     "step": 1,
-    "unitKes": 16500,
+    "unitKes": 19000,
     "size": {
       "unit": "m",
-      "rate": 16500,
+      "rate": 19000,
       "minW": 1,
       "maxW": 8,
       "minH": 0.5,
@@ -2406,31 +2406,31 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 1,
     "maxQty": 5000,
     "step": 1,
-    "unitKes": 5500,
+    "unitKes": 3500,
     "variations": [
       {
-        "price": 12500,
+        "price": 7950,
         "attrs": {
           "Size": "A0 Size",
           "Material": "Canvas"
         }
       },
       {
-        "price": 9500,
+        "price": 6050,
         "attrs": {
           "Size": "A1 Size",
           "Material": "Canvas"
         }
       },
       {
-        "price": 6500,
+        "price": 4150,
         "attrs": {
           "Size": "A2 Size",
           "Material": "Canvas"
         }
       },
       {
-        "price": 5500,
+        "price": 3500,
         "attrs": {
           "Size": "A3 Size",
           "Material": "Canvas"
@@ -2474,22 +2474,22 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 300,
     "maxQty": 1000,
     "step": 1,
-    "unitKes": 45
+    "unitKes": 90
   },
   "branded-aprons": {
     "minQty": 1,
     "maxQty": 5000,
     "step": 1,
-    "unitKes": 900,
+    "unitKes": 880,
     "variations": [
       {
-        "price": 1200,
+        "price": 1150,
         "attrs": {
           "Artwork": "Full Colour"
         }
       },
       {
-        "price": 900,
+        "price": 880,
         "attrs": {
           "Artwork": "1 Colour"
         }
@@ -2500,7 +2500,7 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 1,
     "maxQty": 500,
     "step": 1,
-    "unitKes": 3500
+    "unitKes": 4200
   },
   "document-printing": {
     "minQty": 1,
@@ -2513,45 +2513,45 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 1,
     "maxQty": 5000,
     "step": 1,
-    "unitKes": 35000,
+    "unitKes": 38000,
     "variations": [
       {
-        "price": 58000,
+        "price": 62950,
         "attrs": {
           "Size": "3.78m x 2.25m",
           "Material": "Fabric Material"
         }
       },
       {
-        "price": 49000,
+        "price": 53200,
         "attrs": {
           "Size": "3.78m x 2.25m",
           "Material": "Banner Material"
         }
       },
       {
-        "price": 48000,
+        "price": 52100,
         "attrs": {
           "Size": "3m x 2.25m",
           "Material": "Fabric Material"
         }
       },
       {
-        "price": 45000,
+        "price": 48850,
         "attrs": {
           "Size": "3m x 2.25m",
           "Material": "Banner Material"
         }
       },
       {
-        "price": 40000,
+        "price": 43450,
         "attrs": {
           "Size": "2m x 2m",
           "Material": "Fabric Material"
         }
       },
       {
-        "price": 35000,
+        "price": 38000,
         "attrs": {
           "Size": "2m x 2m",
           "Material": "Banner Material"
@@ -2569,45 +2569,45 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 1,
     "maxQty": 5000,
     "step": 1,
-    "unitKes": 80,
+    "unitKes": 50,
     "variations": [
       {
-        "price": 450,
+        "price": 280,
         "attrs": {
           "Pen type": "Executive",
           "Artwork type": "Full-Colour"
         }
       },
       {
-        "price": 420,
+        "price": 260,
         "attrs": {
           "Pen type": "Executive",
           "Artwork type": "One-colour"
         }
       },
       {
-        "price": 450,
+        "price": 280,
         "attrs": {
           "Pen type": "Wooden",
           "Artwork type": "Full-Colour"
         }
       },
       {
-        "price": 420,
+        "price": 260,
         "attrs": {
           "Pen type": "Wooden",
           "Artwork type": "One-colour"
         }
       },
       {
-        "price": 100,
+        "price": 62,
         "attrs": {
           "Pen type": "Plastic",
           "Artwork type": "Full-Colour"
         }
       },
       {
-        "price": 80,
+        "price": 50,
         "attrs": {
           "Pen type": "Plastic",
           "Artwork type": "One-colour"
@@ -2619,10 +2619,10 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 1,
     "maxQty": 5000,
     "step": 1,
-    "unitKes": 34500,
+    "unitKes": 32000,
     "variations": [
       {
-        "price": 34500,
+        "price": 32000,
         "attrs": {
           "Select Size": "85cm x 200cm",
           "Material": "Polyester fabric"
@@ -2677,28 +2677,28 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 1,
     "maxQty": 500,
     "step": 1,
-    "unitKes": 950
+    "unitKes": 700
   },
   "kitenge-notebooks": {
     "minQty": 1,
     "maxQty": 500,
     "step": 1,
-    "unitKes": 650
+    "unitKes": 1200
   },
   "branded-kraft-bags": {
     "minQty": 50,
     "maxQty": 5000,
     "step": 1,
-    "unitKes": 150,
+    "unitKes": 95,
     "variations": [
       {
-        "price": 250,
+        "price": 160,
         "attrs": {
           "Size": "A3 Size"
         }
       },
       {
-        "price": 150,
+        "price": 95,
         "attrs": {
           "Size": "A4 size"
         }
@@ -2723,22 +2723,22 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 1,
     "maxQty": 500,
     "step": 1,
-    "unitKes": 1250
+    "unitKes": 1100
   },
   "branded-long-mousepad": {
     "minQty": 1,
     "maxQty": 5000,
     "step": 1,
-    "unitKes": 650,
+    "unitKes": 800,
     "variations": [
       {
-        "price": 850,
+        "price": 1050,
         "attrs": {
           "Size": "57cm x 28cm"
         }
       },
       {
-        "price": 650,
+        "price": 800,
         "attrs": {
           "Size": "45cm x 20cm"
         }
@@ -2749,13 +2749,13 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 1,
     "maxQty": 500,
     "step": 1,
-    "unitKes": 350
+    "unitKes": 400
   },
   "l-banner-stand": {
     "minQty": 1,
     "maxQty": 5000,
     "step": 1,
-    "unitKes": 9500
+    "unitKes": 7500
   },
   "spot-uv-business-cards": {
     "minQty": 200,
@@ -2781,16 +2781,16 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 1,
     "maxQty": 5000,
     "step": 1,
-    "unitKes": 1150,
+    "unitKes": 750,
     "variations": [
       {
-        "price": 2000,
+        "price": 1300,
         "attrs": {
           "Size": "A3 Size"
         }
       },
       {
-        "price": 1150,
+        "price": 750,
         "attrs": {
           "Size": "A4 Size"
         }
@@ -2801,28 +2801,28 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 1,
     "maxQty": 500,
     "step": 1,
-    "unitKes": 3500
+    "unitKes": 3000
   },
   "table-cloth-printing": {
     "minQty": 1,
     "maxQty": 500,
     "step": 1,
-    "unitKes": 3600
+    "unitKes": 2900
   },
   "branded-wristbands": {
     "minQty": 1,
     "maxQty": 5000,
     "step": 1,
-    "unitKes": 55,
+    "unitKes": 25,
     "variations": [
       {
-        "price": 55,
+        "price": 25,
         "attrs": {
           "Material": "Vinyl"
         }
       },
       {
-        "price": 60,
+        "price": 27,
         "attrs": {
           "Material": "Silicone"
         }
@@ -2867,13 +2867,13 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 1,
     "maxQty": 5000,
     "step": 1,
-    "unitKes": 2050
+    "unitKes": 1850
   },
   "thermal-travel-mugs": {
     "minQty": 1,
     "maxQty": 500,
     "step": 1,
-    "unitKes": 1300
+    "unitKes": 1250
   },
   "branded-water-bottles": {
     "minQty": 1,
@@ -2899,6 +2899,6 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 1,
     "maxQty": 5000,
     "step": 1,
-    "unitKes": 950
+    "unitKes": 800
   }
 };
