@@ -28,3 +28,15 @@ test("town delivery lines use the published fees", async () => {
   assert.match(townDeliveryLine({ slug: "nairobi" }), /KES 400/);
   assert.match(townDeliveryLine({ slug: "mombasa" }), /KES 850/);
 });
+
+test("every solution page lists real products and has FAQs", async () => {
+  const { solutions } = await import("../lib/printshop/solutions.ts");
+  const { productBySlug } = await import("../lib/printshop/catalog.ts");
+  assert.equal(new Set(solutions.map((solution) => solution.slug)).size, solutions.length);
+  for (const solution of solutions) {
+    assert.ok(solution.seoTitle.length <= 60, `${solution.slug} title is too long for search results`);
+    assert.ok(solution.description.length <= 170, `${solution.slug} description is too long`);
+    assert.ok(solution.faqs.length >= 3, `${solution.slug} needs FAQs`);
+    for (const slug of solution.products) assert.ok(productBySlug(slug), `${solution.slug} lists unknown product ${slug}`);
+  }
+});

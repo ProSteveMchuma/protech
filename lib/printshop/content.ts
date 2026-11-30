@@ -1,5 +1,5 @@
 import { groupBySlug, productBySlug, type CatalogProduct, type ShopGroupSlug } from "./catalog";
-import { allowsRush, priceModel } from "./pricing";
+import { allowsRush, formatKes, FREE_DELIVERY_FROM_KES, NAIROBI_DELIVERY_KES, OUTSIDE_NAIROBI_DELIVERY_KES, priceModel } from "./pricing";
 
 export const deliveryTowns = [
   "Nairobi",
@@ -222,4 +222,36 @@ export function describe(product: CatalogProduct) {
     ? "Same-day Nairobi printing is possible when the file is accepted before 10:00."
     : "Standard production is about 3 business days.";
   return `${product.title} for businesses, events and personal orders in Kenya. ${groupCopy[product.group]} ${priceLine} ${group?.summary ?? ""} Artwork can be ready-made or started from a logo. ${turnaroundLine} Standard delivery is 2–3 business days after production, across all 47 counties.`;
+}
+
+// Search titles lead with what buyers type ("t-shirt printing", "roll-up banners") and add Kenya,
+// since the H1 already says Nairobi.
+export const categorySeo: Record<ShopGroupSlug, { title: string; noun: string; keywords: string }> = {
+  "business-cards": { noun: "business card printing", title: "Business Card Printing in Nairobi and Kenya", keywords: "business cards, Spot UV cards, postcards and gift vouchers" },
+  "flyers-posters": { noun: "flyer and poster printing", title: "Flyer, Brochure and Poster Printing in Kenya", keywords: "A5 and A4 flyers, tri-fold brochures and A2 posters" },
+  banners: { noun: "banner printing", title: "Roll-Up Banners and Banner Printing in Kenya", keywords: "roll-up banners, X-banners, pop-ups, backdrops and media walls" },
+  events: { noun: "event branding", title: "Event and Conference Branding in Kenya", keywords: "name tags, wristbands, flags, tent cards and calendars" },
+  apparel: { noun: "T-shirt printing", title: "T-Shirt Printing and Branded Apparel in Kenya", keywords: "branded T-shirts, polos, hoodies, caps, aprons and jerseys" },
+  "mugs-promo": { noun: "branded mug and gift printing", title: "Branded Mugs, Corporate Gifts and Promo Items in Kenya", keywords: "branded mugs, flasks, water bottles, pens, notebooks and umbrellas" },
+  "stickers-signage": { noun: "sticker and signage printing", title: "Sticker Printing, Car Branding and Signage in Kenya", keywords: "vinyl stickers, labels, car stickers, door plates and 3D signs" },
+  stationery: { noun: "stationery printing", title: "Letterheads, Receipt Books and Booklet Printing in Kenya", keywords: "letterheads, receipt books, certificates, booklets and diaries" },
+  "packaging-photo": { noun: "branded packaging", title: "Branded Packaging, Photo Printing and Design in Kenya", keywords: "kraft bags, jute bags, boxes, photo prints, canvas and design" },
+};
+
+export function categoryFaqs(group: ShopGroupSlug, label: string, cheapest: string | null) {
+  const seo = categorySeo[group];
+  return [
+    {
+      q: `How much does ${seo.noun} cost in Kenya?`,
+      a: `${cheapest ? `Prices start ${cheapest}. ` : ""}Every product in this category shows its price before you pay, and the total updates as you choose size, finish and quantity.`,
+    },
+    {
+      q: `What can I order in ${label}?`,
+      a: `This category covers ${seo.keywords}. If you need something not listed, send the specification on WhatsApp for a quote.`,
+    },
+    {
+      q: "How long does it take and do you deliver?",
+      a: `Standard production is about 3 business days after proof approval. We deliver to all 47 counties: ${formatKes(NAIROBI_DELIVERY_KES)} in Nairobi, ${formatKes(OUTSIDE_NAIROBI_DELIVERY_KES)} elsewhere, free on orders over ${formatKes(FREE_DELIVERY_FROM_KES)}, or collect free in Karen.`,
+    },
+  ];
 }

@@ -58,7 +58,7 @@ export const products: CatalogProduct[] = [
   { slug: "spiral-binding-services", title: "Spiral Binding Services", category: "Stationery", group: "stationery", fromKes: 200 },
   { slug: "door-frame-banner-printing", title: "Door Frame Banner Printing", category: "Banners", group: "banners", fromKes: 7500 },
   { slug: "brochure-stand", title: "Brochure Stand", category: "Events Display", group: "events", fromKes: 15500 },
-  { slug: "2026-calendar-printing", title: "2026 Calendar Printing", category: "Election Printing", group: "events", fromKes: 60 },
+  { slug: "2026-calendar-printing", title: "2027 Calendar Printing", category: "Election Printing", group: "events", fromKes: 60 },
   { slug: "tear-drop-banner-printing", title: "Tear Drop Banner Printing", category: "Election Printing", group: "banners", fromKes: 9000 },
   { slug: "adjustable-backdrop-banner-printing", title: "Adjustable Backdrop Banner Printing", category: "Events Display", group: "banners", fromKes: 26000 },
   { slug: "funeral-programs-printing", title: "Funeral Programs Printing", category: "Booklet Magazines", group: "stationery", fromKes: 145 },
