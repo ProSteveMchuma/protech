@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { business, pickup } from "@/lib/config";
-import { SMALL_ORDER_MIN_BRANDING_KES, SMALL_ORDER_PIECES, giftCategories, gifts, giftSlug } from "@/lib/printshop/gifts";
+import { GIFT_VOLUME_DISCOUNTS, giftCategories, gifts, giftSlug } from "@/lib/printshop/gifts";
 import { FREE_DELIVERY_FROM_KES, NAIROBI_DELIVERY_KES, OUTSIDE_NAIROBI_DELIVERY_KES, formatKes } from "@/lib/printshop/pricing";
 import { breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
 import { whatsappHref } from "@/lib/whatsapp";
@@ -17,8 +17,9 @@ export const metadata: Metadata = {
 };
 
 const faqs = [
-  { q: "What does the price include?", a: "The item with your logo printed or engraved in one position. Extra positions, names and gift boxing are quoted on request." },
-  { q: "Is there a minimum order?", a: `No. You can order a single piece. Orders under ${SMALL_ORDER_PIECES} pieces carry a minimum branding charge of ${formatKes(SMALL_ORDER_MIN_BRANDING_KES)} per order, and orders of 50 or more get a written quote.` },
+  { q: "What does the price include?", a: "The item with your logo printed or engraved in one position. In gift sets, every item in the box is branded. Extra positions, names and gift boxing are quoted on request." },
+  { q: "Is there a minimum order?", a: "Yes, each gift shows its minimum: 50 pieces for pens, lanyards and other small giveaways, 20 or 10 for mid-priced items, and one piece for executive gift sets and power banks." },
+  { q: "Do you give discounts on large orders?", a: `Yes, on the whole line once you order enough of one item: ${GIFT_VOLUME_DISCOUNTS.map((band) => `${band.percent}% off from ${band.minQty} pieces`).join(", ")}. The cart applies it automatically.` },
   { q: "How long does branding take?", a: "About 3 business days after you approve the logo proof." },
   { q: "Do you deliver outside Nairobi?", a: `Yes, to every county. Delivery is ${formatKes(NAIROBI_DELIVERY_KES)} in Nairobi and ${formatKes(OUTSIDE_NAIROBI_DELIVERY_KES)} elsewhere, free over ${formatKes(FREE_DELIVERY_FROM_KES)}. You can also collect at ${pickup.address}.` },
 ];
@@ -36,6 +37,12 @@ export default function CorporateGiftsPage() {
       <a href={whatsappHref("Hello ProPrint, I'd like a quote for branded corporate gifts.")} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex h-12 items-center rounded-2xl bg-[#ff0030] px-6 text-xs font-black uppercase tracking-widest text-white">
         Get a quote on WhatsApp
       </a>
+      <div className="mt-6 flex flex-wrap gap-2 text-xs font-bold">
+        <span className="rounded-full bg-neutral-950 px-3 py-1.5 text-white">Volume discounts</span>
+        {GIFT_VOLUME_DISCOUNTS.map((band) => (
+          <span key={band.minQty} className="rounded-full bg-[#fff5f6] px-3 py-1.5 text-[#ff0030]">{band.minQty}+ pcs: {band.percent}% off</span>
+        ))}
+      </div>
       <nav aria-label="Gift categories" className="mt-8 flex gap-2 overflow-x-auto pb-2">
         {groups.map((group) => (
           <a key={group.slug} href={`#${group.slug}`} className="shrink-0 rounded-full border border-neutral-200 px-4 py-2 text-sm font-bold text-neutral-700 hover:border-[#ff0030] hover:text-[#ff0030]">{group.title}</a>
@@ -61,7 +68,7 @@ export default function CorporateGiftsPage() {
                     {gift.colours && <p className="mt-1 text-xs text-neutral-500">{gift.colours}</p>}
                     <div className="mt-auto pt-3">
                       <p className="font-mono text-base font-bold tabular-nums text-[#ff0030]">{formatKes(gift.priceKes)}</p>
-                      <p className="text-[11px] text-neutral-500">each, with your logo</p>
+                      <p className="text-[11px] text-neutral-500">each, with your logo · min {gift.moq} pc{gift.moq === 1 ? "" : "s"}</p>
                       <span className="mt-3 inline-flex h-10 w-full items-center justify-center rounded-xl border border-neutral-300 text-xs font-black uppercase tracking-widest text-neutral-900">Order</span>
                     </div>
                   </div>

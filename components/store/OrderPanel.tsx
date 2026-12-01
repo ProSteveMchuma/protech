@@ -137,6 +137,11 @@ export function OrderPanel({ product, initialQuantity, hint }: { product: Catalo
         step={entry.step}
         onChange={(quantity) => patch({ quantity })}
       />
+      {entry.volumeDiscounts && (
+        <p className="mt-2 text-xs text-neutral-600">
+          Volume discount: {entry.volumeDiscounts.map((band) => `${band.percent}% off ${band.minQty}+`).join(" · ")}
+        </p>
+      )}
 
       {(entry.options ?? []).map((option) => (
         <label key={option.name} className="mt-4 block text-sm font-semibold">
@@ -313,10 +318,41 @@ function QuantityControl({
       </label>
     );
   }
+  return <FreeQuantity quantity={quantity} min={min} max={max} step={step} onChange={onChange} />;
+}
+
+// Typing "200" passes through "2" on the way, so the draft is only priced once it clears the minimum.
+function FreeQuantity({ quantity, min, max, step, onChange }: { quantity: number; min: number; max: number; step: number; onChange: (quantity: number) => void }) {
+  const [draft, setDraft] = useState(String(quantity));
+  const [shown, setShown] = useState(quantity);
+  if (shown !== quantity) {
+    setShown(quantity);
+    setDraft(String(quantity));
+  }
   return (
     <label className="mt-4 block text-sm font-semibold">
       Quantity
-      <input type="number" min={min} max={max} step={step} value={quantity} onChange={(event) => onChange(Number(event.target.value))} className={fieldClass} />
+      <input
+        type="number"
+        inputMode="numeric"
+        min={min}
+        max={max}
+        step={step}
+        value={draft}
+        onChange={(event) => {
+          setDraft(event.target.value);
+          const value = Number(event.target.value);
+          if (Number.isFinite(value) && value >= min && value <= max) onChange(value);
+        }}
+        onBlur={() => {
+          const value = Number(draft);
+          const next = Number.isFinite(value) ? Math.min(max, Math.max(min, Math.round(value))) : min;
+          setDraft(String(next));
+          onChange(next);
+        }}
+        className={fieldClass}
+      />
+      {min > 1 && <span className="mt-1 block text-xs font-normal text-neutral-500">Minimum order {min.toLocaleString("en-KE")} pieces</span>}
     </label>
   );
 }
