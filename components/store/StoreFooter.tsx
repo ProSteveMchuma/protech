@@ -57,6 +57,8 @@ export function StoreFooter() {
           <span className="mx-2">·</span>
           <Link href="/terms" className="hover:text-white">Print terms</Link>
           <span className="mx-2">·</span>
+          <Link href="/returns" className="hover:text-white">Returns</Link>
+          <span className="mx-2">·</span>
           <Link href="/about" className="hover:text-white">About</Link>
         </p>
         <p className="mx-auto mt-4 max-w-3xl leading-6">
