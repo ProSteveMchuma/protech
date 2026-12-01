@@ -230,17 +230,6 @@ export function applySearchHint(spec: QuoteSpec, hint?: string, quantity?: numbe
   return next;
 }
 
-export function volumeDiscountFor(entry: PriceEntry, quantity: number) {
-  return [...(entry.volumeDiscounts ?? [])].sort((a, b) => b.minQty - a.minQty).find((band) => quantity >= band.minQty) ?? null;
-}
-
-function applyVolumeDiscount(entry: PriceEntry, quantity: number, total: number, parts: string[]) {
-  const band = volumeDiscountFor(entry, quantity);
-  if (!band) return total;
-  parts.push(`${band.percent}% volume discount`);
-  return Math.round(total * (1 - band.percent / 100));
-}
-
 export function quoteProduct(product: Pick<CatalogProduct, "slug" | "fromKes">, spec: QuoteSpec): QuoteResult | null {
   const entry = priceBooks[product.slug];
   if (!entry || entry.quote) return null;
@@ -303,14 +292,13 @@ export function quoteProduct(product: Pick<CatalogProduct, "slug" | "fromKes">, 
     const matched = matchVariation(entry.variations, spec.attrs ?? {});
     total = matched.price * quantity;
     kind = "variation";
-    total = applyVolumeDiscount(entry, quantity, total, parts);
     sizeLabel = matched.attrs.Size;
     stock = matched.attrs.Material;
     parts.push(...Object.values(matched.attrs));
   } else {
     if (entry.unitKes <= 0) return null;
     quantity = roundQty(quantity, entry);
-    total = applyVolumeDiscount(entry, quantity, entry.unitKes * quantity, parts);
+    total = entry.unitKes * quantity;
   }
 
   const extras = optionExtra(entry, spec.options, quantity);
@@ -369,8 +357,7 @@ export function shelfOffer(product: Pick<CatalogProduct, "slug" | "fromKes">) {
   }
   if (entry?.variations?.length) {
     const unit = Math.min(...entry.variations.map((item) => item.price));
-    const band = volumeDiscountFor(entry, entry.minQty);
-    return { quantity: entry.minQty, totalKes: Math.round(unit * entry.minQty * (1 - (band?.percent ?? 0) / 100)) };
+    return { quantity: entry.minQty, totalKes: unit * entry.minQty };
   }
   const spec = defaultSpec(product);
   const quoted = spec ? quoteProduct(product, spec) : null;

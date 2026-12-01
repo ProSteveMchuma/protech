@@ -137,11 +137,6 @@ export function OrderPanel({ product, initialQuantity, hint }: { product: Catalo
         step={entry.step}
         onChange={(quantity) => patch({ quantity })}
       />
-      {entry.volumeDiscounts && (
-        <p className="mt-2 text-xs text-neutral-600">
-          Volume discount: {entry.volumeDiscounts.map((band) => `${band.percent}% off ${band.minQty}+`).join(" · ")}
-        </p>
-      )}
 
       {(entry.options ?? []).map((option) => (
         <label key={option.name} className="mt-4 block text-sm font-semibold">
