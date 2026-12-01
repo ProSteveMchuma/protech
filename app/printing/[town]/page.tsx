@@ -76,7 +76,7 @@ export default async function TownPage({ params }: { params: Promise<{ town: str
       <section className="mt-12" aria-labelledby="town-products">
         <div className="mb-5 flex items-end justify-between">
           <h2 id="town-products" className="text-lg font-black tracking-tight sm:text-2xl">Popular in {town.name}</h2>
-          <Link href="/shop" className="text-xs font-bold text-[#ff0030]">All products</Link>
+          <Link href="/shop" className="-my-3 py-3 text-xs font-bold text-[#ff0030]">All products</Link>
         </div>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {items.map((product) => <ProductCard key={product.slug} product={product} />)}

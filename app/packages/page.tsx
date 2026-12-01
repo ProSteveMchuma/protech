@@ -33,7 +33,7 @@ export default function PackagesPage() {
               <p className="mt-2 text-sm leading-6 text-neutral-600">{bundle.summary}</p>
               <ul className="mt-4 grid gap-2 text-sm font-semibold">
                 {items.map((item) => (
-                  <li key={item.slug}><Link href={`/product/${item.slug}`} className="hover:text-[#ff0030]">{item.title}</Link></li>
+                  <li key={item.slug}><Link href={`/product/${item.slug}`} className="-my-1 inline-block py-2.5 hover:text-[#ff0030]">{item.title}</Link></li>
                 ))}
               </ul>
               <p className="mt-5 font-mono text-2xl font-black tabular-nums">{formatKes(bundlePrice(bundle.slugs))}</p>

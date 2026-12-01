@@ -38,7 +38,7 @@ export function StoreHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-neutral-100 bg-white/90 backdrop-blur-md">
       <div className="border-b border-neutral-100 bg-[#fff5f6] py-1.5">
-        <p className="px-4 text-center text-[10px] font-medium uppercase tracking-widest text-neutral-700 md:text-xs">
+        <p className="px-4 text-center text-[11px] font-medium uppercase tracking-wider text-neutral-700 md:text-xs md:tracking-widest">
           Free delivery on orders over <span className="font-black text-[#ff0030] underline decoration-red-200 decoration-2">{formatKes(FREE_DELIVERY_FROM_KES)}</span>
           <span className="hidden md:inline"> — collect free at {pickup.address}</span>
         </p>

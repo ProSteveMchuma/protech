@@ -14,7 +14,7 @@ export function ProductCard({ product }: { product: CatalogProduct }) {
         <Image src={productImage(product)} alt={product.title} width={800} height={800} className={`size-full transition duration-700 ease-out group-hover:scale-105 ${product.group === "corporate-gifts" ? "object-contain" : "object-cover"}`} />
       </div>
       <div className="flex flex-1 flex-col p-3 md:p-5">
-        <p className="text-[10px] font-black uppercase tracking-[0.12em] text-[#ff0030]/80">{group?.nav ?? product.category}</p>
+        <p className="text-[11px] font-black uppercase tracking-[0.12em] text-[#ff0030]/80">{group?.nav ?? product.category}</p>
         <h3 className="mt-1 line-clamp-2 min-h-10 text-sm font-bold leading-tight tracking-tight text-neutral-950 group-hover:text-[#ff0030]">{product.title}</h3>
         <p className="mb-3 mt-auto pt-3">
           <span className="block font-mono text-sm font-black tabular-nums text-neutral-950 md:text-base">{label.price}</span>

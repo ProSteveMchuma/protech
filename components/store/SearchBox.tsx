@@ -195,7 +195,7 @@ export function SearchBox({ placeholder, className = "" }: { placeholder: string
                     </span>
                     <span className="shrink-0 text-right">
                       <span className="block font-mono text-xs font-bold tabular-nums text-[#ff0030]">{item.price}</span>
-                      <span className="block text-[10px] text-neutral-400">{item.detail}</span>
+                      <span className="block text-[11px] text-neutral-400">{item.detail}</span>
                     </span>
                   </Link>
                 );

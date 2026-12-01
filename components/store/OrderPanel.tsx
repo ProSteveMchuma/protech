@@ -176,7 +176,7 @@ export function OrderPanel({ product, initialQuantity, hint }: { product: Catalo
         Add to cart · {formatKes(priced.totalKes)}
       </button>
       <div className="mt-3 flex items-center justify-between gap-3 text-sm">
-        <button type="button" className="font-semibold text-neutral-500" onClick={repeatLast}>
+        <button type="button" className="-my-2 py-3 font-semibold text-neutral-500" onClick={repeatLast}>
           Use last specification
         </button>
         {added && (

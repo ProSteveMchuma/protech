@@ -15,7 +15,7 @@ export function Logo({ variant = "lockup", size = 36, tone = "studio" }: { varia
       {mark}
       <span className="leading-none">
         <b className={`block text-base font-black tracking-[-.03em] ${onDark ? "text-white" : "text-neutral-950"}`}>ProPrint</b>
-        <span className={`mt-1 block text-[10px] font-semibold uppercase tracking-[.14em] ${onDark ? "text-white/70" : "text-neutral-500"}`}>{shop ? "Nairobi" : "by Pro Innovation"}</span>
+        <span className={`mt-1 block text-[11px] font-semibold uppercase tracking-[.14em] ${onDark ? "text-white/70" : "text-neutral-500"}`}>{shop ? "Nairobi" : "by Pro Innovation"}</span>
       </span>
     </span>
   );
