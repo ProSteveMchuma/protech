@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 const faqs = [
-  { q: "What does the price include?", a: "The item with your logo printed or engraved in one position. Extra positions, names and gift boxing are quoted on request." },
+  { q: "What does the price include?", a: "The item with your logo printed or engraved in one position. In gift sets, every item in the box is branded. Extra positions, names and gift boxing are quoted on request." },
   { q: "Is there a minimum order?", a: `No. You can order a single piece. Orders under ${SMALL_ORDER_PIECES} pieces carry a minimum branding charge of ${formatKes(SMALL_ORDER_MIN_BRANDING_KES)} per order, and orders of 50 or more get a written quote.` },
   { q: "How long does branding take?", a: "About 3 business days after you approve the logo proof." },
   { q: "Do you deliver outside Nairobi?", a: `Yes, to every county. Delivery is ${formatKes(NAIROBI_DELIVERY_KES)} in Nairobi and ${formatKes(OUTSIDE_NAIROBI_DELIVERY_KES)} elsewhere, free over ${formatKes(FREE_DELIVERY_FROM_KES)}. You can also collect at ${pickup.address}.` },
