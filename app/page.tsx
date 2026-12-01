@@ -64,15 +64,16 @@ export default function HomePage() {
       <JsonLd data={faqJsonLd(faqs)} />
       <section className="bg-white py-3 sm:py-6">
         <div className="mx-auto max-w-7xl px-4 sm:px-8 lg:px-12">
-          <p className="mb-3 text-[10px] font-black uppercase tracking-[0.2em] text-[#ff0030]">ProPrint · Online printing in Nairobi</p>
-          <div className="relative h-[min(70vw,360px)] min-h-[280px] overflow-hidden rounded-2xl shadow-2xl sm:h-[400px] sm:rounded-[2rem] md:h-[480px] md:rounded-[3rem]">
+          <p className="mb-3 text-[11px] font-black uppercase tracking-[0.2em] text-[#ff0030]">ProPrint · Online printing in Nairobi</p>
+          <div className="relative overflow-hidden rounded-2xl shadow-2xl sm:h-[400px] sm:rounded-[2rem] md:h-[480px] md:rounded-[3rem]">
             <Image src={groupImage["business-cards"]} alt="Business cards printed by ProPrint in Nairobi" fill priority sizes="100vw" className="object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/35 to-transparent" />
-            <div className="absolute inset-0 flex max-w-2xl flex-col justify-center px-5 pb-8 text-white sm:px-10 md:px-16">
-              <span className="mb-4 w-fit rounded-lg bg-[#ff0030] px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.2em]">Nairobi press</span>
-              <h1 className="font-display text-4xl font-medium leading-[0.95] tracking-tight sm:text-6xl">Online printing in Kenya, made to order.</h1>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/55 to-black/30 sm:bg-gradient-to-r sm:from-black/80 sm:via-black/35 sm:to-transparent" />
+            {/* Content sets the height on phones, so long copy never squeezes the button out of the card. */}
+            <div className="relative flex h-full max-w-2xl flex-col justify-end px-5 pb-6 pt-24 text-white sm:justify-center sm:px-10 sm:pb-8 sm:pt-8 md:px-16">
+              <span className="mb-4 w-fit rounded-lg bg-[#ff0030] px-3 py-1.5 text-[11px] font-black uppercase tracking-[0.2em]">Nairobi press</span>
+              <h1 className="font-display text-[2.15rem] font-medium leading-[0.98] tracking-tight sm:text-6xl">Online printing in Kenya, made to order.</h1>
               <p className="mt-4 max-w-sm text-sm font-medium leading-relaxed text-white/80 sm:text-lg">Business cards, banners, T-shirts and packaging, printed in Nairobi and delivered across Kenya. The price is on the product. You pay by M-Pesa.</p>
-              <Link href="/shop" className="mt-6 inline-flex h-12 w-fit items-center gap-2 rounded-2xl bg-white px-8 text-xs font-black uppercase tracking-widest text-neutral-950">
+              <Link href="/shop" className="mt-6 inline-flex h-12 w-full shrink-0 items-center justify-center gap-2 rounded-2xl bg-white px-8 text-xs font-black uppercase tracking-widest text-neutral-950 sm:w-fit">
                 Shop now <span aria-hidden="true">→</span>
               </Link>
             </div>
@@ -93,23 +94,23 @@ export default function HomePage() {
           ))}
         </div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs text-neutral-500">
-            <span className="whitespace-nowrap">Standard turnaround {standardTurnaround}</span>
+          <p className="min-w-0 basis-full text-xs leading-relaxed text-neutral-500 sm:basis-auto sm:flex-1">
+            <span>Standard turnaround {standardTurnaround}</span>
             <span className="mx-2">·</span>
-            <span className="whitespace-nowrap">Paybill <span className="font-mono tabular-nums text-neutral-950">{business.paybill}</span></span>
+            <span>Paybill <span className="font-mono tabular-nums text-neutral-950">{business.paybill}</span></span>
             <span className="mx-2">·</span>
             Delivery {formatKes(NAIROBI_DELIVERY_KES)} Nairobi, {formatKes(OUTSIDE_NAIROBI_DELIVERY_KES)} other counties, free over {formatKes(FREE_DELIVERY_FROM_KES)}
             <span className="mx-2">·</span>
             Collect at {pickup.address}
           </p>
-          <Link href="/shop" className="text-xs font-black uppercase tracking-widest text-[#ff0030]">Browse all</Link>
+          <Link href="/shop" className="-my-3 py-3 text-xs font-black uppercase tracking-widest text-[#ff0030]">Browse all</Link>
         </div>
       </section>
 
       <section className="mx-auto mb-8 max-w-7xl px-4 sm:px-8 lg:hidden lg:px-12" aria-labelledby="mobile-categories-heading">
         <div className="mb-4 flex items-end justify-between">
           <h2 id="mobile-categories-heading" className="text-lg font-black tracking-tight">Categories</h2>
-          <Link href="/shop" className="text-xs font-bold text-[#ff0030]">All →</Link>
+          <Link href="/shop" className="-my-3 py-3 text-xs font-bold text-[#ff0030]">All →</Link>
         </div>
         <div className="grid grid-cols-2 gap-3">
           {shopGroups.map((group) => (
@@ -143,7 +144,7 @@ export default function HomePage() {
                 </ul>
               </nav>
               <div className="bg-[#fff5f6] p-6">
-                <p className="text-[10px] font-bold uppercase tracking-tight text-[#ff0030]">Need a file checked?</p>
+                <p className="text-[11px] font-bold uppercase tracking-tight text-[#ff0030]">Need a file checked?</p>
                 <a href={whatsappHref("Hello ProPrint, I have a question before I order.")} className="mt-1 block text-xs text-neutral-600" target="_blank" rel="noopener noreferrer">WhatsApp {whatsappDisplay()}</a>
               </div>
             </div>
@@ -151,7 +152,7 @@ export default function HomePage() {
           <div className="min-w-0 flex-1">
             <div className="mb-5 flex items-end justify-between">
               <h2 className="text-lg font-black tracking-tight sm:text-2xl">Featured</h2>
-              <Link href="/shop" className="text-xs font-bold text-[#ff0030]">All products</Link>
+              <Link href="/shop" className="-my-3 py-3 text-xs font-bold text-[#ff0030]">All products</Link>
             </div>
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-4">
               {featured.map((product) => <ProductCard key={product.slug} product={product} />)}
@@ -161,7 +162,7 @@ export default function HomePage() {
                 <h2 className="text-lg font-black tracking-tight sm:text-2xl">Featured corporate gifts</h2>
                 <p className="mt-1 text-xs text-neutral-500 sm:text-sm">Priced with your logo on it, delivered across Kenya.</p>
               </div>
-              <Link href="/corporate-gifts" className="shrink-0 text-xs font-bold text-[#ff0030]">All gifts</Link>
+              <Link href="/corporate-gifts" className="-my-3 shrink-0 py-3 text-xs font-bold text-[#ff0030]">All gifts</Link>
             </div>
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-4">
               {featuredGifts.map((product) => <ProductCard key={product.slug} product={product} />)}

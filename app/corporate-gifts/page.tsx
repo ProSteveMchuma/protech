@@ -36,9 +36,9 @@ export default function CorporateGiftsPage() {
       <a href={whatsappHref("Hello ProPrint, I'd like a quote for branded corporate gifts.")} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex h-12 items-center rounded-2xl bg-[#ff0030] px-6 text-xs font-black uppercase tracking-widest text-white">
         Get a quote on WhatsApp
       </a>
-      <nav aria-label="Gift categories" className="mt-8 flex gap-2 overflow-x-auto pb-2">
+      <nav aria-label="Gift categories" className="-mx-4 mt-8 flex gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
         {groups.map((group) => (
-          <a key={group.slug} href={`#${group.slug}`} className="shrink-0 rounded-full border border-neutral-200 px-4 py-2 text-sm font-bold text-neutral-700 hover:border-[#ff0030] hover:text-[#ff0030]">{group.title}</a>
+          <a key={group.slug} href={`#${group.slug}`} className="inline-flex min-h-11 shrink-0 items-center rounded-full border border-neutral-200 px-4 text-sm font-bold text-neutral-700 hover:border-[#ff0030] hover:text-[#ff0030]">{group.title}</a>
         ))}
       </nav>
 

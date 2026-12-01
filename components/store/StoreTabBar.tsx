@@ -22,11 +22,11 @@ export function StoreTabBar() {
   ];
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-neutral-100 bg-white/90 pb-[env(safe-area-inset-bottom)] shadow-[0_-5px_20px_rgba(0,0,0,0.04)] backdrop-blur-md md:hidden" aria-label="Shop">
+    <nav className="fixed inset-x-0 bottom-0 z-40 overflow-hidden border-t border-neutral-100 bg-white/90 pb-[env(safe-area-inset-bottom)] shadow-[0_-5px_20px_rgba(0,0,0,0.04)] backdrop-blur-md md:hidden" aria-label="Shop">
       <ul className="grid h-16 grid-cols-4">
         {items.map((item) => (
           <li key={item.href}>
-            <Link href={item.href} className={`flex h-full flex-col items-center justify-center gap-0.5 text-[10px] font-medium ${item.active ? "text-[#ff0030]" : "text-neutral-500"}`}>
+            <Link href={item.href} className={`relative flex h-full flex-col items-center justify-center gap-0.5 text-[11px] font-semibold ${item.active ? "text-[#ff0030]" : "text-neutral-500"}`}>
               {item.href === "/" && <HomeIcon active={item.active} />}
               {item.href === "/shop" && <ShopIcon active={item.active} />}
               {item.href === "/cart" && (
@@ -40,7 +40,7 @@ export function StoreTabBar() {
           </li>
         ))}
         <li>
-          <a href={whatsappHref("Hello ProPrint, I need help with an order.")} className="flex h-full flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-neutral-500" target="_blank" rel="noopener noreferrer">
+          <a href={whatsappHref("Hello ProPrint, I need help with an order.")} className="relative flex h-full flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-neutral-500" target="_blank" rel="noopener noreferrer">
             <WhatsAppIcon />
             WhatsApp
             <span className="sr-only">{whatsappDisplay()}</span>

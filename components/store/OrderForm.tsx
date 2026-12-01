@@ -182,7 +182,7 @@ export function OrderForm() {
     );
   }
   if (cart.lines.length === 0) {
-    return <p className="mt-8 text-sm">Your cart is empty. <Link href="/shop" className="font-medium text-neutral-950 underline">Start shopping</Link></p>;
+    return <p className="mt-8 text-sm">Your cart is empty. <Link href="/shop" className="-my-3 inline-block py-3 font-medium text-neutral-950 underline">Start shopping</Link></p>;
   }
 
   return (

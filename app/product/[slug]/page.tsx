@@ -55,8 +55,12 @@ export default async function ProductPage({ params, searchParams }: { params: Pr
     ]),
     faqJsonLd(faqs),
   ];
+  // Gift set titles carry their contents in brackets; on a phone that makes a six-line heading.
+  const bracket = product.title.match(/^(.*?)\s*\((.+)\)\s*$/);
+  const titleMain = bracket ? bracket[1] : product.title;
+  const titleDetail = bracket ? bracket[2] : null;
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 pb-24 sm:px-6 lg:py-10">
+    <div className="mx-auto max-w-7xl px-4 py-8 pb-28 sm:px-6 md:pb-10 lg:py-10">
       <JsonLd data={structuredData} />
       <div className="grid items-start gap-10 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
         <Image src={productImage(product)} alt={product.title} width={1200} height={900} priority className={`aspect-[4/3] w-full bg-[#f6f4f1] lg:sticky lg:top-24 ${product.group === "corporate-gifts" ? "object-contain" : "object-cover"}`} />
@@ -65,7 +69,8 @@ export default async function ProductPage({ params, searchParams }: { params: Pr
             <Link href="/shop">Catalogue</Link>
             {group && <> / <Link href={`/category/${group.slug}`}>{group.label}</Link></>}
           </nav>
-          <h1 className="mt-3 font-display text-4xl font-medium tracking-tight sm:text-5xl">{product.title}</h1>
+          <h1 className="mt-3 font-display text-[2rem] font-medium leading-tight tracking-tight sm:text-5xl">{titleMain}</h1>
+          {titleDetail && <p className="mt-2 text-sm font-semibold text-neutral-600 sm:text-base">Includes {titleDetail}</p>}
           <p className="mt-3 font-mono text-lg tabular-nums text-neutral-950">{priceLine}</p>
           <p className="mt-2 text-sm text-neutral-600">Nairobi delivery {formatKes(NAIROBI_DELIVERY_KES)}. Other counties {formatKes(OUTSIDE_NAIROBI_DELIVERY_KES)}. Free over {formatKes(FREE_DELIVERY_FROM_KES)}. Or collect free at {pickup.address}.</p>
           <div className="mt-6">

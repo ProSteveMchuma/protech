@@ -99,6 +99,29 @@
 
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* iOS zooms the page when a field under 16px gets focus; keep forms steady on phones. */
+  @media (max-width: 767px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
+
+  /* Breadcrumb links are short words; give them a finger-sized hit area without moving the line. */
+  nav[aria-label="Breadcrumb"] a {
+    display: inline-block;
+    padding-block: 12px;
+    margin-block: -12px;
+  }
+
+  img,
+  video,
+  svg {
+    max-width: 100%;
   }
 
   *:focus-visible {

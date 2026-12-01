@@ -49,7 +49,7 @@ export default function DiariesPage() {
       </Link>
       <nav aria-label="Diary sizes" className="mt-8 flex gap-2">
         {diarySizes.map(({ size }) => (
-          <a key={size} href={`#${size.toLowerCase()}`} className="rounded-full border border-neutral-200 px-4 py-2 text-sm font-bold text-neutral-700 hover:border-[#ff0030] hover:text-[#ff0030]">{size}</a>
+          <a key={size} href={`#${size.toLowerCase()}`} className="inline-flex min-h-11 items-center rounded-full border border-neutral-200 px-5 text-sm font-bold text-neutral-700 hover:border-[#ff0030] hover:text-[#ff0030]">{size}</a>
         ))}
       </nav>
 
