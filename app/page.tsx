@@ -25,6 +25,23 @@ const featuredSlugs = [
   "branded-kraft-bags",
 ];
 
+// Year-end gifting is the busiest season for diaries and executive sets.
+const featuredGiftSlugs = [
+  "branded-2027-diary",
+  "pp-gs-04-executive-set-gf030",
+  "pp-gs-01-executive-set-014",
+  "pp-dw-01-stanley-style-tumbler-1-2-l-tm39",
+  "pp-dw-11-thermal-flask-tf17",
+  "pp-te-05-power-bank-10-000-mah-pb010",
+  "pp-pn-01-metal-pen-mp07",
+  "pp-bg-02-jute-bag-jb007-landscape",
+];
+
+const featuredGifts = featuredGiftSlugs.flatMap((slug) => {
+  const product = productBySlug(slug);
+  return product ? [product] : [];
+});
+
 const featured = featuredSlugs.flatMap((slug) => {
   const product = productBySlug(slug);
   return product ? [product] : [];
@@ -138,6 +155,16 @@ export default function HomePage() {
             </div>
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-4">
               {featured.map((product) => <ProductCard key={product.slug} product={product} />)}
+            </div>
+            <div className="mb-5 mt-12 flex items-end justify-between">
+              <div>
+                <h2 className="text-lg font-black tracking-tight sm:text-2xl">Featured corporate gifts</h2>
+                <p className="mt-1 text-xs text-neutral-500 sm:text-sm">Priced with your logo on it, delivered across Kenya.</p>
+              </div>
+              <Link href="/corporate-gifts" className="shrink-0 text-xs font-bold text-[#ff0030]">All gifts</Link>
+            </div>
+            <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-4">
+              {featuredGifts.map((product) => <ProductCard key={product.slug} product={product} />)}
             </div>
           </div>
         </div>
