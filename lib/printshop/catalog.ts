@@ -82,7 +82,7 @@ export const products: CatalogProduct[] = [
   { slug: "mouse-pads-printing", title: "Mouse Pads Printing", category: "Promotional Items", group: "mugs-promo", fromKes: 350 },
   { slug: "branded-jute-bags", title: "Branded Jute Bags", category: "Packaging", group: "packaging-photo", fromKes: 1250 },
   { slug: "branded-jerseys-for-clubs", title: "Branded Jerseys for Clubs", category: "Branded Apparel", group: "apparel", fromKes: 1200 },
-  { slug: "branded-2027-diary", title: "Branded 2027 Diary", category: "Stationery", group: "stationery", fromKes: 1050 },
+  { slug: "branded-2027-diary", title: "Branded 2027 Diary", category: "Stationery", group: "stationery", fromKes: 1150 },
   { slug: "graphic-design-service", title: "Graphic Design Service", category: "Graphic Design", group: "packaging-photo", fromKes: 500 },
   { slug: "branded-hoodies", title: "Branded Hoodies", category: "Branded Apparel", group: "apparel", fromKes: 2500 },
   { slug: "3d-signs", title: "3D Signs", category: "Signages", group: "stickers-signage", fromKes: 19000 },
