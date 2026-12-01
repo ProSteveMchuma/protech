@@ -2224,22 +2224,22 @@ export const priceBooks: Record<string, PriceEntry> = {
     "minQty": 1,
     "maxQty": 5000,
     "step": 1,
-    "unitKes": 1150,
+    "unitKes": 1050,
     "variations": [
       {
-        "price": 1150,
+        "price": 1050,
         "attrs": {
           "Size": "A5 Size"
         }
       },
       {
-        "price": 1450,
+        "price": 1300,
         "attrs": {
           "Size": "B5 Size"
         }
       },
       {
-        "price": 1650,
+        "price": 1600,
         "attrs": {
           "Size": "A4 Size"
         }
