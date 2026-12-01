@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { business, pickup } from "@/lib/config";
-import { SMALL_ORDER_MIN_BRANDING_KES, SMALL_ORDER_PIECES, giftCategories, gifts } from "@/lib/printshop/gifts";
+import { SMALL_ORDER_MIN_BRANDING_KES, SMALL_ORDER_PIECES, giftCategories, gifts, giftSlug } from "@/lib/printshop/gifts";
 import { FREE_DELIVERY_FROM_KES, NAIROBI_DELIVERY_KES, OUTSIDE_NAIROBI_DELIVERY_KES, formatKes } from "@/lib/printshop/pricing";
 import { breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
 import { whatsappHref } from "@/lib/whatsapp";
@@ -48,24 +48,24 @@ export default function CorporateGiftsPage() {
           <p className="mt-2 max-w-2xl text-neutral-600">{group.blurb}</p>
           <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
             {group.items.map((gift) => (
-              <li key={gift.code} className="flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white">
-                <div className="relative bg-neutral-50" style={{ aspectRatio: "1 / 1" }}>
-                  {/* Plain img: image optimisation is off on this project. */}
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={gift.image} alt={gift.name} loading="lazy" className="absolute inset-0 h-full w-full object-contain" />
-                </div>
-                <div className="flex flex-1 flex-col p-3 sm:p-4">
-                  <span className="font-mono text-[11px] text-neutral-500">{gift.code}</span>
-                  <h3 className="mt-1 text-sm font-black leading-snug text-neutral-950">{gift.name}</h3>
-                  {gift.colours && <p className="mt-1 text-xs text-neutral-500">{gift.colours}</p>}
-                  <div className="mt-auto pt-3">
-                    <p className="font-mono text-base font-bold tabular-nums text-[#ff0030]">{formatKes(gift.priceKes)}</p>
-                    <p className="text-[11px] text-neutral-500">each, with your logo</p>
-                    <a href={whatsappHref(`Hello ProPrint, I'd like ${gift.code} ${gift.name}. Colour: , Quantity: `)} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex h-10 w-full items-center justify-center rounded-xl border border-neutral-300 text-xs font-black uppercase tracking-widest text-neutral-900 hover:border-[#ff0030] hover:text-[#ff0030]">
-                      Order
-                    </a>
+              <li key={gift.code}>
+                <Link href={`/product/${giftSlug(gift)}`} className="flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white hover:border-red-200">
+                  <div className="relative bg-neutral-50" style={{ aspectRatio: "1 / 1" }}>
+                    {/* Plain img: image optimisation is off on this project. */}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={gift.image} alt={gift.name} loading="lazy" className="absolute inset-0 h-full w-full object-contain" />
                   </div>
-                </div>
+                  <div className="flex flex-1 flex-col p-3 sm:p-4">
+                    <span className="font-mono text-[11px] text-neutral-500">{gift.code}</span>
+                    <h3 className="mt-1 text-sm font-black leading-snug text-neutral-950">{gift.name}</h3>
+                    {gift.colours && <p className="mt-1 text-xs text-neutral-500">{gift.colours}</p>}
+                    <div className="mt-auto pt-3">
+                      <p className="font-mono text-base font-bold tabular-nums text-[#ff0030]">{formatKes(gift.priceKes)}</p>
+                      <p className="text-[11px] text-neutral-500">each, with your logo</p>
+                      <span className="mt-3 inline-flex h-10 w-full items-center justify-center rounded-xl border border-neutral-300 text-xs font-black uppercase tracking-widest text-neutral-900">Order</span>
+                    </div>
+                  </div>
+                </Link>
               </li>
             ))}
           </ul>
@@ -76,8 +76,8 @@ export default function CorporateGiftsPage() {
         <div>
           <h2 className="text-xs font-black uppercase tracking-[0.18em] text-[#ff0030]">How ordering works</h2>
           <ol className="mt-4 list-decimal space-y-2 pl-5 text-neutral-700">
-            <li>WhatsApp us the item code, colour and quantity.</li>
-            <li>Send your logo. We send a proof showing it on the item.</li>
+            <li>Pick a gift, colour and quantity, and add it to your cart.</li>
+            <li>Upload your logo at checkout. We send a proof showing it on the item.</li>
             <li>Approve and pay by M-Pesa Paybill <span className="font-mono tabular-nums">{business.paybill}</span>.</li>
             <li>Collect at {pickup.address} or get delivery to any county.</li>
           </ol>

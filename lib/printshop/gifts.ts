@@ -172,3 +172,33 @@ export const gifts: Gift[] = [
   { code: "PP-KH-06", category: "keyholders", name: "Sublimation Keyholder", colours: "", priceKes: 160, image: "/images/gifts/pp-kh-06.jpg" },
   { code: "PP-NB-01", category: "notebooks", name: "Bamboo A5 Notebook 049", colours: "Blue, Green, Grey, Red, Black, Brown, Cork", priceKes: 690, image: "/images/gifts/pp-nb-01.jpg" },
 ];
+
+export function giftSlug(gift: Pick<Gift, "code" | "name">) {
+  const name = gift.name.replace(/\(.*?\)/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return `${gift.code.toLowerCase()}-${name}`;
+}
+
+export function giftBySlug(slug: string) {
+  return gifts.find((gift) => giftSlug(gift) === slug);
+}
+
+// Gift options are colours for most items, but a few list holder orientation or keyring shape.
+function giftAttrName(gift: Gift) {
+  return /portrait|landscape|round|rectangle/i.test(gift.colours) ? "Style" : "Colour";
+}
+
+export function giftOptions(gift: Gift) {
+  return gift.colours.split(",").map((value) => value.trim()).filter(Boolean);
+}
+
+export function giftPriceEntry(gift: Gift) {
+  const options = giftOptions(gift);
+  const attr = giftAttrName(gift);
+  return {
+    minQty: 1,
+    maxQty: 5000,
+    step: 1,
+    unitKes: gift.priceKes,
+    ...(options.length > 1 ? { variations: options.map((value) => ({ price: gift.priceKes, attrs: { [attr]: value } })) } : {}),
+  };
+}

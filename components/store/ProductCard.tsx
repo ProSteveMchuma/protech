@@ -11,7 +11,7 @@ export function ProductCard({ product }: { product: CatalogProduct }) {
   return (
     <Link href={`/product/${product.slug}`} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-100 bg-white shadow-sm transition duration-500 hover:border-red-200 hover:shadow-2xl">
       <div className="relative aspect-square overflow-hidden bg-[#f8f6f4]">
-        <Image src={productImage(product)} alt={product.title} width={800} height={800} className="size-full object-cover transition duration-700 ease-out group-hover:scale-105" />
+        <Image src={productImage(product)} alt={product.title} width={800} height={800} className={`size-full transition duration-700 ease-out group-hover:scale-105 ${product.group === "corporate-gifts" ? "object-contain" : "object-cover"}`} />
       </div>
       <div className="flex flex-1 flex-col p-3 md:p-5">
         <p className="text-[10px] font-black uppercase tracking-[0.12em] text-[#ff0030]/80">{group?.nav ?? product.category}</p>

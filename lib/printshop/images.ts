@@ -1,4 +1,5 @@
 import type { ShopGroupSlug } from "./catalog";
+import { giftBySlug } from "./gifts.ts";
 
 // Photos live in Cloud Storage; next.config.ts rewrites /media/* to the bucket so pages and
 // shared links use the shop's own domain.
@@ -22,6 +23,7 @@ export const groupImage: Record<ShopGroupSlug, string> = {
   "stickers-signage": productPhoto("stickers.jpg"),
   stationery: productPhoto("letterhead.jpg"),
   "packaging-photo": productPhoto("kraft-bag.jpg"),
+  "corporate-gifts": "/images/gifts/pp-gs-04.jpg",
 };
 
 const photoBySlug: Record<string, string> = {
@@ -112,6 +114,9 @@ const photoBySlug: Record<string, string> = {
 };
 
 export function productImage(product: { slug: string; group: ShopGroupSlug }) {
+  // Gift photos ship with the site in /public until they are uploaded to the bucket.
+  const gift = giftBySlug(product.slug);
+  if (gift) return gift.image;
   const file = photoBySlug[product.slug];
   return file ? productPhoto(file) : groupImage[product.group];
 }

@@ -209,6 +209,7 @@ const groupCopy: Record<ShopGroupSlug, string> = {
   "stickers-signage": "Cut for products, vehicles, floors or a front door.",
   stationery: "The paperwork a Kenyan office still hands across a desk.",
   "packaging-photo": "Bags, prints and files finished for customers to hold.",
+  "corporate-gifts": "Every price includes your logo in one position, from one piece upward.",
 };
 
 export function describe(product: CatalogProduct) {
@@ -235,6 +236,7 @@ export const categorySeo: Record<ShopGroupSlug, { title: string; noun: string; k
   "mugs-promo": { noun: "branded mug and gift printing", title: "Branded Mugs, Corporate Gifts and Promo Items in Kenya", keywords: "branded mugs, flasks, water bottles, pens, notebooks and umbrellas" },
   "stickers-signage": { noun: "sticker and signage printing", title: "Sticker Printing, Car Branding and Signage in Kenya", keywords: "vinyl stickers, labels, car stickers, door plates and 3D signs" },
   stationery: { noun: "stationery printing", title: "Letterheads, Receipt Books and Booklet Printing in Kenya", keywords: "letterheads, receipt books, certificates, booklets and diaries" },
+  "corporate-gifts": { noun: "branded corporate gifts", title: "Branded Corporate Gifts and Executive Gift Sets in Kenya", keywords: "executive gift sets, thermal flasks, power banks, pens, jute bags and keyholders" },
   "packaging-photo": { noun: "branded packaging", title: "Branded Packaging, Photo Printing and Design in Kenya", keywords: "kraft bags, jute bags, boxes, photo prints, canvas and design" },
 };
 

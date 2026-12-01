@@ -1,13 +1,15 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { productBySlug, products } from "../lib/printshop/catalog.ts";
+import { gifts, giftSlug } from "../lib/printshop/gifts.ts";
+import { productImage } from "../lib/printshop/images.ts";
 import { interpretSearch } from "../lib/printshop/search.ts";
 import { allowsRush, defaultSpec, deliveryFee, formatKes, priceModel, quoteProduct, shelfKes, shelfOffer, shippingFee } from "../lib/printshop/pricing.ts";
 
 test("catalog has the full made-to-order range", () => {
-  assert.equal(products.length, 84);
+  assert.equal(products.length, 84 + gifts.length);
   assert.ok(products.every((product) => product.slug && product.title && product.group));
-  assert.equal(new Set(products.map((product) => product.slug)).size, 84);
+  assert.equal(new Set(products.map((product) => product.slug)).size, products.length);
 });
 
 test("business cards use the published run prices", () => {
@@ -128,5 +130,15 @@ test("shelf prices match the 2027 catalogue", () => {
     const product = productBySlug(slug);
     assert.ok(product, slug);
     assert.equal(shelfKes(product), kes, slug);
+  }
+});
+
+test("every corporate gift is a priced shop product with its own photo", () => {
+  for (const gift of gifts) {
+    const product = productBySlug(giftSlug(gift));
+    assert.ok(product, gift.code);
+    assert.equal(product.group, "corporate-gifts");
+    assert.equal(shelfKes(product), gift.priceKes, gift.code);
+    assert.equal(productImage(product), gift.image, gift.code);
   }
 });

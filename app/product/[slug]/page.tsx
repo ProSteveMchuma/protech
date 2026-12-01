@@ -59,7 +59,7 @@ export default async function ProductPage({ params, searchParams }: { params: Pr
     <div className="mx-auto max-w-7xl px-4 py-8 pb-24 sm:px-6 lg:py-10">
       <JsonLd data={structuredData} />
       <div className="grid items-start gap-10 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
-        <Image src={productImage(product)} alt={product.title} width={1200} height={900} priority className="aspect-[4/3] w-full bg-[#f6f4f1] object-cover lg:sticky lg:top-24" />
+        <Image src={productImage(product)} alt={product.title} width={1200} height={900} priority className={`aspect-[4/3] w-full bg-[#f6f4f1] lg:sticky lg:top-24 ${product.group === "corporate-gifts" ? "object-contain" : "object-cover"}`} />
         <div>
           <nav aria-label="Breadcrumb" className="text-sm text-neutral-500">
             <Link href="/shop">Catalogue</Link>

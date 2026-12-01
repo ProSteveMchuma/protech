@@ -1,3 +1,4 @@
+import { gifts, giftPriceEntry, giftSlug } from "./gifts.ts";
 // Published run prices and variation prices. Totals in tier groups are line totals.
 export type PriceTier = { qty: number; total: number };
 export type PriceGroup = { label: string; tiers: PriceTier[] };
@@ -2902,3 +2903,5 @@ export const priceBooks: Record<string, PriceEntry> = {
     "unitKes": 800
   }
 };
+
+for (const gift of gifts) priceBooks[giftSlug(gift)] = giftPriceEntry(gift);
