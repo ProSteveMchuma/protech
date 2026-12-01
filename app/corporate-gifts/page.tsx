@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 const faqs = [
   { q: "What does the price include?", a: "The item with your logo printed or engraved in one position. In gift sets, every item in the box is branded. Extra positions, names and gift boxing are quoted on request." },
-  { q: "Is there a minimum order?", a: "Yes, each gift shows its minimum: 50 pieces for pens, lanyards and other small giveaways, 20 or 10 for mid-priced items, and one piece for executive gift sets and power banks." },
+  { q: "Is there a minimum order?", a: "Yes, each gift shows its minimum: 50 pieces for pens, lanyards and other small giveaways, 20 or 10 for mid-priced items, and one piece for every executive gift set and other items from KES 3,000." },
   { q: "Do you give discounts on large orders?", a: `Yes, on the whole line once you order enough of one item: ${GIFT_VOLUME_DISCOUNTS.map((band) => `${band.percent}% off from ${band.minQty} pieces`).join(", ")}. The cart applies it automatically.` },
   { q: "How long does branding take?", a: "About 3 business days after you approve the logo proof." },
   { q: "Do you deliver outside Nairobi?", a: `Yes, to every county. Delivery is ${formatKes(NAIROBI_DELIVERY_KES)} in Nairobi and ${formatKes(OUTSIDE_NAIROBI_DELIVERY_KES)} elsewhere, free over ${formatKes(FREE_DELIVERY_FROM_KES)}. You can also collect at ${pickup.address}.` },
