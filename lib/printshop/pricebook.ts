@@ -1,4 +1,4 @@
-import { GIFT_VOLUME_DISCOUNTS, gifts, giftPriceEntry, giftSlug } from "./gifts.ts";
+import { gifts, giftPriceEntry, giftSlug } from "./gifts.ts";
 // Published run prices and variation prices. Totals in tier groups are line totals.
 export type PriceTier = { qty: number; total: number };
 export type PriceGroup = { label: string; tiers: PriceTier[] };
@@ -10,8 +10,7 @@ export type BookRate = { name: string; bw: number; color: number };
 export type NamedPrice = { name: string; price: number };
 export type BookPrice = { perPage: boolean; base: number; sizes: BookRate[]; papers: BookRate[]; covers: NamedPrice[]; bindings: NamedPrice[]; discounts: { min: number; max: number; percent: number }[] };
 export type VariationPrice = { price: number; attrs: Record<string, string> };
-export type VolumeDiscount = { minQty: number; percent: number };
-export type PriceEntry = { minQty: number; maxQty: number; step: number; unitKes: number; quote?: boolean; volumeDiscounts?: VolumeDiscount[]; groups?: PriceGroup[]; options?: PriceOption[]; size?: SizePrice; book?: BookPrice; variations?: VariationPrice[] };
+export type PriceEntry = { minQty: number; maxQty: number; step: number; unitKes: number; quote?: boolean; groups?: PriceGroup[]; options?: PriceOption[]; size?: SizePrice; book?: BookPrice; variations?: VariationPrice[] };
 
 export const priceBooks: Record<string, PriceEntry> = {
   "business-cards-printing": {
@@ -2906,5 +2905,3 @@ export const priceBooks: Record<string, PriceEntry> = {
 };
 
 for (const gift of gifts) priceBooks[giftSlug(gift)] = giftPriceEntry(gift);
-// Diaries follow the same minimum and volume discounts as the gifts they are sold alongside.
-priceBooks["branded-2027-diary"].volumeDiscounts = GIFT_VOLUME_DISCOUNTS;

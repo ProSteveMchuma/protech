@@ -152,13 +152,10 @@ test("homepage featured gifts all resolve to shop products", async () => {
   for (const slug of slugs) assert.ok(productBySlug(slug), slug);
 });
 
-test("gifts sell from one piece with volume discounts", () => {
+test("gifts sell from one piece at a flat price per piece", () => {
   const pen = gifts.find((gift) => gift.code === "PP-PN-06")!;
   const product = productBySlug(giftSlug(pen))!;
   const spec = defaultSpec(product)!;
   assert.equal(quoteProduct(product, { ...spec, quantity: 1 })!.totalKes, pen.priceKes);
-  const at50 = quoteProduct(product, { ...spec, quantity: 50 })!;
-  assert.equal(at50.totalKes, Math.round(pen.priceKes * 50 * 0.95));
-  const at500 = quoteProduct(product, { ...spec, quantity: 500 })!;
-  assert.equal(at500.totalKes, Math.round(pen.priceKes * 500 * 0.85));
+  assert.equal(quoteProduct(product, { ...spec, quantity: 500 })!.totalKes, pen.priceKes * 500);
 });

@@ -4,14 +4,6 @@
 export type GiftCategory = { slug: string; title: string; blurb: string };
 export type Gift = { code: string; category: string; name: string; colours: string; priceKes: number; moq: number; image: string };
 
-// Discount on the whole line once a customer orders this many of one item.
-export const GIFT_VOLUME_DISCOUNTS = [
-  { minQty: 50, percent: 5 },
-  { minQty: 100, percent: 10 },
-  { minQty: 250, percent: 12 },
-  { minQty: 500, percent: 15 },
-];
-
 export const giftCategories: GiftCategory[] = [
   { slug: "gift-sets", title: "Executive gift sets", blurb: "Boxed sets for directors, VIP clients and long-service awards." },
   { slug: "drinkware", title: "Thermal mugs and flasks", blurb: "Insulated mugs, tumblers and flasks that keep your logo on desks all day." },
@@ -204,7 +196,6 @@ export function giftPriceEntry(gift: Gift) {
     maxQty: 5000,
     step: 1,
     unitKes: gift.priceKes,
-    volumeDiscounts: GIFT_VOLUME_DISCOUNTS,
     ...(options.length > 1 ? { variations: options.map((value) => ({ price: gift.priceKes, attrs: { [attr]: value } })) } : {}),
   };
 }
