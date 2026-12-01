@@ -1,3 +1,4 @@
+import { giftCategories, gifts, giftSlug } from "./gifts.ts";
 export type ShopGroupSlug =
   | "business-cards"
   | "flyers-posters"
@@ -7,7 +8,8 @@ export type ShopGroupSlug =
   | "mugs-promo"
   | "stickers-signage"
   | "stationery"
-  | "packaging-photo";
+  | "packaging-photo"
+  | "corporate-gifts";
 
 export type CatalogProduct = {
   slug: string;
@@ -26,6 +28,7 @@ export const shopGroups: { slug: ShopGroupSlug; label: string; nav: string; head
   { slug: "mugs-promo", label: "Mugs & Promo", nav: "Promo", heading: "Branded Mugs and Promotional Items in Nairobi", summary: "Mugs, bottles, pens, caps, notebooks and gift items." },
   { slug: "stickers-signage", label: "Stickers & Signage", nav: "Stickers", heading: "Sticker and Signage Printing in Nairobi", summary: "Labels, vehicle decals, floor stickers and rigid signs." },
   { slug: "stationery", label: "Stationery & Booklets", nav: "Stationery", heading: "Stationery and Booklet Printing in Nairobi", summary: "Letterheads, receipt books, envelopes, menus and booklets." },
+  { slug: "corporate-gifts", label: "Corporate Gifts", nav: "Gifts", heading: "Branded Corporate Gifts in Nairobi", summary: "Executive gift sets, flasks, power banks, pens and bags with your logo." },
   { slug: "packaging-photo", label: "Packaging, Photo & Design", nav: "Packaging & Photo", heading: "Packaging, Photo Printing and Design in Nairobi", summary: "Bags, boxes, photo prints, documents and design support." },
 ];
 
@@ -114,6 +117,13 @@ export const products: CatalogProduct[] = [
   { slug: "thermal-travel-mugs", title: "Thermal Travel Mugs", category: "Mug Printing & Branded Drinkware", group: "mugs-promo", fromKes: 1250 },
   { slug: "branded-water-bottles", title: "Branded Water Bottles", category: "Mug Printing & Branded Drinkware", group: "mugs-promo", fromKes: 850 },
   { slug: "branded-journals-and-planners", title: "Branded Journals & Planners", category: "Stationery", group: "stationery", fromKes: 800 },
+  ...gifts.map((gift) => ({
+    slug: giftSlug(gift),
+    title: gift.name,
+    category: giftCategories.find((item) => item.slug === gift.category)?.title ?? "Corporate Gifts",
+    group: "corporate-gifts" as const,
+    fromKes: gift.priceKes,
+  })),
 ];
 
 export function productBySlug(slug: string) {
