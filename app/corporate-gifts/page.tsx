@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 const faqs = [
   { q: "What does the price include?", a: "The item with your logo printed or engraved in one position. In gift sets, every item in the box is branded. Extra positions, names and gift boxing are quoted on request." },
-  { q: "Is there a minimum order?", a: "Yes, each gift shows its minimum: 50 pieces for pens, lanyards and other small giveaways, 20 or 10 for mid-priced items, and one piece for every executive gift set and other items from KES 3,000." },
+  { q: "Is there a minimum order?", a: "No. Every gift can be ordered from a single piece, and larger orders get volume discounts." },
   { q: "Do you give discounts on large orders?", a: `Yes, on the whole line once you order enough of one item: ${GIFT_VOLUME_DISCOUNTS.map((band) => `${band.percent}% off from ${band.minQty} pieces`).join(", ")}. The cart applies it automatically.` },
   { q: "How long does branding take?", a: "About 3 business days after you approve the logo proof." },
   { q: "Do you deliver outside Nairobi?", a: `Yes, to every county. Delivery is ${formatKes(NAIROBI_DELIVERY_KES)} in Nairobi and ${formatKes(OUTSIDE_NAIROBI_DELIVERY_KES)} elsewhere, free over ${formatKes(FREE_DELIVERY_FROM_KES)}. You can also collect at ${pickup.address}.` },
@@ -68,7 +68,7 @@ export default function CorporateGiftsPage() {
                     {gift.colours && <p className="mt-1 text-xs text-neutral-500">{gift.colours}</p>}
                     <div className="mt-auto pt-3">
                       <p className="font-mono text-base font-bold tabular-nums text-[#ff0030]">{formatKes(gift.priceKes)}</p>
-                      <p className="text-[11px] text-neutral-500">each, with your logo · min {gift.moq} pc{gift.moq === 1 ? "" : "s"}</p>
+                      <p className="text-[11px] text-neutral-500">each, with your logo</p>
                       <span className="mt-3 inline-flex h-10 w-full items-center justify-center rounded-xl border border-neutral-300 text-xs font-black uppercase tracking-widest text-neutral-900">Order</span>
                     </div>
                   </div>

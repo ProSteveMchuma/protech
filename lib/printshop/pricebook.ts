@@ -2223,7 +2223,7 @@ export const priceBooks: Record<string, PriceEntry> = {
     "unitKes": 1200
   },
   "branded-2027-diary": {
-    "minQty": 10,
+    "minQty": 1,
     "maxQty": 5000,
     "step": 1,
     "unitKes": 1150,

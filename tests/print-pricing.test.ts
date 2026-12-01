@@ -124,7 +124,7 @@ test("shelf prices match the 2027 catalogue", () => {
     "telescopic-banners-printing": 11000,
     "nametags": 180,
     "branded-caps": 400,
-    "branded-2027-diary": 11500,
+    "branded-2027-diary": 1150,
   };
   for (const [slug, kes] of Object.entries(expected)) {
     const product = productBySlug(slug);
@@ -138,8 +138,7 @@ test("every corporate gift is a priced shop product with its own photo", () => {
     const product = productBySlug(giftSlug(gift));
     assert.ok(product, gift.code);
     assert.equal(product.group, "corporate-gifts");
-    const off = gift.moq >= 50 ? 0.95 : 1;
-    assert.equal(shelfKes(product), Math.round(gift.priceKes * gift.moq * off), gift.code);
+    assert.equal(shelfKes(product), gift.priceKes, gift.code);
     assert.equal(productImage(product), gift.image, gift.code);
   }
 });
@@ -153,11 +152,11 @@ test("homepage featured gifts all resolve to shop products", async () => {
   for (const slug of slugs) assert.ok(productBySlug(slug), slug);
 });
 
-test("gifts carry a 40% markup, minimum orders and volume discounts", () => {
+test("gifts sell from one piece with volume discounts", () => {
   const pen = gifts.find((gift) => gift.code === "PP-PN-06")!;
   const product = productBySlug(giftSlug(pen))!;
   const spec = defaultSpec(product)!;
-  assert.equal(quoteProduct(product, { ...spec, quantity: 5 })!.quantity, 50);
+  assert.equal(quoteProduct(product, { ...spec, quantity: 1 })!.totalKes, pen.priceKes);
   const at50 = quoteProduct(product, { ...spec, quantity: 50 })!;
   assert.equal(at50.totalKes, Math.round(pen.priceKes * 50 * 0.95));
   const at500 = quoteProduct(product, { ...spec, quantity: 500 })!;
