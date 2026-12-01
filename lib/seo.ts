@@ -2,6 +2,7 @@ import { business, pickup } from "./config.ts";
 import { groupBySlug, products, type CatalogProduct, type ShopGroupSlug } from "./printshop/catalog.ts";
 import { faqs } from "./printshop/content.ts";
 import { absoluteImage, groupImage, productImage } from "./printshop/images.ts";
+import { RETURN_WINDOW_DAYS, RETURNS_PATH } from "./printshop/returns.ts";
 import { towns } from "./printshop/towns.ts";
 import { FREE_DELIVERY_FROM_KES, formatKes, NAIROBI_DELIVERY_KES, OUTSIDE_NAIROBI_DELIVERY_KES, shelfOffer } from "./printshop/pricing.ts";
 import { whatsappNumber } from "./whatsapp.ts";
@@ -106,6 +107,17 @@ export function productJsonLd(product: CatalogProduct, description: string) {
             seller: { "@id": BUSINESS_ID },
             // The shelf price is for the smallest published run, not one piece.
             eligibleQuantity: { "@type": "QuantitativeValue", value: offer.quantity, unitCode: "C62" },
+            hasMerchantReturnPolicy: {
+              "@type": "MerchantReturnPolicy",
+              applicableCountry: "KE",
+              merchantReturnLink: absoluteUrl(RETURNS_PATH),
+              // Correct custom prints are final; defects get a free reprint or refund within the window.
+              returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+              merchantReturnDays: RETURN_WINDOW_DAYS,
+              returnMethod: "https://schema.org/ReturnByMail",
+              returnFees: "https://schema.org/FreeReturn",
+              itemCondition: "https://schema.org/DamagedCondition",
+            },
             shippingDetails: {
               "@type": "OfferShippingDetails",
               shippingDestination: { "@type": "DefinedRegion", addressCountry: "KE" },
