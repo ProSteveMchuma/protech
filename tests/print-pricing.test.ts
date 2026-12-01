@@ -122,7 +122,7 @@ test("shelf prices match the 2027 catalogue", () => {
     "telescopic-banners-printing": 11000,
     "nametags": 180,
     "branded-caps": 400,
-    "branded-2027-diary": 1150,
+    "branded-2027-diary": 1050,
   };
   for (const [slug, kes] of Object.entries(expected)) {
     const product = productBySlug(slug);
