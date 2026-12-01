@@ -6,6 +6,7 @@ import { Logo } from "@/components/Logo";
 import { pickup } from "@/lib/config";
 import { formatKes, FREE_DELIVERY_FROM_KES } from "@/lib/printshop/pricing";
 import { useCart } from "./CartProvider";
+import { SearchBox } from "./SearchBox";
 
 const helpLinks = [
   { href: "/contact", label: "Contact" },
@@ -48,13 +49,7 @@ export function StoreHeader() {
           <Logo tone="shop" size={28} />
         </Link>
 
-        <form action="/shop" className="hidden min-w-0 max-w-2xl flex-1 md:block">
-          <label className="relative block">
-            <span className="sr-only">Search products</span>
-            <svg className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14z" /></svg>
-            <input name="q" placeholder="Search cards, banners, apparel…" className="h-11 w-full rounded-full border border-neutral-200 bg-neutral-50 pl-11 pr-4 text-sm outline-none focus:border-[#ff0030] focus:bg-white" />
-          </label>
-        </form>
+        <SearchBox placeholder="Search cards, banners, gifts, flasks…" className="hidden min-w-0 max-w-2xl flex-1 md:block" />
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-4">
           <Link href="/shop" className="hidden text-sm font-black text-neutral-950 lg:inline">Shop</Link>
@@ -86,13 +81,9 @@ export function StoreHeader() {
         </div>
       </div>
 
-      <form action="/shop" className="border-t border-neutral-100 px-4 pb-3 pt-2 md:hidden">
-        <label className="relative block">
-          <span className="sr-only">Search products</span>
-          <svg className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14z" /></svg>
-          <input name="q" placeholder="Search the catalogue" className="h-11 w-full rounded-full border border-neutral-200 bg-neutral-50 pl-11 pr-4 text-sm outline-none focus:border-[#ff0030]" />
-        </label>
-      </form>
+      <div className="border-t border-neutral-100 px-4 pb-3 pt-2 md:hidden">
+        <SearchBox placeholder="Search products, gifts, prices…" />
+      </div>
     </header>
   );
 }
