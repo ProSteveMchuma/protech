@@ -142,3 +142,12 @@ test("every corporate gift is a priced shop product with its own photo", () => {
     assert.equal(productImage(product), gift.image, gift.code);
   }
 });
+
+test("homepage featured gifts all resolve to shop products", async () => {
+  const { readFileSync } = await import("node:fs");
+  const source = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
+  const list = source.match(/featuredGiftSlugs = \[([\s\S]*?)\]/)?.[1] ?? "";
+  const slugs = [...list.matchAll(/"([^"]+)"/g)].map((match) => match[1]);
+  assert.equal(slugs.length, 8);
+  for (const slug of slugs) assert.ok(productBySlug(slug), slug);
+});
