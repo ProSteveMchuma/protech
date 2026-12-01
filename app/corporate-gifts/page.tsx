@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { business, pickup } from "@/lib/config";
-import { giftCategories, gifts } from "@/lib/printshop/gifts";
+import { SMALL_ORDER_MIN_BRANDING_KES, SMALL_ORDER_PIECES, giftCategories, gifts } from "@/lib/printshop/gifts";
 import { FREE_DELIVERY_FROM_KES, NAIROBI_DELIVERY_KES, OUTSIDE_NAIROBI_DELIVERY_KES, formatKes } from "@/lib/printshop/pricing";
 import { breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
 import { whatsappHref } from "@/lib/whatsapp";
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 const faqs = [
   { q: "What does the price include?", a: "The item with your logo printed or engraved in one position. Extra positions, names and gift boxing are quoted on request." },
-  { q: "Is there a minimum order?", a: "No. You can order a single piece. Orders of 50 or more get a written quote." },
+  { q: "Is there a minimum order?", a: `No. You can order a single piece. Orders under ${SMALL_ORDER_PIECES} pieces carry a minimum branding charge of ${formatKes(SMALL_ORDER_MIN_BRANDING_KES)} per order, and orders of 50 or more get a written quote.` },
   { q: "How long does branding take?", a: "About 3 business days after you approve the logo proof." },
   { q: "Do you deliver outside Nairobi?", a: `Yes, to every county. Delivery is ${formatKes(NAIROBI_DELIVERY_KES)} in Nairobi and ${formatKes(OUTSIDE_NAIROBI_DELIVERY_KES)} elsewhere, free over ${formatKes(FREE_DELIVERY_FROM_KES)}. You can also collect at ${pickup.address}.` },
 ];
