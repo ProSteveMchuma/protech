@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 const faqs = [
   { q: "What does the price include?", a: "Your logo debossed or printed in one position on the front cover. Name personalisation, gift boxes and branded pens are quoted on request." },
-  { q: "Is there a minimum order?", a: "The minimum is 10 diaries, in any mix of colours. Volume discounts start at 50: 5% off 50+, 10% off 100+, 12% off 250+ and 15% off 500+." },
+  { q: "Is there a minimum order?", a: "No. You can order a single branded diary. Volume discounts start at 50: 5% off 50+, 10% off 100+, 12% off 250+ and 15% off 500+." },
   { q: "How long does branding take?", a: "About 3 business days after you approve the logo proof. Order by mid-December to have diaries before the new year." },
   { q: "Do you deliver outside Nairobi?", a: `Yes, to every county. Delivery is ${formatKes(NAIROBI_DELIVERY_KES)} in Nairobi and ${formatKes(OUTSIDE_NAIROBI_DELIVERY_KES)} elsewhere, free on orders over ${formatKes(FREE_DELIVERY_FROM_KES)}. You can also collect at ${pickup.address}.` },
 ];
