@@ -33,6 +33,7 @@ export function StoreFooter() {
             <li><Link href="/print-on-demand" className="text-neutral-400 hover:text-white">How ordering works</Link></li>
             <li><Link href="/packages" className="text-neutral-400 hover:text-white">Business packages</Link></li>
             <li><Link href="/diaries" className="text-neutral-400 hover:text-white">2027 diaries</Link></li>
+            <li><Link href="/corporate-gifts" className="text-neutral-400 hover:text-white">Corporate gifts</Link></li>
           </ul>
           <h2 className="mb-5 mt-8 text-xs font-bold uppercase tracking-wider text-white">Solutions</h2>
           <ul className="space-y-3 text-sm">
