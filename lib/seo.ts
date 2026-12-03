@@ -6,6 +6,7 @@ import { RETURN_WINDOW_DAYS, RETURNS_PATH } from "./printshop/returns.ts";
 import { towns } from "./printshop/towns.ts";
 import { FREE_DELIVERY_FROM_KES, formatKes, NAIROBI_DELIVERY_KES, OUTSIDE_NAIROBI_DELIVERY_KES, shelfOffer } from "./printshop/pricing.ts";
 import { whatsappNumber } from "./whatsapp.ts";
+import { services, type ServiceSlug } from "./printshop/services.ts";
 
 export const SITE_URL = "https://www.proinnovationtech.co.ke";
 const BUSINESS_ID = `${SITE_URL}/#business`;
@@ -53,11 +54,43 @@ export const localBusinessJsonLd = {
     addressCountry: "KE",
   },
   areaServed: [{ "@type": "Country", name: "Kenya" }, ...towns.map((town) => ({ "@type": "City", name: town.name }))],
+  makesOffer: services.map((service) => ({
+    "@type": "Offer",
+    itemOffered: { "@type": "Service", name: service.title, url: absoluteUrl(service.href) },
+  })),
   openingHoursSpecification: [
     { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "18:00" },
     { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "09:00", closes: "16:00" },
   ],
 };
+
+/** Service schema with real prices, so search results can show "from KES" for each service. */
+export function serviceJsonLd(slug: ServiceSlug, description: string, offers: { name: string; priceKes: number; unit?: string }[]) {
+  const service = services.find((item) => item.slug === slug)!;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${absoluteUrl(service.href)}#service`,
+    name: service.title,
+    serviceType: service.serviceType,
+    description,
+    url: absoluteUrl(service.href),
+    provider: { "@id": BUSINESS_ID },
+    areaServed: { "@type": "Country", name: "Kenya" },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: `${service.title} prices`,
+      itemListElement: offers.map((offer) => ({
+        "@type": "Offer",
+        name: offer.name,
+        price: offer.priceKes,
+        priceCurrency: "KES",
+        ...(offer.unit ? { priceSpecification: { "@type": "UnitPriceSpecification", price: offer.priceKes, priceCurrency: "KES", unitText: offer.unit } } : {}),
+        availability: "https://schema.org/InStock",
+      })),
+    },
+  };
+}
 
 export const websiteJsonLd = {
   "@context": "https://schema.org",

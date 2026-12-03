@@ -1,3 +1,4 @@
+import type { ServiceSlug } from "./services.ts";
 import { formatKes, FREE_DELIVERY_FROM_KES, OUTSIDE_NAIROBI_DELIVERY_KES } from "./pricing.ts";
 
 // Landing pages for the buyer groups ProPrint sells to. Each targets the phrases those buyers
@@ -13,11 +14,14 @@ export type Solution = {
   includes: string[];
   products: string[];
   faqs: { q: string; a: string }[];
+  /** Office services this buyer usually needs alongside print. */
+  services?: ServiceSlug[];
 };
 
 export const solutions: Solution[] = [
   {
     slug: "sacco-agm-materials",
+    services: ["bulk-printing", "scanning", "web-design"],
     nav: "Sacco AGM materials",
     h1: "Sacco AGM materials and delegate kits",
     seoTitle: "Sacco AGM Materials, Delegate Kits and Banners in Kenya",
@@ -44,6 +48,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: "school-branding",
+    services: ["bulk-printing", "web-design", "scanning"],
     nav: "School branding",
     h1: "School branding, house T-shirts and certificates",
     seoTitle: "School Branding in Kenya: House T-Shirts and Certificates",
@@ -69,6 +74,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: "corporate-gifts",
+    services: ["graphic-design"],
     nav: "Corporate gifts",
     h1: "Corporate gifts and branded merchandise",
     seoTitle: "Corporate Gifts and Branded Merchandise in Kenya",
@@ -93,6 +99,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: "campaign-materials",
+    services: ["graphic-design", "web-design"],
     nav: "Campaign materials",
     h1: "Campaign materials printing",
     seoTitle: "Campaign Materials Printing in Kenya: T-Shirts, Posters",
@@ -117,6 +124,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: "church-printing",
+    services: ["bulk-printing", "web-design"],
     nav: "Church printing",
     h1: "Church printing and branding",
     seoTitle: "Church Printing in Kenya: Banners, T-Shirts, Programmes",
@@ -141,6 +149,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: "ngo-visibility-materials",
+    services: ["bulk-printing", "scanning", "web-design"],
     nav: "NGO visibility materials",
     h1: "NGO visibility and IEC materials",
     seoTitle: "NGO Visibility Materials and IEC Printing in Kenya",

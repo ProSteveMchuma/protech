@@ -4,17 +4,19 @@ import { JsonLd } from "@/components/JsonLd";
 import { BulkPrintCalculator } from "@/components/services/BulkPrintCalculator";
 import { formatKes } from "@/lib/printshop/pricing";
 import { printTiers } from "@/lib/printshop/services";
-import { breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
+import { RelatedServices } from "@/components/services/RelatedServices";
+import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from "@/lib/seo";
 import { whatsappHref } from "@/lib/whatsapp";
 
 const lowest = printTiers[printTiers.length - 1];
 const description = `Bulk document printing in Nairobi from ${formatKes(lowest.bw)} a page. Upload a PDF, see the price instantly. Exam papers, reports, manuals and programmes, bound and delivered.`;
 
 export const metadata: Metadata = {
-  title: "Bulk Printing in Nairobi: Instant Price per Page",
+  title: `Bulk Printing in Nairobi | From ${formatKes(lowest.bw)} a Page`,
   description,
   alternates: { canonical: "/bulk-printing" },
-  openGraph: { title: "Bulk document printing | ProPrint", description, url: "/bulk-printing" },
+  openGraph: { title: "Bulk document printing in Nairobi | ProPrint", description, url: "/bulk-printing" },
+  keywords: ["bulk printing Nairobi", "document printing Nairobi", "photocopy price per page Kenya", "exam paper printing", "printing cost per page Kenya", "report binding Nairobi"],
 };
 
 const uses = [
@@ -25,6 +27,7 @@ const uses = [
 ];
 
 const faqs = [
+  { q: "How much is printing per page in Nairobi?", a: `Black and white starts at ${formatKes(printTiers[0].bw)} a side for small jobs and drops to ${formatKes(lowest.bw)} a side from ${lowest.from.toLocaleString("en-KE")} sides. Colour runs from ${formatKes(printTiers[0].colour)} down to ${formatKes(lowest.colour)} a side.` },
   { q: "How is the price worked out?", a: "By the number of printed sides in the whole job. The more you print, the lower the rate per side, and the calculator shows it before you order." },
   { q: "What file should I send?", a: "A PDF is best because it keeps your layout. Word files are fine; we convert them and send a PDF for you to check first." },
   { q: "How fast is it?", a: "Most jobs are ready in 1 to 3 working days. Tell us your deadline and we confirm it before printing." },
@@ -34,7 +37,7 @@ const faqs = [
 export default function BulkPrintingPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <JsonLd data={[breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Services", path: "/business-services" }, { name: "Bulk printing", path: "/bulk-printing" }]), faqJsonLd(faqs)]} />
+      <JsonLd data={[breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Services", path: "/business-services" }, { name: "Bulk printing", path: "/bulk-printing" }]), faqJsonLd(faqs), serviceJsonLd("bulk-printing", description, printTiers.flatMap((tier) => [{ name: `Black and white, from ${tier.from.toLocaleString("en-KE")} sides`, priceKes: tier.bw, unit: "per A4 side" }, { name: `Colour, from ${tier.from.toLocaleString("en-KE")} sides`, priceKes: tier.colour, unit: "per A4 side" }]))]} />
       <nav aria-label="Breadcrumb" className="text-sm text-neutral-500"><Link href="/">Home</Link> / <Link href="/business-services">Services</Link> / Bulk printing</nav>
       <p className="mt-4 text-xs font-black uppercase tracking-[0.2em] text-[#ff0030]">Bulk document printing</p>
       <h1 className="mt-3 max-w-3xl font-display text-4xl font-medium leading-tight tracking-tight sm:text-6xl">Drop in a PDF. See the price. Done.</h1>
@@ -71,11 +74,14 @@ export default function BulkPrintingPage() {
         </ul>
       </section>
 
-      <section className="mt-12 rounded-3xl bg-[#fff5f6] p-6 sm:p-8">
-        <dl className="grid gap-5 lg:grid-cols-2">
+      <section className="mt-12 rounded-3xl bg-[#fff5f6] p-6 sm:p-8" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" className="font-display text-3xl font-medium tracking-tight">Bulk printing questions</h2>
+        <dl className="mt-6 grid gap-5 lg:grid-cols-2">
           {faqs.map((faq) => <div key={faq.q}><dt className="font-bold">{faq.q}</dt><dd className="mt-1 text-sm leading-6 text-neutral-600">{faq.a}</dd></div>)}
         </dl>
       </section>
+
+      <RelatedServices current="bulk-printing" />
     </div>
   );
 }

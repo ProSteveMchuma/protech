@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { printTiers, quoteBulkPrint, quoteScan, quoteWebsite, scanRates, webPackages } from "../lib/printshop/services.ts";
+import { printTiers, quoteBulkPrint, quoteScan, quoteWebsite, scanRates, services, webPackages } from "../lib/printshop/services.ts";
 
 // Estimated costs, kept here rather than in lib so they never reach the browser.
 // Paper ~KES 1.10 a sheet, toner and wear ~0.9 (B/W) or ~6.5 (colour) a side; staff ~KES 1,000/hour.
@@ -41,9 +41,13 @@ test("scan quote switches to the bulk rate and waives pickup on big jobs", () =>
   assert.equal(bulk.totalKes, 6000 * 4 + 10 * 50);
 });
 
-test("website builder adds extras and a 50% deposit", () => {
+test("website builder adds extras and a 60% deposit", () => {
   const quote = quoteWebsite("business", { pages: 2, logo: 1 }, true);
   assert.equal(quote.buildKes, 45_000 + 8_000 + 5_000);
-  assert.equal(quote.depositKes, 29_000);
+  assert.equal(quote.depositKes, 34_800);
   assert.equal(quote.monthlyKes, 2_500);
+});
+
+test("every service lists a positive starting price", () => {
+  for (const service of services) assert.ok(service.fromKes > 0, service.slug);
 });

@@ -3,6 +3,8 @@
 // toner, machine wear and staff time); tests/services.test.ts holds those cost estimates so the
 // margin check never ships to the browser.
 
+import { productBySlug } from "./catalog.ts";
+
 export type PrintColour = "bw" | "colour";
 export type PrintTier = { from: number; bw: number; colour: number };
 
@@ -106,7 +108,7 @@ export const webPackages: WebPackage[] = [
 export const WEB_CARE_MONTHLY_KES = 2_500;
 export const WEB_EXTRA_HOUR_KES = 1_500;
 export const WEB_REVISION_ROUNDS = 2;
-export const DEPOSIT_PERCENT = 50;
+export const DEPOSIT_PERCENT = 60;
 /** Print and scan jobs above this start with a deposit, so large runs never go out unpaid. */
 export const DEPOSIT_FROM_KES = 10_000;
 
@@ -131,9 +133,18 @@ export function quoteWebsite(packageSlug: WebPackage["slug"], addOns: Partial<Re
   return { pkg, extras: extras.filter((item) => item.kes > 0), buildKes, depositKes: Math.ceil((buildKes * DEPOSIT_PERCENT) / 100), monthlyKes: care ? WEB_CARE_MONTHLY_KES : 0 };
 }
 
-export const services = [
-  { href: "/web-design", title: "Website design", line: `Landing pages from KES ${webPackages[0].priceKes.toLocaleString("en-KE")}, shops with M-Pesa checkout.` },
-  { href: "/bulk-printing", title: "Bulk document printing", line: `Upload a PDF and see the price. From KES ${printTiers[printTiers.length - 1].bw} a page.` },
-  { href: "/scanning", title: "Scanning and digitisation", line: `Turn files into searchable PDFs from KES ${scanRates.bulk.perPageKes} a page.` },
-  { href: "/product/graphic-design-service", title: "Graphic design", line: "Logos, flyers, social posts and print-ready artwork." },
+const graphicDesign = productBySlug("graphic-design-service");
+
+export type ServiceSlug = "web-design" | "bulk-printing" | "scanning" | "graphic-design";
+
+export const services: { slug: ServiceSlug; href: string; title: string; line: string; fromKes: number; unit: string; serviceType: string }[] = [
+  { slug: "web-design", href: "/web-design", title: "Website design", line: `Landing pages from KES ${webPackages[0].priceKes.toLocaleString("en-KE")}, shops with M-Pesa checkout.`, fromKes: webPackages[0].priceKes, unit: "per website", serviceType: "Website design" },
+  { slug: "bulk-printing", href: "/bulk-printing", title: "Bulk document printing", line: `Upload a PDF and see the price. From KES ${printTiers[printTiers.length - 1].bw} a page.`, fromKes: printTiers[printTiers.length - 1].bw, unit: "per page", serviceType: "Document printing" },
+  { slug: "scanning", href: "/scanning", title: "Scanning and digitisation", line: `Turn files into searchable PDFs from KES ${scanRates.bulk.perPageKes} a page.`, fromKes: scanRates.bulk.perPageKes, unit: "per page", serviceType: "Document scanning" },
+  { slug: "graphic-design", href: "/product/graphic-design-service", title: "Graphic design", line: "Logos, flyers, social posts and print-ready artwork.", fromKes: graphicDesign?.fromKes ?? 0, unit: "per design", serviceType: "Graphic design" },
 ];
+
+export function serviceBySlug(slug: ServiceSlug) {
+  return services.find((service) => service.slug === slug)!;
+}
+
