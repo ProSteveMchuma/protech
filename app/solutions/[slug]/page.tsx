@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { serviceBySlug } from "@/lib/printshop/services";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { ProductCard } from "@/components/store/ProductCard";
@@ -94,6 +95,22 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
           Questions about your order? <a href={whatsappHref(`Hello ProPrint, a question about ${solution.nav.toLowerCase()}.`)} className="font-semibold text-neutral-950 underline decoration-red-200 underline-offset-2" target="_blank" rel="noopener noreferrer">WhatsApp {whatsappDisplay()}</a>.
         </p>
       </section>
+
+      {solution.services?.length ? (
+        <section className="mt-12" aria-labelledby="solution-services">
+          <h2 id="solution-services" className="font-display text-2xl font-medium">Office services that go with it</h2>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {solution.services.map((slug) => serviceBySlug(slug)).map((service) => (
+              <li key={service.slug}>
+                <Link href={service.href} className="group flex h-full flex-col rounded-2xl border border-neutral-200 p-5 hover:border-[#ff0030]">
+                  <span className="font-black group-hover:text-[#ff0030]">{service.title}</span>
+                  <span className="mt-1 text-sm leading-6 text-neutral-600">{service.line}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       <section className="mt-12" aria-labelledby="solution-more">
         <h2 id="solution-more" className="text-sm font-black uppercase tracking-widest text-neutral-500">More solutions</h2>
