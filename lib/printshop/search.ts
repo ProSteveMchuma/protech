@@ -96,6 +96,9 @@ const synonymGroups: string[][] = [
   ["usb", "flash", "drive", "flashdisk"],
   ["desk", "organizer", "organiser", "stand", "holder"],
   ["earbuds", "earphones", "headphones"],
+  ["website", "web", "site", "webdesign"],
+  ["photocopy", "photocopie", "copy", "copie", "printout"],
+  ["scan", "scanning", "digitise", "digitize", "digitisation"],
 ];
 
 const stopWords = new Set(["the", "a", "an", "for", "and", "with", "of", "in", "to", "my", "our", "i", "need", "want", "buy", "kenya", "nairobi", "printing", "print", "printed", "branded", "branding", "custom", "customised", "customized", "logo", "price", "prices", "cost", "pcs", "pieces", "piece"]);
@@ -318,6 +321,10 @@ export function matchCategories(query: string) {
 const sitePages: { href: string; label: string; words: string }[] = [
   { href: "/corporate-gifts", label: "All corporate gifts", words: "corporate gifts gift sets executive client staff giveaways merchandise" },
   { href: "/diaries", label: "2027 diaries", words: "diary diaries 2027 a4 b5 a5 planner organiser" },
+  { href: "/web-design", label: "Website design", words: "website websites web design site developer ecommerce online shop landing page domain hosting" },
+  { href: "/bulk-printing", label: "Bulk printing: instant price", words: "bulk printing print photocopy photocopies copies document documents pdf exam papers report manual handouts" },
+  { href: "/scanning", label: "Scanning and digitisation", words: "scan scanning scanner digitise digitize digitisation archive records files pdf" },
+  { href: "/business-services", label: "Business services", words: "services service office" },
   { href: "/packages", label: "Business print packages", words: "package packages bundle starter kit startup" },
   { href: "/solutions", label: "Printing by organisation", words: "sacco school church ngo campaign agm organisation solutions" },
   { href: "/returns", label: "Returns and reprints", words: "return returns refund reprint defect damaged" },

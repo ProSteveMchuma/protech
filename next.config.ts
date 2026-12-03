@@ -15,6 +15,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Document printing now has its own instant-price page.
+      { source: "/product/document-printing", destination: "/bulk-printing", permanent: true },
       { source: "/services", destination: "/#products", permanent: true },
       { source: "/services/:path*", destination: "/#products", permanent: true },
       { source: "/guides/:path*", destination: "/", permanent: true },

@@ -1,3 +1,4 @@
+import { services } from "@/lib/printshop/services";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -168,6 +169,29 @@ export default function HomePage() {
               {featuredGifts.map((product) => <ProductCard key={product.slug} product={product} />)}
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-8 lg:px-12" aria-labelledby="business-services-heading">
+        <div className="rounded-3xl bg-neutral-950 p-6 text-white sm:p-10">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-[11px] font-black uppercase tracking-[0.2em] text-[#ff6b84]">New</p>
+              <h2 id="business-services-heading" className="mt-2 font-display text-3xl font-medium tracking-tight sm:text-4xl">More than print</h2>
+            </div>
+            <Link href="/business-services" className="-my-3 py-3 text-xs font-black uppercase tracking-widest text-[#ff6b84]">All services</Link>
+          </div>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-3">
+            {services.slice(0, 3).map((service) => (
+              <li key={service.href}>
+                <Link href={service.href} className="flex h-full flex-col rounded-2xl bg-white/5 p-5 ring-1 ring-white/10 hover:bg-white/10">
+                  <span className="text-lg font-black">{service.title}</span>
+                  <span className="mt-1 text-sm leading-6 text-neutral-300">{service.line}</span>
+                  <span className="mt-3 text-xs font-black uppercase tracking-widest text-[#ff6b84]">Get a price →</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

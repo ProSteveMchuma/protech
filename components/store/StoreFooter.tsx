@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { business, pickup } from "@/lib/config";
 import { shopGroups } from "@/lib/printshop/catalog";
+import { services } from "@/lib/printshop/services";
 import { solutions } from "@/lib/printshop/solutions";
 import { towns } from "@/lib/printshop/towns";
 import { whatsappDisplay, whatsappHref } from "@/lib/whatsapp";
@@ -34,6 +35,12 @@ export function StoreFooter() {
             <li><Link href="/packages" className="text-neutral-400 hover:text-white">Business packages</Link></li>
             <li><Link href="/diaries" className="text-neutral-400 hover:text-white">2027 diaries</Link></li>
             <li><Link href="/corporate-gifts" className="text-neutral-400 hover:text-white">Corporate gifts</Link></li>
+          </ul>
+          <h2 className="mb-5 mt-8 text-xs font-bold uppercase tracking-wider text-white">Services</h2>
+          <ul className="space-y-3 text-sm">
+            {services.map((service) => (
+              <li key={service.href}><Link href={service.href} className="text-neutral-400 hover:text-white">{service.title}</Link></li>
+            ))}
           </ul>
           <h2 className="mb-5 mt-8 text-xs font-bold uppercase tracking-wider text-white">Solutions</h2>
           <ul className="space-y-3 text-sm">
