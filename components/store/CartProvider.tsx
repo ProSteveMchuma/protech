@@ -25,6 +25,7 @@ type CartValue = {
   setQuantity: (lineId: string, quantity: number) => void;
   nudge: (lineId: string, direction: 1 | -1) => void;
   clear: () => void;
+  replace: (lines: Omit<CartLine, "lineId">[]) => void;
   drawerOpen: boolean;
   openDrawer: () => void;
   closeDrawer: () => void;
@@ -118,6 +119,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         }));
       },
       clear: () => writeCart([]),
+      replace: (lines) => writeCart(lines.map((line) => ({ ...line, lineId: crypto.randomUUID() }))),
       drawerOpen,
       openDrawer: () => setDrawerOpen(true),
       closeDrawer: () => setDrawerOpen(false),

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import Link from "next/link";
 import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
@@ -9,6 +9,21 @@ import { business, pickup } from "@/lib/config";
 import { counties } from "@/lib/printshop/content";
 import { FREE_DELIVERY_FROM_KES, formatKes, NAIROBI_DELIVERY_KES, OUTSIDE_NAIROBI_DELIVERY_KES, shippingFee } from "@/lib/printshop/pricing";
 import { useCart } from "./CartProvider";
+import { QUOTE_KEY, type StoredQuote } from "@/components/quotes/QuoteActions";
+import { sameLines } from "@/lib/printshop/price-lines";
+
+const noSubscribe = () => () => {};
+// Returns the raw string so the snapshot stays referentially stable; expired quotes read as none.
+function readStoredQuote() {
+  try {
+    const raw = localStorage.getItem(QUOTE_KEY);
+    if (!raw) return null;
+    const { validUntil } = JSON.parse(raw) as Pick<StoredQuote, "validUntil">;
+    return new Date(validUntil).getTime() < Date.now() ? null : raw;
+  } catch {
+    return null;
+  }
+}
 
 const schema = z.object({
   name: z.string().trim().min(2, "Enter the name on the M-Pesa account").max(80),
@@ -47,8 +62,22 @@ export function OrderForm() {
     resolver: zodResolver(schema),
     defaultValues: { name: "", email: "", phone: "", address: "", artwork: "", notes: "", mpesaCode: "", website: "" },
   });
-  const fee = shippingFee(cart.subtotal, method === "pickup" ? pickup.county : county, method);
-  const total = cart.subtotal + fee;
+  const storedQuote = useSyncExternalStore(noSubscribe, readStoredQuote, () => null);
+  // The agreed price only shows while the cart still matches the quote; the server checks again.
+  const quote = useMemo(() => {
+    if (!storedQuote) return null;
+    try {
+      const parsed = JSON.parse(storedQuote) as StoredQuote;
+      if (!sameLines(parsed.lines, cart.lines)) return null;
+      return parsed;
+    } catch {
+      return null;
+    }
+  }, [storedQuote, cart.lines]);
+  const discount = quote?.discountKes ?? 0;
+  const subtotal = cart.subtotal - discount;
+  const fee = shippingFee(subtotal, method === "pickup" ? pickup.county : county, method);
+  const total = subtotal + fee;
   const [name, phone, email, address, mpesaCode] = useWatch({ control: form.control, name: ["name", "phone", "email", "address", "mpesaCode"] });
 
   useEffect(() => {
@@ -132,6 +161,7 @@ export function OrderForm() {
         artwork: values.artwork,
         notes: values.notes,
         mpesaCode: code.toUpperCase(),
+        quoteId: quote?.id,
         lines: cart.lines.map((line) => ({
           lineId: line.lineId,
           slug: line.slug,
@@ -162,6 +192,11 @@ export function OrderForm() {
       setWarning(`The confirmed total is ${formatKes(payload.totalKes)}. We will match the M-Pesa amount against it.`);
     }
     cart.clear();
+    try {
+      localStorage.removeItem(QUOTE_KEY);
+    } catch {
+      // Nothing to clean up when storage is blocked.
+    }
     setDone(payload.orderId);
   }
 
@@ -355,6 +390,7 @@ export function OrderForm() {
         </ul>
         <dl className="mt-4 grid gap-2 border-t border-neutral-200 pt-4 text-sm">
           <div className="flex justify-between"><dt className="text-neutral-600">Subtotal</dt><dd className="font-mono tabular-nums">{formatKes(cart.subtotal)}</dd></div>
+          {quote && discount > 0 && <div className="flex justify-between text-[#ff0030]"><dt>Quote {quote.number}</dt><dd className="font-mono tabular-nums">−{formatKes(discount)}</dd></div>}
           <div className="flex justify-between"><dt className="text-neutral-600">{method === "pickup" ? "Collection" : `Delivery · ${county}`}</dt><dd className="font-mono tabular-nums">{fee === 0 ? "Free" : formatKes(fee)}</dd></div>
           <div className="flex justify-between pt-2 text-base"><dt>Total</dt><dd className="font-mono tabular-nums">{formatKes(total)}</dd></div>
         </dl>

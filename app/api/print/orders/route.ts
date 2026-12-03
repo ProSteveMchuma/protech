@@ -1,29 +1,12 @@
 import crypto from "crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { productBySlug } from "@/lib/printshop/catalog";
-import { quoteProduct, shippingFee, type QuoteSpec, type Turnaround } from "@/lib/printshop/pricing";
+import { shippingFee } from "@/lib/printshop/pricing";
+import { lineSchema, priceLines, sameLines } from "@/lib/printshop/price-lines";
+import { priceAllowed } from "@/lib/printshop/negotiation";
+import { getQuote, markQuoteOrdered, quoteExpired } from "@/lib/quotes";
 import { savePrintOrder } from "@/lib/print-orders";
 import { sendNotification } from "@/lib/email";
-
-const turnaround = z.enum(["standard", "express", "rush"]);
-
-const specSchema = z.object({
-  slug: z.string().trim().min(1).max(120),
-  quantity: z.number().int().positive().max(20000),
-  group: z.string().max(180).optional(),
-  options: z.record(z.string(), z.string().max(120)).optional(),
-  attrs: z.record(z.string(), z.string().max(120)).optional(),
-  turnaround,
-  width: z.number().positive().max(100).optional(),
-  height: z.number().positive().max(100).optional(),
-  pages: z.number().int().positive().max(800).optional(),
-  color: z.enum(["bw", "color"]).optional(),
-  size: z.string().max(120).optional(),
-  paper: z.string().max(120).optional(),
-  cover: z.string().max(120).optional(),
-  binding: z.string().max(120).optional(),
-});
 
 const orderSchema = z.object({
   email: z.string().trim().email().max(200),
@@ -36,12 +19,8 @@ const orderSchema = z.object({
   notes: z.string().trim().max(2000).optional(),
   mpesaCode: z.string().trim().min(6).max(20),
   website: z.string().max(200).optional(),
-  lines: z.array(z.object({
-    lineId: z.string().trim().min(8).max(80).optional(),
-    slug: z.string(),
-    quantity: z.number().int().positive(),
-    spec: specSchema,
-  })).min(1).max(30),
+  quoteId: z.string().uuid().optional(),
+  lines: z.array(lineSchema).min(1).max(30),
 });
 
 function keepLineId(value: string | undefined) {
@@ -64,30 +43,36 @@ export async function POST(req: Request) {
     }
     if (parsed.data.website) return NextResponse.json({ success: true, orderId: "received" });
 
-    const lines = [];
-    for (const line of parsed.data.lines) {
-      const product = productBySlug(line.spec.slug);
-      if (!product) return NextResponse.json({ success: false, error: "One product is no longer available" }, { status: 400 });
-      const spec: QuoteSpec = { ...line.spec, slug: product.slug, quantity: line.quantity, turnaround: line.spec.turnaround as Turnaround };
-      const quoted = quoteProduct(product, spec);
-      if (!quoted) return NextResponse.json({ success: false, error: `${product.title} needs a custom quote` }, { status: 400 });
-      lines.push({
-        lineId: keepLineId(line.lineId),
-        slug: product.slug,
-        title: product.title,
-        quantity: quoted.quantity,
-        totalKes: quoted.totalKes,
-        summary: quoted.summary,
-        spec: { ...spec, quantity: quoted.quantity, turnaround: quoted.job.turnaround },
-        job: quoted.job,
-        fileState: "missing" as const,
-      });
+    const priced = priceLines(parsed.data.lines);
+    if ("error" in priced) return NextResponse.json({ success: false, error: priced.error }, { status: 400 });
+    const lines = priced.lines.map((line) => ({
+      lineId: keepLineId(line.lineId),
+      slug: line.slug,
+      title: line.title,
+      quantity: line.quantity,
+      totalKes: line.totalKes,
+      summary: line.summary,
+      spec: line.spec,
+      job: line.job,
+      fileState: "missing" as const,
+    }));
+
+    // A quote's agreed price only applies while it is valid and the cart still matches it.
+    let discountKes = 0;
+    let quoteNote = "";
+    const quote = parsed.data.quoteId ? await getQuote(parsed.data.quoteId).catch(() => null) : null;
+    if (quote && quote.status === "open" && !quoteExpired(quote) && quote.discountKes > 0 && sameLines(quote.lines, lines) && priceAllowed(priced.subtotalKes, priced.subtotalKes - quote.discountKes)) {
+      discountKes = quote.discountKes;
+      quoteNote = `Quote ${quote.number}: agreed discount KES ${discountKes.toLocaleString("en-KE")}${quote.extras.length ? `. Includes: ${quote.extras.join("; ")}` : ""}`;
+    } else if (quote && !quoteExpired(quote) && sameLines(quote.lines, lines)) {
+      quoteNote = `Quote ${quote.number}${quote.extras.length ? `. Includes: ${quote.extras.join("; ")}` : ""}`;
     }
 
     const shopUser = await import("@/lib/shop-session").then((mod) => mod.currentShopUser()).catch(() => null);
-    const subtotalKes = lines.reduce((sum, line) => sum + line.totalKes, 0);
+    const subtotalKes = priced.subtotalKes - discountKes;
     const deliveryKes = shippingFee(subtotalKes, parsed.data.county, parsed.data.fulfillment);
     const totalKes = subtotalKes + deliveryKes;
+    const notes = [quoteNote, parsed.data.notes].filter(Boolean).join("\n\n") || undefined;
     const saved = await savePrintOrder({
       customer: {
         name: parsed.data.name,
@@ -98,7 +83,7 @@ export async function POST(req: Request) {
       },
       fulfillment: parsed.data.fulfillment,
       artwork: parsed.data.artwork,
-      notes: parsed.data.notes,
+      notes,
       mpesaCode: parsed.data.mpesaCode.toUpperCase(),
       lines,
       subtotalKes,
@@ -109,12 +94,13 @@ export async function POST(req: Request) {
     if (saved.duplicate) return NextResponse.json({ success: false, error: "That M-Pesa code is already on an order" }, { status: 409 });
     const order = saved.order;
     if (!order) return NextResponse.json({ success: false, error: "The order did not save" }, { status: 500 });
+    if (quote && quoteNote) await markQuoteOrdered(quote.id).catch(() => undefined);
 
     const rows = lines
       .map((line) => `<tr><td style="padding:8px 0;">${escapeHtml(line.title)} × ${line.quantity}<br><span style="color:#64748b">${escapeHtml(line.summary)}</span></td><td style="padding:8px 0;text-align:right;">KES ${line.totalKes.toLocaleString("en-KE")}</td></tr>`)
       .join("");
     const handoff = parsed.data.fulfillment === "pickup" ? "Collection" : "Delivery";
-    const html = `<p>Order <strong>${escapeHtml(order.id)}</strong> from ${escapeHtml(parsed.data.name)}.</p><p>${escapeHtml(parsed.data.phone)} · ${escapeHtml(parsed.data.email)}<br>${handoff}: ${escapeHtml(parsed.data.address)}, ${escapeHtml(parsed.data.county)}</p><table style="width:100%">${rows}</table><p>${handoff} KES ${deliveryKes.toLocaleString("en-KE")}<br><strong>Total KES ${totalKes.toLocaleString("en-KE")}</strong></p><p>M-Pesa ${escapeHtml(order.mpesaCode)}</p><p>Artwork: ${escapeHtml(parsed.data.artwork || "Not linked yet")}</p>`;
+    const html = `<p>Order <strong>${escapeHtml(order.id)}</strong> from ${escapeHtml(parsed.data.name)}.</p><p>${escapeHtml(parsed.data.phone)} · ${escapeHtml(parsed.data.email)}<br>${handoff}: ${escapeHtml(parsed.data.address)}, ${escapeHtml(parsed.data.county)}</p><table style="width:100%">${rows}</table>${quoteNote ? `<p>${escapeHtml(quoteNote)}</p>` : ""}<p>${handoff} KES ${deliveryKes.toLocaleString("en-KE")}<br><strong>Total KES ${totalKes.toLocaleString("en-KE")}</strong></p><p>M-Pesa ${escapeHtml(order.mpesaCode)}</p><p>Artwork: ${escapeHtml(parsed.data.artwork || "Not linked yet")}</p>`;
     await sendNotification({ subject: `[ProPrint] Order ${order.id.slice(0, 8)}`, html, replyTo: parsed.data.email });
     await sendNotification({
       to: parsed.data.email,
@@ -122,7 +108,7 @@ export async function POST(req: Request) {
       html: `<p>Hello ${escapeHtml(parsed.data.name)},</p><p>We received your order and will confirm M-Pesa code <strong>${escapeHtml(order.mpesaCode)}</strong> before printing.</p><p>Total <strong>KES ${totalKes.toLocaleString("en-KE")}</strong>.</p><p>Track it here: https://www.proinnovationtech.co.ke/orders/${order.id}</p>`,
     });
 
-    return NextResponse.json({ success: true, orderId: order.id, artworkToken: order.artworkToken, totalKes, deliveryKes, subtotalKes });
+    return NextResponse.json({ success: true, orderId: order.id, artworkToken: order.artworkToken, totalKes, deliveryKes, subtotalKes, discountKes });
   } catch (err) {
     console.error("[print-orders] Error:", err);
     return NextResponse.json({ success: false, error: "Failed to process the order" }, { status: 500 });

@@ -6,7 +6,7 @@ import { whatsappDisplay, whatsappHref } from "@/lib/whatsapp";
 import { useCart } from "./CartProvider";
 
 export function hidesStoreTabBar(pathname: string) {
-  return pathname === "/order" || pathname.startsWith("/orders/") || pathname === "/cart" || pathname.startsWith("/product/");
+  return pathname === "/order" || pathname.startsWith("/orders/") || pathname.startsWith("/quote/") || pathname === "/cart" || pathname.startsWith("/product/");
 }
 
 export function StoreTabBar() {
