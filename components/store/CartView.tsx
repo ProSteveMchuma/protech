@@ -6,6 +6,7 @@ import { productBySlug } from "@/lib/printshop/catalog";
 import { productImage } from "@/lib/printshop/images";
 import { formatKes, FREE_DELIVERY_FROM_KES } from "@/lib/printshop/pricing";
 import { useCart } from "./CartProvider";
+import { QuoteBuilder } from "@/components/quotes/QuoteBuilder";
 
 export function CartView() {
   const cart = useCart();
@@ -21,7 +22,7 @@ export function CartView() {
   }
 
   return (
-    <div>
+    <div className="pb-20 lg:pb-0">
       <h1 className="mb-6 text-2xl font-extrabold tracking-tight sm:mb-8 sm:text-3xl">Shopping cart</h1>
       <div className="flex flex-col gap-8 lg:flex-row">
         <ul className="space-y-4 lg:w-2/3">
@@ -52,7 +53,7 @@ export function CartView() {
           })}
         </ul>
         <aside className="lg:w-1/3">
-          <div className="rounded-2xl border border-neutral-100 bg-white p-6 shadow-sm lg:sticky lg:top-36">
+          <div className="rounded-2xl border border-neutral-100 bg-white p-6 shadow-sm lg:sticky lg:top-36 lg:max-h-[calc(100vh-10rem)] lg:overflow-y-auto">
             <h2 className="text-xl font-bold">Order summary</h2>
             <dl className="mt-6 space-y-4 text-sm text-neutral-600">
               <div className="flex justify-between gap-3">
@@ -70,6 +71,7 @@ export function CartView() {
             </dl>
             <p className="mt-4 text-xs leading-5 text-neutral-500">Free delivery over {formatKes(FREE_DELIVERY_FROM_KES)}. Collection at Karen Green, Langata Road is free. Pay by M-Pesa Paybill. We confirm the code before printing.</p>
             <Link href="/order" className="mt-6 hidden h-12 items-center justify-center rounded-full bg-[#ff0030] text-sm font-bold text-white lg:flex">Checkout now</Link>
+            <QuoteBuilder />
           </div>
         </aside>
       </div>

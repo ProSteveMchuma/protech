@@ -26,12 +26,15 @@ export function AppChrome({ children }: { children: ReactNode }) {
         </>
       ) : (
         <div className="bg-white text-neutral-950">
-          <StoreHeader />
+          {/* display:contents keeps the sticky header working; print hides the chrome so quotes print clean */}
+          <div className="contents print:hidden"><StoreHeader /></div>
           {children}
-          <StoreFooter />
-          <StoreTabBar />
-          <CartDrawer />
-          <WhatsAppButton />
+          <div className="contents print:hidden">
+            <StoreFooter />
+            <StoreTabBar />
+            <CartDrawer />
+            <WhatsAppButton />
+          </div>
         </div>
       )}
     </CartProvider>
