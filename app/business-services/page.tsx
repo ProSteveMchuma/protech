@@ -34,7 +34,7 @@ export default function ServicesPage() {
             "@context": "https://schema.org",
             "@type": "ItemList",
             name: "ProPrint office services",
-            itemListElement: services.map((service, index) => ({ "@type": "ListItem", position: index + 1, name: service.title, url: absoluteUrl(service.href) })),
+            itemListElement: [...services.map((service) => ({ name: service.title, href: service.href })), { name: "Tender bids", href: "/tenders" }].map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.name, url: absoluteUrl(item.href) })),
           },
         ]}
       />
@@ -53,6 +53,14 @@ export default function ServicesPage() {
             </Link>
           </li>
         ))}
+        <li>
+          <Link href="/tenders" className="group flex h-full flex-col rounded-3xl border border-neutral-200 p-6 hover:border-[#ff0030]">
+            <h2 className="text-xl font-black group-hover:text-[#ff0030]">Tender bids</h2>
+            <p className="mt-2 text-sm leading-6 text-neutral-600">Bid documents, compliance papers, tender alerts and printing, delivered before the closing date.</p>
+            <p className="mt-4 text-2xl font-black">Fixed quote per tender</p>
+            <span className="mt-3 text-xs font-black uppercase tracking-widest text-[#ff0030]">Plan my tender →</span>
+          </Link>
+        </li>
       </ul>
 
       <section className="mt-14 grid gap-6 rounded-3xl bg-[#fff5f6] p-6 sm:p-8 lg:grid-cols-[1fr_1.4fr]" aria-labelledby="services-faq">
