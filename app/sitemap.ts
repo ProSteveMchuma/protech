@@ -6,7 +6,7 @@ import { towns } from "@/lib/printshop/towns";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://www.proinnovationtech.co.ke";
-  const staticRoutes = ["", "/shop", "/packages", "/solutions", "/diaries", "/corporate-gifts", "/business-services", "/web-design", "/bulk-printing", "/scanning", "/printing", "/print-on-demand", "/about", "/contact", "/terms", "/returns", "/legal/privacy"];
+  const staticRoutes = ["", "/shop", "/packages", "/solutions", "/diaries", "/corporate-gifts", "/business-services", "/web-design", "/bulk-printing", "/scanning", "/tenders", "/printing", "/print-on-demand", "/about", "/contact", "/terms", "/returns", "/legal/privacy"];
   const lastModified = new Date();
   return [
     ...staticRoutes.map((path, index) => ({

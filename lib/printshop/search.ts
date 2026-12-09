@@ -323,6 +323,7 @@ const sitePages: { href: string; label: string; words: string }[] = [
   { href: "/diaries", label: "2027 diaries", words: "diary diaries 2027 a4 b5 a5 planner organiser" },
   { href: "/web-design", label: "Website design", words: "website websites web design site developer ecommerce online shop landing page domain hosting" },
   { href: "/bulk-printing", label: "Bulk printing: instant price", words: "bulk printing print photocopy photocopies copies document documents pdf exam papers report manual handouts" },
+  { href: "/tenders", label: "Tender bid preparation", words: "tender tenders bid bids bidding proposal rfp rfq agpo procurement compliance kra cr12 tax compliance certificate" },
   { href: "/scanning", label: "Scanning and digitisation", words: "scan scanning scanner digitise digitize digitisation archive records files pdf" },
   { href: "/business-services", label: "Business services", words: "services service office" },
   { href: "/packages", label: "Business print packages", words: "package packages bundle starter kit startup" },

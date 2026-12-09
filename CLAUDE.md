@@ -9,7 +9,9 @@ Shared project context for Claude Code and all agents working on this repo.
 - **Main business: the online print shop.** Business cards, flyers, banners, apparel, promo items, stickers and signage, stationery, packaging and photo prints. Prices are on the product. Customers pay by M-Pesa Paybill `767363`, then collect at Karen Green, Langata Road, or get delivery across Kenya.
 - **Side product: print software.** SerialPro (PDF numbering and imposition) and QuotePro (cost and price calculator) under `/tools`, with a founding beta at `/beta`. These pages use the separate dark "studio" chrome and are not indexed.
 
-The tender-management and virtual-assistant services this repo once sold were retired. Their URLs redirect in [next.config.ts](next.config.ts); the admin screen and lead emails can still display old tender leads.
+- **Tender bids** at `/tenders`: bid preparation, compliance pack, tender alerts and printing, quoted per tender. Requests go to `/api/tenders` and land in admin leads as "Tender Quote Request".
+
+The old tender-management and virtual-assistant services this repo once sold were retired. Their URLs redirect in [next.config.ts](next.config.ts); the admin screen and lead emails can still display old legacy tender leads.
 
 ## Tech stack
 
@@ -49,6 +51,7 @@ The tender-management and virtual-assistant services this repo once sold were re
 | `/tools/serialpro`, `/tools/quotepro`, `/beta`, `/feedback` | Print software (studio chrome) |
 | `/admin`, `/admin/orders/[id]` | Order desk, payments and leads |
 | `/api/print/orders`, `/api/print/artwork` | Place an order, upload artwork |
+| `/tenders`, `/api/tenders` | Tender bid services and quote requests |
 | `/api/notify` | Contact, beta and feedback submissions |
 
 ## Conventions
