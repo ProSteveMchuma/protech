@@ -18,17 +18,19 @@ export function StoreTabBar() {
   const items = [
     { href: "/", label: "Home", active: pathname === "/" },
     { href: "/shop", label: "Shop", active: shopActive },
+    { href: "/business-services", label: "Services", active: pathname === "/business-services" || ["/web-design", "/bulk-printing", "/scanning", "/tenders"].includes(pathname) },
     { href: "/cart", label: "Cart", active: pathname === "/cart", count: cart.count },
   ];
 
   return (
     <nav className="fixed inset-x-0 bottom-0 z-40 overflow-hidden border-t border-neutral-100 bg-white/90 pb-[env(safe-area-inset-bottom)] shadow-[0_-5px_20px_rgba(0,0,0,0.04)] backdrop-blur-md md:hidden" aria-label="Shop">
-      <ul className="grid h-16 grid-cols-4">
+      <ul className="grid h-16 grid-cols-5">
         {items.map((item) => (
           <li key={item.href}>
             <Link href={item.href} className={`relative flex h-full flex-col items-center justify-center gap-0.5 text-[11px] font-semibold ${item.active ? "text-[#ff0030]" : "text-neutral-500"}`}>
               {item.href === "/" && <HomeIcon active={item.active} />}
               {item.href === "/shop" && <ShopIcon active={item.active} />}
+              {item.href === "/business-services" && <ServicesIcon active={item.active} />}
               {item.href === "/cart" && (
                 <span className="relative">
                   <CartIcon active={item.active} />
@@ -65,6 +67,14 @@ function ShopIcon({ active }: { active: boolean }) {
   return (
     <svg className="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={active ? 2.4 : 2} aria-hidden="true">
       <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+    </svg>
+  );
+}
+
+function ServicesIcon({ active }: { active: boolean }) {
+  return (
+    <svg className="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={active ? 2.4 : 2} aria-hidden="true">
+      <rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" />
     </svg>
   );
 }

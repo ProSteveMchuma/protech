@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { formatKes } from "@/lib/printshop/pricing";
-import { services, type ServiceSlug } from "@/lib/printshop/services";
+import { servicePriceLabel, services, type ServiceSlug } from "@/lib/printshop/services";
 
 /** Cross-links between service pages: helps visitors find the next job and spreads link weight. */
 export function RelatedServices({ current, heading = "More from our office services" }: { current?: ServiceSlug; heading?: string }) {
@@ -14,7 +13,7 @@ export function RelatedServices({ current, heading = "More from our office servi
             <Link href={service.href} className="group flex h-full flex-col rounded-2xl border border-neutral-200 p-5 hover:border-[#ff0030]">
               <span className="font-black group-hover:text-[#ff0030]">{service.title}</span>
               <span className="mt-1 text-sm leading-6 text-neutral-600">{service.line}</span>
-              <span className="mt-3 font-mono text-sm font-bold tabular-nums">From {formatKes(service.fromKes)} <span className="font-sans font-normal text-neutral-500">{service.unit}</span></span>
+              <span className="mt-3 text-sm font-bold">{servicePriceLabel(service)}</span>
             </Link>
           </li>
         ))}

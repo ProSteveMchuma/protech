@@ -1,6 +1,5 @@
 import { ImageResponse } from "next/og";
-import { formatKes } from "@/lib/printshop/pricing";
-import { serviceBySlug, type ServiceSlug } from "@/lib/printshop/services";
+import { serviceBySlug, servicePriceLabel, type ServiceSlug } from "@/lib/printshop/services";
 
 export const ogSize = { width: 1200, height: 630 };
 
@@ -22,7 +21,7 @@ export function serviceOgImage(slug: ServiceSlug, headline: string) {
           <span style={{ marginTop: 16, fontSize: 68, fontWeight: 800, lineHeight: 1.08, color: "#111", maxWidth: 1000 }}>{headline}</span>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
-          <span style={{ fontSize: 44, fontWeight: 800, color: "#1f2937", background: "#fff5f6", padding: "12px 24px", borderRadius: 16 }}>From {formatKes(service.fromKes)} {service.unit}</span>
+          <span style={{ fontSize: 44, fontWeight: 800, color: "#1f2937", background: "#fff5f6", padding: "12px 24px", borderRadius: 16 }}>{servicePriceLabel(service)}</span>
           <span style={{ fontSize: 26, color: "#6b7280" }}>proinnovationtech.co.ke</span>
         </div>
       </div>
