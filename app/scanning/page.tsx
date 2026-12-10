@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ServiceNav } from "@/components/services/ServiceNav";
+import { ServiceFacts } from "@/components/services/ServiceFacts";
+import { ServiceCtaBar } from "@/components/services/ServiceCtaBar";
+
 import { JsonLd } from "@/components/JsonLd";
 import { ScanCalculator } from "@/components/services/ScanCalculator";
 import { formatKes } from "@/lib/printshop/pricing";
@@ -39,14 +43,16 @@ const faqs = [
 
 export default function ScanningPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+    <div className="mx-auto max-w-7xl px-4 pb-40 pt-10 sm:px-6 md:pb-10">
       <JsonLd data={[breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Services", path: "/business-services" }, { name: "Scanning", path: "/scanning" }]), faqJsonLd(faqs), serviceJsonLd("scanning", description, [{ name: "Walk-in scanning", priceKes: scanRates.walkIn.perPageKes, unit: "per page" }, { name: `Bulk scanning, from ${BULK_SCAN_FROM_PAGES.toLocaleString("en-KE")} pages`, priceKes: scanRates.bulk.perPageKes, unit: "per page" }, { name: "Large format scanning", priceKes: scanRates.large.perPageKes, unit: "per sheet" }])]} />
       <nav aria-label="Breadcrumb" className="text-sm text-neutral-500"><Link href="/">Home</Link> / <Link href="/business-services">Services</Link> / Scanning</nav>
+      <div className="mt-4"><ServiceNav current="scanning" /></div>
       <p className="mt-4 text-xs font-black uppercase tracking-[0.2em] text-[#ff0030]">Scanning and digitisation</p>
       <h1 className="mt-3 max-w-3xl font-display text-4xl font-medium leading-tight tracking-tight sm:text-6xl">Find any file in 3 seconds, not 3 hours.</h1>
       <p className="mt-4 max-w-2xl leading-7 text-neutral-600">We turn cabinets of paper into searchable PDFs from {formatKes(scanRates.bulk.perPageKes)} a page, collect from your office and bring the originals back.</p>
+      <ServiceFacts slug="scanning" />
 
-      <section className="mt-8" aria-label="Scanning estimate"><ScanCalculator whatsappBase={whatsappHref()} /></section>
+      <section id="estimate" className="mt-8 scroll-mt-28" aria-label="Scanning estimate"><ScanCalculator whatsappBase={whatsappHref()} /></section>
 
       <section className="mt-12" aria-labelledby="process-heading">
         <h2 id="process-heading" className="font-display text-3xl font-medium tracking-tight">How a scanning job runs</h2>
@@ -74,6 +80,7 @@ export default function ScanningPage() {
       </section>
 
       <RelatedServices current="scanning" />
+      <ServiceCtaBar href="#estimate" label="Estimate my job" whatsappText="Hello ProPrint, I need documents scanned." />
     </div>
   );
 }

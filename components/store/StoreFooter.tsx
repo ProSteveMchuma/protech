@@ -31,6 +31,7 @@ export function StoreFooter() {
             <li><Link href="/shop" className="text-neutral-400 hover:text-white">All products</Link></li>
             <li><Link href="/cart" className="text-neutral-400 hover:text-white">Cart</Link></li>
             <li><Link href="/order" className="text-neutral-400 hover:text-white">Checkout</Link></li>
+            <li><Link href="/track" className="text-neutral-400 hover:text-white">Track an order</Link></li>
             <li><Link href="/print-on-demand" className="text-neutral-400 hover:text-white">How ordering works</Link></li>
             <li><Link href="/packages" className="text-neutral-400 hover:text-white">Business packages</Link></li>
             <li><Link href="/diaries" className="text-neutral-400 hover:text-white">2027 diaries</Link></li>

@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ServiceNav } from "@/components/services/ServiceNav";
+import { ServiceFacts } from "@/components/services/ServiceFacts";
+import { ServiceCtaBar } from "@/components/services/ServiceCtaBar";
+
 import { JsonLd } from "@/components/JsonLd";
 import { WebsiteBuilder } from "@/components/services/WebsiteBuilder";
 import { products } from "@/lib/printshop/catalog";
@@ -48,15 +52,17 @@ const steps = [
 export default function WebDesignPage() {
   const wa = whatsappHref();
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+    <div className="mx-auto max-w-7xl px-4 pb-40 pt-10 sm:px-6 md:pb-10">
       <JsonLd data={[breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Services", path: "/business-services" }, { name: "Website design", path: "/web-design" }]), faqJsonLd(faqs), serviceJsonLd("web-design", description, webPackages.map((pkg) => ({ name: pkg.name, priceKes: pkg.priceKes, unit: "per website" })))]} />
       <nav aria-label="Breadcrumb" className="text-sm text-neutral-500"><Link href="/">Home</Link> / <Link href="/business-services">Services</Link> / Website design</nav>
+      <div className="mt-4"><ServiceNav current="web-design" /></div>
 
       <div className="mt-4 grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-end">
         <div>
           <p className="text-xs font-black uppercase tracking-[0.2em] text-[#ff0030]">Website design</p>
           <h1 className="mt-3 font-display text-4xl font-medium leading-tight tracking-tight sm:text-6xl">A website that gets you customers, not just compliments.</h1>
           <p className="mt-4 max-w-xl leading-7 text-neutral-600">Fast on a phone, found on Google and ready for M-Pesa. Fixed prices, a draft in a week, and you own everything.</p>
+          <ServiceFacts slug="web-design" />
           <a href="#builder" className="mt-6 inline-flex h-12 items-center rounded-2xl bg-[#ff0030] px-6 text-xs font-black uppercase tracking-widest text-white">Price my website</a>
         </div>
         {/* The shop the visitor is standing in is the portfolio piece. */}
@@ -133,6 +139,7 @@ export default function WebDesignPage() {
       </section>
 
       <RelatedServices current="web-design" />
+      <ServiceCtaBar href="#builder" label="Price my website" whatsappText="Hello ProPrint, I need a website." />
     </div>
   );
 }

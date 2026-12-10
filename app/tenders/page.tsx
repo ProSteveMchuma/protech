@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ServiceNav } from "@/components/services/ServiceNav";
+import { ServiceCtaBar } from "@/components/services/ServiceCtaBar";
+
 import { JsonLd } from "@/components/JsonLd";
 import { TenderPlanner } from "@/components/tenders/TenderPlanner";
 import { RelatedServices } from "@/components/services/RelatedServices";
@@ -38,7 +41,7 @@ const why = [
 export default function TendersPage() {
   const wa = whatsappHref();
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+    <div className="mx-auto max-w-7xl px-4 pb-40 pt-10 sm:px-6 md:pb-10">
       <JsonLd
         data={[
           breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Services", path: "/business-services" }, { name: "Tenders", path: "/tenders" }]),
@@ -47,6 +50,7 @@ export default function TendersPage() {
         ]}
       />
       <nav aria-label="Breadcrumb" className="text-sm text-neutral-500"><Link href="/">Home</Link> / <Link href="/business-services">Services</Link> / Tenders</nav>
+      <div className="mt-4"><ServiceNav current="tenders" /></div>
 
       <div className="mt-4 grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-end">
         <div>
@@ -93,6 +97,7 @@ export default function TendersPage() {
       </section>
 
       <RelatedServices current="tenders" heading="Other office services" />
+      <ServiceCtaBar href="#plan" label="Plan my tender" whatsappText="Hello ProPrint, I need help with a tender." />
     </div>
   );
 }

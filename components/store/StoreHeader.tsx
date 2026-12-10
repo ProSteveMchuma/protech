@@ -10,6 +10,7 @@ import { useCart } from "./CartProvider";
 import { SearchBox } from "./SearchBox";
 
 const helpLinks = [
+  { href: "/track", label: "Track an order" },
   { href: "/contact", label: "Contact" },
   { href: "/about", label: "About" },
   { href: "/print-on-demand", label: "How ordering works" },
