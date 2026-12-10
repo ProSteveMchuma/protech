@@ -7,7 +7,8 @@ import { interpretSearch } from "../lib/printshop/search.ts";
 import { allowsRush, defaultSpec, deliveryFee, formatKes, priceModel, quoteProduct, shelfKes, shelfOffer, shippingFee } from "../lib/printshop/pricing.ts";
 
 test("catalog has the full made-to-order range", () => {
-  assert.equal(products.length, 84 + gifts.length);
+  // 84 print products, less the 11 merged into gifts or retired (lib/printshop/merged.ts).
+  assert.equal(products.length, 73 + gifts.length);
   assert.ok(products.every((product) => product.slug && product.title && product.group));
   assert.equal(new Set(products.map((product) => product.slug)).size, products.length);
 });
@@ -79,7 +80,6 @@ test("underspecified print jobs require a custom quote", () => {
     "reflective-sticker-printing",
     "brochure-printing",
     "2026-calendar-printing",
-    "document-printing",
     "tent-cards-printing",
     "photo-printing-services",
   ];

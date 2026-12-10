@@ -19,7 +19,7 @@ export const groupImage: Record<ShopGroupSlug, string> = {
   banners: productPhoto("rollup.jpg"),
   events: productPhoto("teardrop.jpg"),
   apparel: productPhoto("tshirt.jpg"),
-  "mugs-promo": productPhoto("mug.jpg"),
+  "mugs-promo": productPhoto("cap.jpg"),
   "stickers-signage": productPhoto("stickers.jpg"),
   stationery: productPhoto("letterhead.jpg"),
   "packaging-photo": productPhoto("kraft-bag.jpg"),

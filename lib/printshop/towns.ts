@@ -20,14 +20,14 @@ export const towns: Town[] = [
     name: "Nairobi",
     county: "Nairobi",
     local: "We print in Nairobi and deliver across the city, from Westlands, the CBD and Upper Hill to Eastlands, Thika Road and Karen.",
-    featured: [...core, "letterheads-printing", "branded-mugs", "nametags", "vinyl-sticker-printing"],
+    featured: [...core, "letterheads-printing", "pp-mg-06-classic-white-mug", "nametags", "vinyl-sticker-printing"],
   },
   {
     slug: "mombasa",
     name: "Mombasa",
     county: "Mombasa",
     local: "Hotels, schools, Saccos and shops in Nyali, Bamburi, Kizingo and the CBD order menus, banners, uniforms and event branding from us.",
-    featured: [...core, "branded-caps", "branded-tote-bags", "certificates-printing", "media-wall-banner"],
+    featured: [...core, "branded-caps", "pp-bg-08-canvas-tote-cb006", "certificates-printing", "media-wall-banner"],
   },
   {
     slug: "kisumu",

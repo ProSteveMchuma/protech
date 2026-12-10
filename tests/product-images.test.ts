@@ -24,7 +24,7 @@ test("similar names do not share the wrong object", () => {
   assert.equal(image("branded-drawstring-bags"), `${prefix}drawstring.jpg`);
   assert.notEqual(image("branded-drawstring-bags"), image("branded-kraft-bags"));
   assert.equal(image("branded-pens"), `${prefix}pen.jpg`);
-  assert.notEqual(image("branded-pens"), image("branded-mugs"));
+  assert.notEqual(image("branded-pens"), image("branded-caps"));
   assert.equal(image("architectural-blueprints"), `${prefix}blueprint.jpg`);
   assert.notEqual(image("architectural-blueprints"), image("posters-printing"));
   assert.equal(image("round-neck-plain-t-shirt"), `${prefix}plain-tshirt.jpg`);

@@ -90,7 +90,7 @@ export const solutions: Solution[] = [
       "Umbrellas, caps and tote bags",
       "Packed gift sets for staff and clients",
     ],
-    products: ["branded-mugs", "thermal-travel-mugs", "skin-feel-thermal-flask-printing", "branded-water-bottles", "branded-2027-diary", "branded-journals-and-planners", "branded-pens", "umbrella-printing", "branded-tote-bags", "branded-keyholders"],
+    products: ["pp-mg-06-classic-white-mug", "pp-dw-02-thermal-mug-650-ml-with-straw", "pp-dw-14-thermal-flask-005-500-ml", "pp-dw-16-metal-water-bottle-002-800-ml", "branded-2027-diary", "branded-journals-and-planners", "branded-pens", "pp-ot-03-golf-umbrella-001", "pp-bg-08-canvas-tote-cb006", "pp-kh-01-metal-and-leather-keyholder"],
     faqs: [
       { q: "What is the minimum order for branded gifts?", a: "Most gift items can be ordered from one piece. A few, such as pens and keyholders, have small minimums shown on the product." },
       { q: "Can you pack mixed gift sets?", a: "Yes. Order the items together and tell us how to group them, and we pack each set for delivery." },
@@ -115,7 +115,7 @@ export const solutions: Solution[] = [
       "Car stickers and reflective stickers",
       "Wristbands, button badges and flags",
     ],
-    products: ["branded-t-shirt", "branded-caps", "posters-printing", "flyers-printing", "banner-printing", "roll-up-banner-printing", "car-stickers-printing-in-kenya", "branded-wristbands", "button-badges-printing", "custom-flag-printing"],
+    products: ["branded-t-shirt", "branded-caps", "posters-printing", "flyers-printing", "banner-printing", "roll-up-banner-printing", "car-stickers-printing-in-kenya", "branded-wristbands", "pp-id-13-round-button-badge-bh008", "custom-flag-printing"],
     faqs: [
       { q: "Do prices drop for bulk campaign orders?", a: "Yes. T-shirts, caps, flyers and posters are priced by run, so the unit price falls as the quantity rises. Large orders get a written quote." },
       { q: "Can you deliver to different wards or counties?", a: "Yes. We can split one order across several delivery points anywhere in Kenya." },
@@ -166,7 +166,7 @@ export const solutions: Solution[] = [
       "Certificates and name tags for workshops",
       "Branded bags and notebooks for participants",
     ],
-    products: ["posters-printing", "brochure-printing", "booklet-magazines-printing", "branded-t-shirt", "branded-caps", "reflector-jackets-printing", "roll-up-banner-printing", "certificates-printing", "nametags", "branded-tote-bags"],
+    products: ["posters-printing", "brochure-printing", "booklet-magazines-printing", "branded-t-shirt", "branded-caps", "reflector-jackets-printing", "roll-up-banner-printing", "certificates-printing", "nametags", "pp-bg-08-canvas-tote-cb006"],
     faqs: [
       { q: "Can you deliver to field sites?", a: "Yes. We deliver to all 47 counties and can split one order across several project sites." },
       { q: "Do you respond to RFQs and supplier prequalification?", a: "Yes. Send the RFQ or prequalification documents and we respond with a written quotation and the company documents you need." },
