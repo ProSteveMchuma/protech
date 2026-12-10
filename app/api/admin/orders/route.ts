@@ -13,7 +13,7 @@ import {
   type PrintOrderStatus,
 } from "@/lib/print-orders";
 
-const statuses = ["received", "confirmed", "printing", "ready", "dispatched", "cancelled"] as const;
+const statuses = ["received", "confirmed", "printing", "ready", "dispatched", "delivered", "cancelled"] as const;
 
 const patchSchema = z.union([
   z.object({ id: z.string().min(1), status: z.enum(statuses) }),

@@ -8,7 +8,7 @@ import type { PrintJob, QuoteSpec } from "./printshop/pricing";
 import type { StoredArtwork } from "./order-files";
 import { orderBelongsToAccount, type ShopAccount } from "./shop-account";
 
-export type PrintOrderStatus = "received" | "confirmed" | "printing" | "ready" | "dispatched" | "cancelled";
+export type PrintOrderStatus = "received" | "confirmed" | "printing" | "ready" | "dispatched" | "delivered" | "cancelled";
 
 export type PrintOrderLine = {
   lineId: string;
@@ -126,6 +126,20 @@ export async function claimPrintOrders(account: ShopAccount): Promise<number> {
     claimed += 1;
   }
   return claimed;
+}
+
+/** Customer self-service lookup: an order is found only when both the M-Pesa code and phone match. */
+export async function findOrderForTracking(mpesaCode: string, phone: string): Promise<PrintOrder | null> {
+  const code = mpesaCode.trim().toUpperCase();
+  const db = getFirestoreDatabase();
+  let order: PrintOrder | undefined;
+  if (db) {
+    const found = await db.collection("printOrders").where("mpesaCode", "==", code).limit(1).get();
+    order = found.empty ? undefined : (found.docs[0].data() as PrintOrder);
+  } else {
+    order = (await listPrintOrders(1000)).find((item) => item.mpesaCode === code);
+  }
+  return order && order.customer.phone === phone ? order : null;
 }
 
 export async function getPrintOrder(id: string): Promise<PrintOrder | null> {

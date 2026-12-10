@@ -213,6 +213,7 @@ export function OrderForm() {
         </p>
         {warning && <p className="mt-3 text-sm text-[#ff0030]">{warning}</p>}
         <Link href={`/orders/${done}`} className="mt-6 inline-flex h-12 items-center rounded-full bg-[#ff0030] px-5 text-sm font-medium text-white">Track this order</Link>
+        <p className="mt-3 text-xs text-neutral-500">You can also track it any time at proinnovationtech.co.ke/track with your M-Pesa code.</p>
       </div>
     );
   }

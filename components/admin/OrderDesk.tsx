@@ -7,7 +7,7 @@ import type { PrintOrder, PrintOrderStatus } from "@/lib/print-orders";
 import { formatKes } from "@/lib/printshop/pricing";
 import { whatsappHrefFor } from "@/lib/whatsapp";
 
-const statuses: PrintOrderStatus[] = ["received", "confirmed", "printing", "ready", "dispatched", "cancelled"];
+const statuses: PrintOrderStatus[] = ["received", "confirmed", "printing", "ready", "dispatched", "delivered", "cancelled"];
 const fileLabels = { missing: "No file yet", received: "Received, not accepted", accepted: "Accepted", rejected: "Sent back" };
 
 export function OrderDesk({ initialOrder }: { initialOrder: PrintOrder }) {

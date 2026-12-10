@@ -1,4 +1,4 @@
-export type DeskStatus = "received" | "confirmed" | "printing" | "ready" | "dispatched" | "cancelled";
+export type DeskStatus = "received" | "confirmed" | "printing" | "ready" | "dispatched" | "delivered" | "cancelled";
 export type FileState = "missing" | "received" | "accepted" | "rejected";
 
 export const statusLabels: Record<DeskStatus, string> = {
@@ -6,7 +6,8 @@ export const statusLabels: Record<DeskStatus, string> = {
   confirmed: "Payment confirmed. We check the artwork before printing.",
   printing: "Printing in Nairobi.",
   ready: "Ready to collect at Karen Green, Langata Road.",
-  dispatched: "Dispatched for delivery.",
+  dispatched: "Out for delivery.",
+  delivered: "Delivered. Thank you for ordering with ProPrint.",
   cancelled: "Cancelled. We will contact you about the payment.",
 };
 
@@ -36,6 +37,7 @@ export function statusChangeAllowed(
   if (next === "dispatched" && order.fulfillment === "pickup") return "This order is for collection. Mark it ready.";
   if (next === "ready" && order.fulfillment === "delivery") return "This order is for delivery. Mark it dispatched.";
   if ((next === "ready" || next === "dispatched") && order.status !== "printing") return "Print the job before it leaves the press.";
+  if (next === "delivered" && order.status !== (order.fulfillment === "pickup" ? "ready" : "dispatched")) return order.fulfillment === "pickup" ? "Mark it ready before it is collected." : "Dispatch the order before marking it delivered.";
   return null;
 }
 

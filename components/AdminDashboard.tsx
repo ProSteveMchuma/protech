@@ -42,7 +42,7 @@ const PAY_COLOURS: Record<PaymentStatus, string> = {
 
 type Tab = "orders" | "payments" | "leads";
 
-const orderStatuses: PrintOrderStatus[] = ["received", "confirmed", "printing", "ready", "dispatched", "cancelled"];
+const orderStatuses: PrintOrderStatus[] = ["received", "confirmed", "printing", "ready", "dispatched", "delivered", "cancelled"];
 
 export function AdminDashboard({ initialLeads, initialPayments, initialOrders }: Props) {
     const router = useRouter();
