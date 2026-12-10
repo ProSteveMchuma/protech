@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/Logo";
 import { pickup } from "@/lib/config";
 import { formatKes, FREE_DELIVERY_FROM_KES } from "@/lib/printshop/pricing";
+import { servicePriceLabel, services } from "@/lib/printshop/services";
 import { useCart } from "./CartProvider";
 import { SearchBox } from "./SearchBox";
 
@@ -18,14 +19,20 @@ const helpLinks = [
 export function StoreHeader() {
   const cart = useCart();
   const [helpOpen, setHelpOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const helpRef = useRef<HTMLDivElement>(null);
+  const servicesRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     function onPointer(event: MouseEvent) {
       if (helpRef.current && !helpRef.current.contains(event.target as Node)) setHelpOpen(false);
+      if (servicesRef.current && !servicesRef.current.contains(event.target as Node)) setServicesOpen(false);
     }
     function onKey(event: KeyboardEvent) {
-      if (event.key === "Escape") setHelpOpen(false);
+      if (event.key === "Escape") {
+        setHelpOpen(false);
+        setServicesOpen(false);
+      }
     }
     document.addEventListener("mousedown", onPointer);
     document.addEventListener("keydown", onKey);
@@ -53,7 +60,23 @@ export function StoreHeader() {
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-4">
           <Link href="/shop" className="hidden text-sm font-black text-neutral-950 lg:inline">Shop</Link>
-          <Link href="/business-services" className="hidden text-sm font-black text-neutral-950 lg:inline">Services</Link>
+          <div className="relative hidden lg:block" ref={servicesRef}>
+            <button type="button" className="flex items-center gap-1 text-sm font-black text-neutral-950" aria-expanded={servicesOpen} aria-controls="services-menu" onClick={() => setServicesOpen((open) => !open)}>
+              Services
+              <svg className={`size-3 transition ${servicesOpen ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+            </button>
+            {servicesOpen && (
+              <div id="services-menu" className="absolute right-0 z-50 mt-2 w-[26rem] rounded-2xl border border-neutral-100 bg-white p-2 shadow-lg">
+                {[{ href: "/corporate-gifts", title: "Corporate gifts", price: "Logo included in the price" }, { href: "/diaries", title: "2027 diaries", price: "A4, B5 and A5 with your logo" }, ...services.map((service) => ({ href: service.href, title: service.title, price: servicePriceLabel(service) }))].map((item) => (
+                  <Link key={item.href} href={item.href} className="flex items-baseline justify-between gap-4 rounded-xl px-3 py-2.5 hover:bg-[#fff5f6]" onClick={() => setServicesOpen(false)}>
+                    <span className="text-sm font-black text-neutral-900">{item.title}</span>
+                    <span className="text-right text-xs text-neutral-500">{item.price}</span>
+                  </Link>
+                ))}
+                <Link href="/business-services" className="mt-1 block rounded-xl bg-neutral-950 px-3 py-2.5 text-center text-xs font-black uppercase tracking-widest text-white" onClick={() => setServicesOpen(false)}>Compare all services</Link>
+              </div>
+            )}
+          </div>
           <div className="relative hidden lg:block" ref={helpRef}>
             <button type="button" className="flex items-center gap-1 text-sm font-black text-neutral-950" aria-expanded={helpOpen} aria-controls="help-menu" onClick={() => setHelpOpen((open) => !open)}>
               Help

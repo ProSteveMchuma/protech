@@ -49,5 +49,8 @@ test("website builder adds extras and a 60% deposit", () => {
 });
 
 test("every service lists a positive starting price", () => {
-  for (const service of services) assert.ok(service.fromKes > 0, service.slug);
+  for (const service of services) {
+    if (service.slug === "tenders") assert.equal(service.fromKes, null);
+    else assert.ok((service.fromKes ?? 0) > 0, service.slug);
+  }
 });

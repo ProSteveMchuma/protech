@@ -41,7 +41,6 @@ export function StoreFooter() {
             {services.map((service) => (
               <li key={service.href}><Link href={service.href} className="text-neutral-400 hover:text-white">{service.title}</Link></li>
             ))}
-            <li><Link href="/tenders" className="text-neutral-400 hover:text-white">Tender bids</Link></li>
           </ul>
           <h2 className="mb-5 mt-8 text-xs font-bold uppercase tracking-wider text-white">Solutions</h2>
           <ul className="space-y-3 text-sm">

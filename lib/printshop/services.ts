@@ -135,14 +135,35 @@ export function quoteWebsite(packageSlug: WebPackage["slug"], addOns: Partial<Re
 
 const graphicDesign = productBySlug("graphic-design-service");
 
-export type ServiceSlug = "web-design" | "bulk-printing" | "scanning" | "graphic-design";
+export type ServiceSlug = "web-design" | "bulk-printing" | "scanning" | "graphic-design" | "tenders";
 
-export const services: { slug: ServiceSlug; href: string; title: string; line: string; fromKes: number; unit: string; serviceType: string }[] = [
-  { slug: "web-design", href: "/web-design", title: "Website design", line: `Landing pages from KES ${webPackages[0].priceKes.toLocaleString("en-KE")}, shops with M-Pesa checkout.`, fromKes: webPackages[0].priceKes, unit: "per website", serviceType: "Website design" },
-  { slug: "bulk-printing", href: "/bulk-printing", title: "Bulk document printing", line: `Upload a PDF and see the price. From KES ${printTiers[printTiers.length - 1].bw} a page.`, fromKes: printTiers[printTiers.length - 1].bw, unit: "per page", serviceType: "Document printing" },
-  { slug: "scanning", href: "/scanning", title: "Scanning and digitisation", line: `Turn files into searchable PDFs from KES ${scanRates.bulk.perPageKes} a page.`, fromKes: scanRates.bulk.perPageKes, unit: "per page", serviceType: "Document scanning" },
-  { slug: "graphic-design", href: "/product/graphic-design-service", title: "Graphic design", line: "Logos, flyers, social posts and print-ready artwork.", fromKes: graphicDesign?.fromKes ?? 0, unit: "per design", serviceType: "Graphic design" },
+export type Service = {
+  slug: ServiceSlug;
+  href: string;
+  title: string;
+  line: string;
+  /** Starting price, or null for work quoted per job. */
+  fromKes: number | null;
+  unit: string;
+  serviceType: string;
+  who: string;
+  turnaround: string;
+};
+
+/** Every service beyond the print shop, in the order menus and pages show them. */
+export const services: Service[] = [
+  { slug: "web-design", href: "/web-design", title: "Website design", line: "Business websites and online shops with M-Pesa checkout, built and hosted for you.", fromKes: webPackages[0].priceKes, unit: "per website", serviceType: "Website design", who: "Schools, Saccos, churches and small businesses", turnaround: `Live in ${webPackages[0].days} to ${webPackages[webPackages.length - 1].days} days` },
+  { slug: "bulk-printing", href: "/bulk-printing", title: "Bulk document printing", line: "Upload a PDF, see the price instantly, and we print, bind and deliver.", fromKes: printTiers[printTiers.length - 1].bw, unit: "per page", serviceType: "Document printing", who: "Offices, schools, students and Saccos", turnaround: "Most jobs in 1 to 3 working days" },
+  { slug: "scanning", href: "/scanning", title: "Scanning and digitisation", line: "Paper files turned into named, searchable PDFs, collected from your office.", fromKes: scanRates.bulk.perPageKes, unit: "per page", serviceType: "Document scanning", who: "HR offices, Saccos, law firms and clinics", turnaround: `About ${SCAN_PAGES_PER_DAY.toLocaleString("en-KE")} pages a day` },
+  { slug: "graphic-design", href: "/product/graphic-design-service", title: "Graphic design", line: "Logos, flyers, social posts and print-ready artwork when you have no design yet.", fromKes: graphicDesign?.fromKes ?? null, unit: "per design", serviceType: "Graphic design", who: "Anyone who needs artwork before printing", turnaround: "Proofs on WhatsApp before we print" },
+  { slug: "tenders", href: "/tenders", title: "Tender bids", line: "Bid documents, compliance papers, tender alerts, printing and delivery to the box.", fromKes: null, unit: "", serviceType: "Tender preparation", who: "Companies bidding for public and private tenders", turnaround: "Best started 10 days before closing" },
 ];
+
+/** One short price line for menus and cards: "From KES 25,000 per website" or "Fixed quote per tender". */
+export function servicePriceLabel(service: Service) {
+  if (service.fromKes === null) return service.slug === "tenders" ? "Fixed quote per tender" : "Quoted per job";
+  return `From KES ${service.fromKes.toLocaleString("en-KE")} ${service.unit}`.trim();
+}
 
 export function serviceBySlug(slug: ServiceSlug) {
   return services.find((service) => service.slug === slug)!;

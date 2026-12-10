@@ -1,4 +1,4 @@
-import { services } from "@/lib/printshop/services";
+import { servicePriceLabel, services } from "@/lib/printshop/services";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -108,6 +108,33 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="mx-auto mb-10 max-w-7xl px-4 sm:px-8 lg:px-12" aria-labelledby="what-we-do-heading">
+        <div className="rounded-3xl bg-neutral-950 p-5 text-white sm:p-8">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-[11px] font-black uppercase tracking-[0.2em] text-[#ff6b84]">One team, eight services</p>
+              <h2 id="what-we-do-heading" className="mt-2 font-display text-3xl font-medium tracking-tight sm:text-4xl">What we do</h2>
+            </div>
+            <Link href="/business-services" className="-my-3 py-3 text-xs font-black uppercase tracking-widest text-[#ff6b84]">Compare all →</Link>
+          </div>
+          <ul className="mt-6 grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
+            {[
+              { href: "/shop", title: "Printing", price: "Cards, flyers, banners, apparel" },
+              { href: "/corporate-gifts", title: "Corporate gifts", price: "Logo included in the price" },
+              { href: "/diaries", title: "2027 diaries", price: "A4, B5 and A5 with your logo" },
+              ...services.map((service) => ({ href: service.href, title: service.title, price: servicePriceLabel(service) })),
+            ].map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="flex h-full min-h-24 flex-col justify-between rounded-2xl bg-white/5 p-4 ring-1 ring-white/10 hover:bg-white/10">
+                  <span className="text-base font-black leading-tight sm:text-lg">{item.title}</span>
+                  <span className="mt-2 text-xs leading-5 text-neutral-300">{item.price}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section className="mx-auto mb-8 max-w-7xl px-4 sm:px-8 lg:hidden lg:px-12" aria-labelledby="mobile-categories-heading">
         <div className="mb-4 flex items-end justify-between">
           <h2 id="mobile-categories-heading" className="text-lg font-black tracking-tight">Categories</h2>
@@ -169,29 +196,6 @@ export default function HomePage() {
               {featuredGifts.map((product) => <ProductCard key={product.slug} product={product} />)}
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-8 lg:px-12" aria-labelledby="business-services-heading">
-        <div className="rounded-3xl bg-neutral-950 p-6 text-white sm:p-10">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <p className="text-[11px] font-black uppercase tracking-[0.2em] text-[#ff6b84]">New</p>
-              <h2 id="business-services-heading" className="mt-2 font-display text-3xl font-medium tracking-tight sm:text-4xl">More than print</h2>
-            </div>
-            <Link href="/business-services" className="-my-3 py-3 text-xs font-black uppercase tracking-widest text-[#ff6b84]">All services</Link>
-          </div>
-          <ul className="mt-6 grid gap-3 sm:grid-cols-3">
-            {services.slice(0, 3).map((service) => (
-              <li key={service.href}>
-                <Link href={service.href} className="flex h-full flex-col rounded-2xl bg-white/5 p-5 ring-1 ring-white/10 hover:bg-white/10">
-                  <span className="text-lg font-black">{service.title}</span>
-                  <span className="mt-1 text-sm leading-6 text-neutral-300">{service.line}</span>
-                  <span className="mt-3 text-xs font-black uppercase tracking-widest text-[#ff6b84]">Get a price →</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 

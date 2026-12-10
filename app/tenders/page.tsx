@@ -92,7 +92,7 @@ export default function TendersPage() {
         </dl>
       </section>
 
-      <RelatedServices heading="Other office services" />
+      <RelatedServices current="tenders" heading="Other office services" />
     </div>
   );
 }
