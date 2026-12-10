@@ -15,6 +15,10 @@ export type ShopUser = {
   email: string;
   phone: string;
   role: ShopRole;
+  /** Saved for checkout, so repeat customers do not type them again. */
+  company?: string;
+  address?: string;
+  county?: string;
 };
 
 function staffEmails() {
@@ -28,6 +32,9 @@ function asUser(uid: string, data: Record<string, unknown> | undefined, emailFal
     email: String(data?.email || emailFallback),
     phone: String(data?.phone || ""),
     role: data?.role === "admin" ? "admin" : "user",
+    company: data?.company ? String(data.company) : undefined,
+    address: data?.address ? String(data.address) : undefined,
+    county: data?.county ? String(data.county) : undefined,
   };
 }
 
@@ -79,7 +86,7 @@ export function sessionCookieOptions() {
   };
 }
 
-export async function updateShopProfile(input: { name?: string; phone?: string }): Promise<ShopUser | null> {
+export async function updateShopProfile(input: { name?: string; phone?: string; company?: string; address?: string; county?: string }): Promise<ShopUser | null> {
   const current = await currentShopUser();
   const db = getFirestoreDatabase();
   if (!current || !db) return null;
@@ -89,8 +96,12 @@ export async function updateShopProfile(input: { name?: string; phone?: string }
     ...current,
     name: name && name.length >= 2 ? name : current.name,
     phone,
+    company: input.company !== undefined ? input.company.trim() || undefined : current.company,
+    address: input.address !== undefined ? input.address.trim() || undefined : current.address,
+    county: input.county !== undefined ? input.county.trim() || undefined : current.county,
   };
-  await db.collection("shopUsers").doc(current.uid).set({ ...next, updatedAt: new Date().toISOString() }, { merge: true });
+  // Firestore rejects undefined fields; a cleared field is stored as an empty string instead.
+  await db.collection("shopUsers").doc(current.uid).set({ ...next, company: next.company ?? "", address: next.address ?? "", county: next.county ?? "", updatedAt: new Date().toISOString() }, { merge: true });
   await claimPrintOrders(next);
   return next;
 }

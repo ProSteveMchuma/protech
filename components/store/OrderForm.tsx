@@ -49,18 +49,18 @@ function normalizePhone(value: string) {
 
 const steps = ["Delivery", "Payment", "Review"] as const;
 
-export function OrderForm() {
+export function OrderForm({ prefill }: { prefill?: { name?: string; email?: string; phone?: string; address?: string; county?: string } } = {}) {
   const cart = useCart();
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [method, setMethod] = useState<Method>("delivery");
-  const [county, setCounty] = useState("Nairobi");
+  const [county, setCounty] = useState(prefill?.county && (counties as readonly string[]).includes(prefill.county) ? prefill.county : "Nairobi");
   const [done, setDone] = useState("");
   const [error, setError] = useState("");
   const [warning, setWarning] = useState("");
   const [files, setFiles] = useState<Record<string, File>>({});
   const form = useForm<Values>({
     resolver: zodResolver(schema),
-    defaultValues: { name: "", email: "", phone: "", address: "", artwork: "", notes: "", mpesaCode: "", website: "" },
+    defaultValues: { name: prefill?.name ?? "", email: prefill?.email ?? "", phone: prefill?.phone ?? "", address: prefill?.address ?? "", artwork: "", notes: "", mpesaCode: "", website: "" },
   });
   const storedQuote = useSyncExternalStore(noSubscribe, readStoredQuote, () => null);
   // The agreed price only shows while the cart still matches the quote; the server checks again.

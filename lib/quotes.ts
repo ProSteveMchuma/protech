@@ -90,3 +90,24 @@ export async function markQuoteOrdered(id: string) {
 export function quoteExpired(quote: Pick<Quote, "validUntil">, now = new Date()) {
   return new Date(quote.validUntil).getTime() < now.getTime();
 }
+
+export async function listQuotes(limit = 300): Promise<Quote[]> {
+  const db = getFirestoreDatabase();
+  if (db) {
+    const snapshot = await db.collection("quotes").orderBy("createdAt", "desc").limit(limit).get();
+    return snapshot.docs.map((doc) => doc.data() as Quote);
+  }
+  return (await readFileStore()).slice(0, limit);
+}
+
+/** Quotes a signed-in customer made, matched on the email they gave. */
+export async function listQuotesForEmail(email: string): Promise<Quote[]> {
+  const target = email.trim().toLowerCase();
+  if (!target) return [];
+  const db = getFirestoreDatabase();
+  if (db) {
+    const snapshot = await db.collection("quotes").where("customer.email", "==", email.trim()).limit(50).get();
+    return snapshot.docs.map((doc) => doc.data() as Quote).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  }
+  return (await readFileStore()).filter((quote) => quote.customer.email.toLowerCase() === target);
+}
