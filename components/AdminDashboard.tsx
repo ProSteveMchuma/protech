@@ -19,12 +19,16 @@ import {
 import type { Lead } from "@/lib/leads";
 import type { Payment, PaymentStatus } from "@/lib/payments";
 import type { PrintOrder, PrintOrderStatus } from "@/lib/print-orders";
+import type { Quote } from "@/lib/quotes";
+import { AdminOverview } from "./admin/AdminOverview";
+import { QuotesTable } from "./admin/QuotesTable";
 import { Logo } from "./Logo";
 
 interface Props {
     initialLeads: Lead[];
     initialPayments: Payment[];
     initialOrders: PrintOrder[];
+    initialQuotes: Quote[];
 }
 
 const LEAD_COLOURS: Record<Lead["status"], string> = {
@@ -40,13 +44,13 @@ const PAY_COLOURS: Record<PaymentStatus, string> = {
     rejected: "bg-red-100 text-red-700",
 };
 
-type Tab = "orders" | "payments" | "leads";
+type Tab = "overview" | "orders" | "payments" | "quotes" | "leads";
 
 const orderStatuses: PrintOrderStatus[] = ["received", "confirmed", "printing", "ready", "dispatched", "delivered", "cancelled"];
 
-export function AdminDashboard({ initialLeads, initialPayments, initialOrders }: Props) {
+export function AdminDashboard({ initialLeads, initialPayments, initialOrders, initialQuotes }: Props) {
     const router = useRouter();
-    const [tab, setTab] = useState<Tab>(initialOrders.some((order) => order.status === "received") ? "orders" : initialPayments.some((p) => p.status === "pending") ? "payments" : "leads");
+    const [tab, setTab] = useState<Tab>("overview");
     const [leads, setLeads] = useState<Lead[]>(initialLeads);
     const [payments, setPayments] = useState<Payment[]>(initialPayments);
     const [orders, setOrders] = useState<PrintOrder[]>(initialOrders);
@@ -148,8 +152,8 @@ export function AdminDashboard({ initialLeads, initialPayments, initialOrders }:
             </nav>
 
             <div className="container mx-auto px-4 py-8">
-                {/* Stats */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                {/* Legacy software-payment stats; the Overview tab has the shop numbers. */}
+                <div className={`${tab === "overview" ? "hidden " : ""}grid grid-cols-2 md:grid-cols-4 gap-4 mb-8`}>
                     <StatCard
                         icon={<Clock className="size-5 text-amber-600" />}
                         label="Payments to verify"
@@ -178,7 +182,10 @@ export function AdminDashboard({ initialLeads, initialPayments, initialOrders }:
                 </div>
 
                 {/* Tabs */}
-                <div className="flex gap-2 mb-6 border-b border-slate-200">
+                <div className="flex gap-2 mb-6 overflow-x-auto border-b border-slate-200">
+                    <TabButton active={tab === "overview"} onClick={() => setTab("overview")}>
+                        <Banknote className="size-4" /> Overview
+                    </TabButton>
                     <TabButton active={tab === "orders"} onClick={() => setTab("orders")}>
                         <Clock className="size-4" /> Orders
                         {orders.some((order) => order.status === "received") && (
@@ -195,23 +202,30 @@ export function AdminDashboard({ initialLeads, initialPayments, initialOrders }:
                             </span>
                         )}
                     </TabButton>
+                    <TabButton active={tab === "quotes"} onClick={() => setTab("quotes")}>
+                        <Mail className="size-4" /> Quotes
+                    </TabButton>
                     <TabButton active={tab === "leads"} onClick={() => setTab("leads")}>
                         <Briefcase className="size-4" /> Leads
                     </TabButton>
                 </div>
 
                 {/* Filter */}
-                <div className="mb-4 relative max-w-md">
+                <div className={`mb-4 relative max-w-md ${tab === "overview" ? "hidden" : ""}`}>
                     <Search className="size-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                     <input
                         value={filter}
                         onChange={(e) => setFilter(e.target.value)}
-                        placeholder={tab === "orders" ? "Search orders..." : tab === "payments" ? "Search by name, email, M-Pesa code..." : "Search leads..."}
+                        placeholder={tab === "quotes" ? "Search quotes..." : tab === "orders" ? "Search orders..." : tab === "payments" ? "Search by name, email, M-Pesa code..." : "Search leads..."}
                         className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-white outline-none focus:ring-2 focus:ring-blue-500"
                     />
                 </div>
 
-                {tab === "orders" ? (
+                {tab === "overview" ? (
+                    <AdminOverview orders={orders} quotes={initialQuotes} onOpen={(next, status) => { setTab(next); if (next === "orders") setStatusFilter((status ?? "all") as "all" | PrintOrderStatus); }} />
+                ) : tab === "quotes" ? (
+                    <QuotesTable quotes={initialQuotes} filter={filter} />
+                ) : tab === "orders" ? (
                     <>
                         <div className="mb-4 flex flex-wrap gap-2">
                             {(["all", ...orderStatuses] as const).map((status) => (
