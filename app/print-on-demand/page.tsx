@@ -27,7 +27,7 @@ const reasons = [
 
 const offer = [
   ["branded-t-shirt", "T-shirt printing", "Events, staff uniforms and small fashion runs. No minimum beyond the quantity you choose."],
-  ["branded-mugs", "Mug printing", "Gifts and corporate sets with a logo, quote or photo."],
+  ["pp-mg-06-classic-white-mug", "Mug printing", "Gifts and corporate sets with a logo, quote or photo."],
   ["notebook-printing", "Notebook printing", "Branded notebooks for offices, events and retail."],
   ["flyers-printing", "Flyers and brochures", "Short and medium runs with clear colour on gloss or silk paper."],
   ["posters-printing", "Posters and banners", "A2, A1 and custom large format, plus roll-up hardware."],

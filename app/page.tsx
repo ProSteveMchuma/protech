@@ -20,7 +20,7 @@ const featuredSlugs = [
   "flyers-printing",
   "roll-up-banner-printing",
   "branded-t-shirt",
-  "branded-mugs",
+  "pp-mg-06-classic-white-mug",
   "vinyl-sticker-printing",
   "letterheads-printing",
   "branded-kraft-bags",

@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { mergedSlugs } from "./lib/printshop/merged";
 
 const PHOTO_BUCKET = process.env.FIREBASE_STORAGE_BUCKET || "tenderpro-480721.firebasestorage.app";
 
@@ -17,6 +18,8 @@ const nextConfig: NextConfig = {
     return [
       // Document printing now has its own instant-price page.
       { source: "/product/document-printing", destination: "/bulk-printing", permanent: true },
+      // Generic products merged into the matching corporate-gift item.
+      ...Object.entries(mergedSlugs).map(([from, to]) => ({ source: `/product/${from}`, destination: `/product/${to}`, permanent: true })),
       { source: "/services", destination: "/#products", permanent: true },
       { source: "/services/:path*", destination: "/#products", permanent: true },
       { source: "/guides/:path*", destination: "/", permanent: true },

@@ -1,3 +1,4 @@
+import { mergedSlugs } from "./merged.ts";
 import { giftCategories, gifts, giftSlug } from "./gifts.ts";
 export type ShopGroupSlug =
   | "business-cards"
@@ -25,10 +26,10 @@ export const shopGroups: { slug: ShopGroupSlug; label: string; nav: string; head
   { slug: "banners", label: "Banners", nav: "Banners", heading: "Banner Printing in Nairobi", summary: "Roll-ups, X-banners, media walls and large-format vinyl." },
   { slug: "events", label: "Events & Campaigns", nav: "Events", heading: "Event and Campaign Printing in Nairobi", summary: "Conference, wedding and campaign displays, from name badges to backdrops." },
   { slug: "apparel", label: "Apparel & T-Shirts", nav: "Apparel", heading: "T-Shirt and Branded Apparel Printing in Nairobi", summary: "T-shirts, hoodies, aprons, jerseys and reflector jackets." },
-  { slug: "mugs-promo", label: "Mugs & Promo", nav: "Promo", heading: "Branded Mugs and Promotional Items in Nairobi", summary: "Mugs, bottles, pens, caps, notebooks and gift items." },
+  { slug: "mugs-promo", label: "Promo Items", nav: "Promo", heading: "Branded Promotional Items in Nairobi", summary: "Caps, pens, notebooks, mouse pads, wristbands and car magnets. Mugs, bottles, flasks and bags are under Corporate Gifts." },
   { slug: "stickers-signage", label: "Stickers & Signage", nav: "Stickers", heading: "Sticker and Signage Printing in Nairobi", summary: "Labels, vehicle decals, floor stickers and rigid signs." },
   { slug: "stationery", label: "Stationery & Booklets", nav: "Stationery", heading: "Stationery and Booklet Printing in Nairobi", summary: "Letterheads, receipt books, envelopes, menus and booklets." },
-  { slug: "corporate-gifts", label: "Corporate Gifts", nav: "Gifts", heading: "Branded Corporate Gifts in Nairobi", summary: "Executive gift sets, flasks, power banks, pens and bags with your logo." },
+  { slug: "corporate-gifts", label: "Corporate Gifts", nav: "Gifts", heading: "Branded Corporate Gifts in Nairobi", summary: "Mugs, bottles, flasks, bags, pens, power banks and executive gift sets with your logo." },
   { slug: "packaging-photo", label: "Packaging, Photo & Design", nav: "Packaging & Photo", heading: "Packaging, Photo Printing and Design in Nairobi", summary: "Bags, boxes, photo prints, documents and design support." },
 ];
 
@@ -41,7 +42,6 @@ export const products: CatalogProduct[] = [
   { slug: "new-baby-cards", title: "New Baby Cards", category: "Stationery", group: "stationery", fromKes: 35 },
   { slug: "bookmarks-printing", title: "Bookmarks Printing", category: "Business Cards", group: "business-cards", fromKes: 19 },
   { slug: "branded-t-shirt", title: "Branded T-Shirt", category: "Branded Apparel", group: "apparel", fromKes: 740 },
-  { slug: "branded-enamel-mugs", title: "Branded Enamel Mugs", category: "Mug Printing & Branded Drinkware", group: "mugs-promo", fromKes: 850 },
   { slug: "branded-drawstring-bags", title: "Branded Drawstring Bags", category: "Promotional Items", group: "mugs-promo", fromKes: 300 },
   { slug: "certificates-printing", title: "Certificates Printing", category: "Stationery", group: "stationery", fromKes: 80 },
   { slug: "menu-printing", title: "Menu Printing", category: "Booklet Magazines", group: "stationery", fromKes: 600 },
@@ -71,16 +71,13 @@ export const products: CatalogProduct[] = [
   { slug: "telescopic-banners-printing", title: "Telescopic Banners Printing", category: "Banners", group: "banners", fromKes: 11000 },
   { slug: "floor-stickers-printing", title: "Floor Stickers Printing", category: "Stickers", group: "stickers-signage", fromKes: 450 },
   { slug: "car-stickers-printing-in-kenya", title: "Car Stickers Printing in Kenya", category: "Stickers", group: "stickers-signage", fromKes: 1600 },
-  { slug: "branded-mugs", title: "Branded Mugs", category: "Mug Printing & Branded Drinkware", group: "mugs-promo", fromKes: 360 },
   { slug: "reflector-jackets-printing", title: "Reflector Jackets Printing", category: "Branded Apparel", group: "apparel", fromKes: 380 },
   { slug: "nametags", title: "Nametags", category: "Events Display", group: "events", fromKes: 180 },
   { slug: "rigid-sign-boards-printing", title: "Rigid Sign Boards Printing", category: "Stickers", group: "stickers-signage", fromKes: 1500 },
-  { slug: "umbrella-printing", title: "Umbrella Printing", category: "Election Printing", group: "events", fromKes: 1200 },
   { slug: "book-printing", title: "Book Printing", category: "Stationery", group: "stationery", fromKes: 0 },
   { slug: "popup-banner-printing", title: "Pop-Up Banner Printing", category: "Banners", group: "banners", fromKes: 15000 },
   { slug: "notebook-printing", title: "Notebook Printing", category: "Promotional Items", group: "mugs-promo", fromKes: 370 },
   { slug: "mouse-pads-printing", title: "Mouse Pads Printing", category: "Promotional Items", group: "mugs-promo", fromKes: 350 },
-  { slug: "branded-jute-bags", title: "Branded Jute Bags", category: "Packaging", group: "packaging-photo", fromKes: 1250 },
   { slug: "branded-jerseys-for-clubs", title: "Branded Jerseys for Clubs", category: "Branded Apparel", group: "apparel", fromKes: 1200 },
   { slug: "branded-2027-diary", title: "Branded 2027 Diary", category: "Stationery", group: "stationery", fromKes: 1150 },
   { slug: "graphic-design-service", title: "Graphic Design Service", category: "Graphic Design", group: "packaging-photo", fromKes: 500 },
@@ -91,13 +88,10 @@ export const products: CatalogProduct[] = [
   { slug: "packaging-boxes", title: "Packaging Boxes", category: "Packaging", group: "packaging-photo", fromKes: 90 },
   { slug: "branded-aprons", title: "Branded Aprons", category: "Branded Apparel", group: "apparel", fromKes: 880 },
   { slug: "selfie-frames", title: "Selfie Frames", category: "Election Printing", group: "events", fromKes: 4200 },
-  { slug: "document-printing", title: "Document Printing", category: "Digital printing", group: "packaging-photo", fromKes: 50 },
   { slug: "media-wall-banner", title: "Media Wall Banner", category: "Events Display", group: "banners", fromKes: 38000 },
   { slug: "round-neck-plain-t-shirt", title: "Round Neck Plain T-Shirt", category: "T-shirts", group: "apparel", fromKes: 480 },
   { slug: "branded-pens", title: "Branded Pens", category: "Promotional Items", group: "mugs-promo", fromKes: 50 },
   { slug: "s-banner-printing", title: "S-Banner Printing", category: "Banners", group: "banners", fromKes: 32000 },
-  { slug: "branded-keyholders", title: "Branded Keyholders", category: "Promotional Items", group: "mugs-promo", fromKes: 450 },
-  { slug: "branded-tote-bags", title: "Branded Tote Bags", category: "Promotional Items", group: "mugs-promo", fromKes: 700 },
   { slug: "kitenge-notebooks", title: "Kitenge Notebooks", category: "Events Display", group: "events", fromKes: 1200 },
   { slug: "branded-kraft-bags", title: "Branded Kraft Bags", category: "Packaging", group: "packaging-photo", fromKes: 95 },
   { slug: "tent-cards-printing", title: "Tent Cards Printing", category: "Events Display", group: "events", fromKes: 85 },
@@ -112,10 +106,6 @@ export const products: CatalogProduct[] = [
   { slug: "table-cloth-printing", title: "Table Cloth Printing", category: "Events Display", group: "events", fromKes: 2900 },
   { slug: "branded-wristbands", title: "Branded Wristbands", category: "Events Display", group: "events", fromKes: 25 },
   { slug: "gift-voucher-printing", title: "Gift Voucher Printing", category: "Business Cards", group: "business-cards", fromKes: 60 },
-  { slug: "button-badges-printing", title: "Button Badges Printing", category: "Election Printing", group: "events", fromKes: 130 },
-  { slug: "skin-feel-thermal-flask-printing", title: "Skin Feel Thermal Flask Printing", category: "Promotional Items", group: "mugs-promo", fromKes: 1850 },
-  { slug: "thermal-travel-mugs", title: "Thermal Travel Mugs", category: "Mug Printing & Branded Drinkware", group: "mugs-promo", fromKes: 1250 },
-  { slug: "branded-water-bottles", title: "Branded Water Bottles", category: "Mug Printing & Branded Drinkware", group: "mugs-promo", fromKes: 850 },
   { slug: "branded-journals-and-planners", title: "Branded Journals & Planners", category: "Stationery", group: "stationery", fromKes: 800 },
   ...gifts.map((gift) => ({
     slug: giftSlug(gift),
@@ -127,6 +117,7 @@ export const products: CatalogProduct[] = [
 ];
 
 export function productBySlug(slug: string) {
+  slug = mergedSlugs[slug] ?? slug;
   return products.find((product) => product.slug === slug);
 }
 

@@ -140,7 +140,7 @@ export const specBlocks: { group: ShopGroupSlug; title: string; body: string; li
     group: "mugs-promo",
     title: "Mugs, drinkware and gifts",
     body: "White and coloured ceramic mugs, enamel mugs, double-wall travel mugs and aluminium bottles for conferences and year-end gifts. Pens, caps, notebooks and keyholders sit in the same promo range.",
-    links: ["branded-mugs", "thermal-travel-mugs", "branded-water-bottles"],
+    links: ["pp-mg-06-classic-white-mug", "pp-dw-02-thermal-mug-650-ml-with-straw", "pp-dw-16-metal-water-bottle-002-800-ml"],
   },
   {
     group: "stationery",
@@ -158,7 +158,7 @@ export const specBlocks: { group: ShopGroupSlug; title: string; body: string; li
     group: "events",
     title: "Events, weddings and campaigns",
     body: "Name badges, wristbands, tent cards, flags, selfie frames, calendars and programme covers. Campaign bundles can mix apparel, flyers and banners in one order.",
-    links: ["nametags", "branded-wristbands", "button-badges-printing"],
+    links: ["nametags", "branded-wristbands", "pp-id-13-round-button-badge-bh008"],
   },
 ];
 
@@ -185,7 +185,7 @@ export const bundles: { slug: string; title: string; summary: string; slugs: str
     slug: "branding-bundle",
     title: "Branding Bundle",
     summary: "Cards, shirts, a roll-up and mugs in one brand order.",
-    slugs: ["business-cards-printing", "branded-t-shirt", "roll-up-banner-printing", "branded-mugs"],
+    slugs: ["business-cards-printing", "branded-t-shirt", "roll-up-banner-printing", "pp-mg-06-classic-white-mug"],
   },
   {
     slug: "event-package",

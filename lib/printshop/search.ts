@@ -6,7 +6,7 @@ const aliases: { pattern: RegExp; slug: string; hint?: string }[] = [
   { pattern: /\bhoodies?\b/, slug: "branded-hoodies" },
   { pattern: /\baprons?\b/, slug: "branded-aprons" },
   { pattern: /\b(t-?shirts?|tees?)\b/, slug: "branded-t-shirt" },
-  { pattern: /\bmugs?\b/, slug: "branded-mugs" },
+  { pattern: /\bmugs?\b/, slug: "pp-mg-06-classic-white-mug" },
   { pattern: /\b(business cards?|calling cards?)\b/, slug: "business-cards-printing" },
   { pattern: /\bspot uv\b/, slug: "spot-uv-business-cards" },
   { pattern: /\broll-?ups?\b/, slug: "roll-up-banner-printing" },
@@ -223,7 +223,7 @@ function queryTokens(query: string) {
 }
 
 // Best sellers win ties, so "busines card" shows standard cards before Spot UV.
-const bestSellers = new Set(["business-cards-printing", "flyers-printing", "roll-up-banner-printing", "branded-t-shirt", "branded-mugs", "vinyl-sticker-printing", "letterheads-printing", "branded-2027-diary"]);
+const bestSellers = new Set(["business-cards-printing", "flyers-printing", "roll-up-banner-printing", "branded-t-shirt", "pp-mg-06-classic-white-mug", "vinyl-sticker-printing", "letterheads-printing", "branded-2027-diary"]);
 
 export type SearchHit = { product: CatalogProduct; score: number };
 export type SearchResult = { hits: SearchHit[]; corrected: string | null; tokens: string[]; price: PriceIntent };
