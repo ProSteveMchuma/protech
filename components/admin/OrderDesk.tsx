@@ -62,7 +62,7 @@ export function OrderDesk({ initialOrder }: { initialOrder: PrintOrder }) {
   const whatsapp = whatsappHrefFor(order.customer.phone, `Hello ${order.customer.name}, your ProPrint order is ${order.status}. ${statusLabels[order.status]} Track it here: ${track}`);
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-3xl px-4 pb-8 pt-24 sm:px-6">
       <Link href="/admin" className="text-sm font-semibold">All orders</Link>
       <p className="mt-4 text-xs font-bold uppercase tracking-[.16em] text-[#ff0030]">{order.status}</p>
       <h1 className="mt-2 text-3xl font-black tracking-tight">{order.customer.name}</h1>

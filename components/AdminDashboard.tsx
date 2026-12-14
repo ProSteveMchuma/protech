@@ -451,7 +451,8 @@ function LeadsTable({
                                 const isTender = d.serviceType === "tender";
                                 const summary = isTender
                                     ? renderTenderSummary(d)
-                                    : (d.serviceType as string) ||
+                                    : newLeadSummary(l.type, d) ||
+                                      (d.serviceType as string) ||
                                       (d.skills as string) ||
                                       (d.projectDetails as string) ||
                                       (d.experience as string) ||
@@ -466,7 +467,7 @@ function LeadsTable({
                                         <td className="px-4 py-3">
                                             <div className="flex items-center gap-2 flex-wrap">
                                                 <span className="font-semibold text-slate-900">
-                                                    {(d.fullName as string) || "—"}
+                                                    {(d.fullName as string) || (d.name as string) || "—"}
                                                 </span>
                                                 {isTender && (
                                                     <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold uppercase tracking-wide">
@@ -480,9 +481,9 @@ function LeadsTable({
                                             >
                                                 {d.email as string}
                                             </a>
-                                            {isTender && d.companyName ? (
+                                            {d.organisation || (isTender && d.companyName) ? (
                                                 <div className="text-xs text-slate-500">
-                                                    {d.companyName as string}
+                                                    {(d.organisation as string) || (d.companyName as string)}
                                                 </div>
                                             ) : null}
                                         </td>
@@ -543,6 +544,20 @@ function TabButton({
             {children}
         </button>
     );
+}
+
+// Tender requests and quotes save name/organisation rather than the older fullName/companyName fields.
+function newLeadSummary(type: string, d: Record<string, unknown>): string {
+    if (type === "Tender Quote Request") {
+        return [d.tenderRef && d.tenderRef !== "not given" ? d.tenderRef : null, d.closingDate && d.closingDate !== "not given" ? `closes ${d.closingDate}` : null, d.services]
+            .filter(Boolean)
+            .join(" · ");
+    }
+    if (type === "quote") {
+        const total = typeof d.totalKes === "number" ? `KES ${d.totalKes.toLocaleString("en-KE")}` : "";
+        return [d.quoteNumber, d.items, total].filter(Boolean).join(" · ");
+    }
+    return typeof d.message === "string" ? d.message : "";
 }
 
 function renderTenderSummary(d: Record<string, unknown>): string {
