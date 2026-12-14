@@ -50,7 +50,7 @@ const photoBySlug: Record<string, string> = {
   "table-rollup-printing": "table-rollup.jpg",
   "media-wall-banner": "media-wall.jpg",
   "brochure-stand": "brochure-stand.jpg",
-  "2026-calendar-printing": "calendar.jpg",
+  "2027-calendar-printing": "calendar.jpg",
   "custom-flag-printing": "flag.jpg",
   nametags: "nametag.jpg",
   "umbrella-printing": "umbrella.jpg",

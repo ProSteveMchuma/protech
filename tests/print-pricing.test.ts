@@ -79,7 +79,7 @@ test("underspecified print jobs require a custom quote", () => {
     "bookmarks-printing",
     "reflective-sticker-printing",
     "brochure-printing",
-    "2026-calendar-printing",
+    "2027-calendar-printing",
     "tent-cards-printing",
     "photo-printing-services",
   ];

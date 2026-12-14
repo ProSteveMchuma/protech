@@ -1507,7 +1507,7 @@ export const priceBooks: Record<string, PriceEntry> = {
     "step": 1,
     "unitKes": 15500
   },
-  "2026-calendar-printing": {
+  "2027-calendar-printing": {
     "minQty": 1,
     "maxQty": 500,
     "step": 1,

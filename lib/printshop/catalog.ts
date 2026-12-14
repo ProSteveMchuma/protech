@@ -1,4 +1,4 @@
-import { mergedSlugs } from "./merged.ts";
+import { mergedSlugs, renamedSlugs } from "./merged.ts";
 import { giftCategories, gifts, giftSlug } from "./gifts.ts";
 export type ShopGroupSlug =
   | "business-cards"
@@ -49,7 +49,7 @@ export const products: CatalogProduct[] = [
   { slug: "photo-framing", title: "Photo Framing", category: "Photo Printing and Framing", group: "packaging-photo", fromKes: 1550 },
   { slug: "banner-printing", title: "Banner Printing", category: "Banners", group: "banners", fromKes: 850 },
   { slug: "flyers-printing", title: "Flyers Printing", category: "Flyers", group: "flyers-posters", fromKes: 22 },
-  { slug: "posters-printing", title: "Posters Printing", category: "Election Printing", group: "flyers-posters", fromKes: 300 },
+  { slug: "posters-printing", title: "Posters Printing", category: "Posters", group: "flyers-posters", fromKes: 800 },
   { slug: "vinyl-sticker-printing", title: "Vinyl Sticker Printing", category: "Stickers", group: "stickers-signage", fromKes: 1000 },
   { slug: "reflective-sticker-printing", title: "Reflective Sticker Printing", category: "Stickers", group: "stickers-signage", fromKes: 2500 },
   { slug: "adhesive-label-stickers-printing", title: "Adhesive Label Stickers Printing", category: "Stickers", group: "stickers-signage", fromKes: 4 },
@@ -57,24 +57,24 @@ export const products: CatalogProduct[] = [
   { slug: "letterheads-printing", title: "Letterheads Printing", category: "Stationery", group: "stationery", fromKes: 30 },
   { slug: "brochure-printing", title: "Brochure Printing", category: "Flyers", group: "flyers-posters", fromKes: 60 },
   { slug: "receipt-books-printing", title: "Receipt Books Printing", category: "Stationery", group: "stationery", fromKes: 650 },
-  { slug: "wedding-cards-printing", title: "Wedding Cards Printing", category: "Stationery", group: "stationery", fromKes: 140 },
+  { slug: "wedding-cards-printing", title: "Wedding Cards Printing", category: "Stationery", group: "stationery", fromKes: 120 },
   { slug: "spiral-binding-services", title: "Spiral Binding Services", category: "Stationery", group: "stationery", fromKes: 200 },
   { slug: "door-frame-banner-printing", title: "Door Frame Banner Printing", category: "Banners", group: "banners", fromKes: 7500 },
   { slug: "brochure-stand", title: "Brochure Stand", category: "Events Display", group: "events", fromKes: 15500 },
-  { slug: "2026-calendar-printing", title: "2027 Calendar Printing", category: "Election Printing", group: "events", fromKes: 60 },
-  { slug: "tear-drop-banner-printing", title: "Tear Drop Banner Printing", category: "Election Printing", group: "banners", fromKes: 9000 },
+  { slug: "2027-calendar-printing", title: "2027 Calendar Printing", category: "Stationery", group: "stationery", fromKes: 60 },
+  { slug: "tear-drop-banner-printing", title: "Tear Drop Banner Printing", category: "Banners", group: "banners", fromKes: 9000 },
   { slug: "adjustable-backdrop-banner-printing", title: "Adjustable Backdrop Banner Printing", category: "Events Display", group: "banners", fromKes: 26000 },
   { slug: "funeral-programs-printing", title: "Funeral Programs Printing", category: "Booklet Magazines", group: "stationery", fromKes: 145 },
   { slug: "custom-flag-printing", title: "Custom Flag Printing", category: "Events Display", group: "events", fromKes: 2500 },
   { slug: "presentation-folders-printing", title: "Presentation Folders Printing", category: "Stationery", group: "stationery", fromKes: 180 },
-  { slug: "postcards-printing", title: "Postcards Printing", category: "Business Cards", group: "business-cards", fromKes: 21 },
+  { slug: "postcards-printing", title: "Postcards Printing", category: "Business Cards", group: "business-cards", fromKes: 25 },
   { slug: "telescopic-banners-printing", title: "Telescopic Banners Printing", category: "Banners", group: "banners", fromKes: 11000 },
   { slug: "floor-stickers-printing", title: "Floor Stickers Printing", category: "Stickers", group: "stickers-signage", fromKes: 450 },
   { slug: "car-stickers-printing-in-kenya", title: "Car Stickers Printing in Kenya", category: "Stickers", group: "stickers-signage", fromKes: 1600 },
   { slug: "reflector-jackets-printing", title: "Reflector Jackets Printing", category: "Branded Apparel", group: "apparel", fromKes: 380 },
   { slug: "nametags", title: "Nametags", category: "Events Display", group: "events", fromKes: 180 },
-  { slug: "rigid-sign-boards-printing", title: "Rigid Sign Boards Printing", category: "Stickers", group: "stickers-signage", fromKes: 1500 },
-  { slug: "book-printing", title: "Book Printing", category: "Stationery", group: "stationery", fromKes: 0 },
+  { slug: "rigid-sign-boards-printing", title: "Rigid Sign Boards Printing", category: "Signages", group: "stickers-signage", fromKes: 1500 },
+  { slug: "book-printing", title: "Book Printing", category: "Stationery", group: "stationery", fromKes: 294 },
   { slug: "popup-banner-printing", title: "Pop-Up Banner Printing", category: "Banners", group: "banners", fromKes: 15000 },
   { slug: "notebook-printing", title: "Notebook Printing", category: "Promotional Items", group: "mugs-promo", fromKes: 370 },
   { slug: "mouse-pads-printing", title: "Mouse Pads Printing", category: "Promotional Items", group: "mugs-promo", fromKes: 350 },
@@ -82,25 +82,25 @@ export const products: CatalogProduct[] = [
   { slug: "branded-2027-diary", title: "Branded 2027 Diary", category: "Stationery", group: "stationery", fromKes: 1150 },
   { slug: "graphic-design-service", title: "Graphic Design Service", category: "Graphic Design", group: "packaging-photo", fromKes: 500 },
   { slug: "branded-hoodies", title: "Branded Hoodies", category: "Branded Apparel", group: "apparel", fromKes: 2500 },
-  { slug: "3d-signs", title: "3D Signs", category: "Signages", group: "stickers-signage", fromKes: 19000 },
+  { slug: "3d-signs", title: "3D Signs", category: "Signages", group: "stickers-signage", fromKes: 9500 },
   { slug: "canvas-printing", title: "Canvas Printing", category: "Photo Printing and Framing", group: "packaging-photo", fromKes: 3500 },
   { slug: "architectural-blueprints", title: "Architectural Blueprints", category: "Posters", group: "flyers-posters", fromKes: 150 },
   { slug: "packaging-boxes", title: "Packaging Boxes", category: "Packaging", group: "packaging-photo", fromKes: 90 },
   { slug: "branded-aprons", title: "Branded Aprons", category: "Branded Apparel", group: "apparel", fromKes: 880 },
-  { slug: "selfie-frames", title: "Selfie Frames", category: "Election Printing", group: "events", fromKes: 4200 },
+  { slug: "selfie-frames", title: "Selfie Frames", category: "Events Display", group: "events", fromKes: 4200 },
   { slug: "media-wall-banner", title: "Media Wall Banner", category: "Events Display", group: "banners", fromKes: 38000 },
-  { slug: "round-neck-plain-t-shirt", title: "Round Neck Plain T-Shirt", category: "T-shirts", group: "apparel", fromKes: 480 },
+  { slug: "round-neck-plain-t-shirt", title: "Round Neck Plain T-Shirt", category: "Branded Apparel", group: "apparel", fromKes: 480 },
   { slug: "branded-pens", title: "Branded Pens", category: "Promotional Items", group: "mugs-promo", fromKes: 50 },
   { slug: "s-banner-printing", title: "S-Banner Printing", category: "Banners", group: "banners", fromKes: 32000 },
   { slug: "kitenge-notebooks", title: "Kitenge Notebooks", category: "Events Display", group: "events", fromKes: 1200 },
   { slug: "branded-kraft-bags", title: "Branded Kraft Bags", category: "Packaging", group: "packaging-photo", fromKes: 95 },
   { slug: "tent-cards-printing", title: "Tent Cards Printing", category: "Events Display", group: "events", fromKes: 85 },
-  { slug: "photo-printing-services", title: "Photo Printing Services", category: "Digital printing", group: "packaging-photo", fromKes: 25 },
+  { slug: "photo-printing-services", title: "Photo Printing Services", category: "Photo Printing and Framing", group: "packaging-photo", fromKes: 25 },
   { slug: "door-plates", title: "Door Plates", category: "Signages", group: "stickers-signage", fromKes: 1100 },
-  { slug: "branded-long-mousepad", title: "Branded Long Mousepad", category: "Promotional Items", group: "mugs-promo", fromKes: 1050 },
+  { slug: "branded-long-mousepad", title: "Branded Long Mousepad", category: "Promotional Items", group: "mugs-promo", fromKes: 800 },
   { slug: "branded-caps", title: "Branded Caps", category: "Promotional Items", group: "mugs-promo", fromKes: 400 },
   { slug: "l-banner-stand", title: "L Banner Stand", category: "Banners", group: "banners", fromKes: 7500 },
-  { slug: "spot-uv-business-cards", title: "Spot UV Business Cards", category: "Business Cards", group: "business-cards", fromKes: 65 },
+  { slug: "spot-uv-business-cards", title: "Spot UV Business Cards", category: "Business Cards", group: "business-cards", fromKes: 55 },
   { slug: "car-magnets-printing", title: "Car Magnets Printing", category: "Promotional Items", group: "mugs-promo", fromKes: 750 },
   { slug: "table-rollup-printing", title: "Table Rollup Printing", category: "Banners", group: "banners", fromKes: 3000 },
   { slug: "table-cloth-printing", title: "Table Cloth Printing", category: "Events Display", group: "events", fromKes: 2900 },
@@ -117,7 +117,7 @@ export const products: CatalogProduct[] = [
 ];
 
 export function productBySlug(slug: string) {
-  slug = mergedSlugs[slug] ?? slug;
+  slug = mergedSlugs[slug] ?? renamedSlugs[slug] ?? slug;
   return products.find((product) => product.slug === slug);
 }
 

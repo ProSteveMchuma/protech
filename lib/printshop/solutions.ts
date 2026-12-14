@@ -190,7 +190,7 @@ export const solutions: Solution[] = [
       "Design of calendar pages with your photos",
       "Gift packing with a branded pen or bag",
     ],
-    products: ["branded-2027-diary", "branded-journals-and-planners", "2026-calendar-printing", "notebook-printing", "kitenge-notebooks", "branded-pens"],
+    products: ["branded-2027-diary", "branded-journals-and-planners", "2027-calendar-printing", "notebook-printing", "kitenge-notebooks", "branded-pens"],
     faqs: [
       { q: "When should we order 2027 calendars and diaries?", a: "By mid-December to have them before the new year. January orders are still possible, but early orders get the best choice of diary covers." },
       { q: "Can you put our photos on the calendar?", a: "Yes. Send 12 photos, or one per month, and we lay out the calendar for approval." },
