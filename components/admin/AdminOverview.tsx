@@ -8,8 +8,8 @@ import type { Quote } from "@/lib/quotes";
 const kes = (value: number) => `KES ${value.toLocaleString("en-KE")}`;
 
 /** The desk's home screen: what needs doing now, then how sales and quotes are going. */
-export function AdminOverview({ orders, quotes, onOpen }: { orders: PrintOrder[]; quotes: Quote[]; onOpen: (tab: "orders" | "payments" | "quotes", status?: string) => void }) {
-  const todo = todoCounts(orders, quotes);
+export function AdminOverview({ orders, quotes, leads = [], onOpen }: { orders: PrintOrder[]; quotes: Quote[]; leads?: { status: string }[]; onOpen: (tab: "orders" | "payments" | "quotes" | "leads", status?: string) => void }) {
+  const todo = todoCounts(orders, quotes, new Date(), leads);
   const week = salesByDay(orders, 7);
   const month = salesByDay(orders, 30);
   const weekKes = week.reduce((sum, day) => sum + day.kes, 0);
@@ -26,6 +26,7 @@ export function AdminOverview({ orders, quotes, onOpen }: { orders: PrintOrder[]
     { label: "Send out or mark ready", count: todo.sendOut, go: () => onOpen("orders", "printing") },
     { label: "Mark delivered or collected", count: todo.markDelivered, go: () => onOpen("orders", "dispatched") },
     { label: "Quotes expiring in 3 days", count: todo.quotesExpiring, go: () => onOpen("quotes") },
+    { label: "Reply to new leads on WhatsApp", count: todo.replyToLeads, go: () => onOpen("leads") },
   ];
 
   return (

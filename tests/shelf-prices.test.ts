@@ -18,3 +18,8 @@ test("catalogue from-prices match the shelf price", () => {
 test("no product sits in a category that does not describe it", () => {
   assert.ok(!products.some((product) => product.category === "Election Printing"));
 });
+
+test("a calendar search suggests the stationery shelf, where the calendar lives", async () => {
+  const { matchCategories } = await import("../lib/printshop/search.ts");
+  assert.equal(matchCategories("calendar")[0]?.slug, "stationery");
+});

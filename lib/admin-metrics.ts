@@ -31,7 +31,7 @@ export function salesByDay(orders: OrderLike[], days: number, now = new Date()) 
 }
 
 /** What needs doing today, in the order the desk works through it. */
-export function todoCounts(orders: OrderLike[], quotes: QuoteLike[], now = new Date()) {
+export function todoCounts(orders: OrderLike[], quotes: QuoteLike[], now = new Date(), leads: { status: string }[] = []) {
   const live = orders.filter((order) => order.status !== "cancelled");
   const soon = now.getTime() + 3 * 86_400_000;
   return {
@@ -41,6 +41,8 @@ export function todoCounts(orders: OrderLike[], quotes: QuoteLike[], now = new D
     sendOut: live.filter((order) => order.status === "printing").length,
     markDelivered: live.filter((order) => order.status === "dispatched" || (order.status === "ready" && order.fulfillment === "pickup")).length,
     quotesExpiring: quotes.filter((quote) => quote.status === "open" && new Date(quote.validUntil).getTime() > now.getTime() && new Date(quote.validUntil).getTime() <= soon).length,
+    // Price requests, saved carts and enquiries nobody has replied to yet.
+    replyToLeads: leads.filter((lead) => lead.status === "new").length,
   };
 }
 

@@ -12,6 +12,8 @@ import { FREE_DELIVERY_FROM_KES, formatKes, NAIROBI_DELIVERY_KES, OUTSIDE_NAIROB
 import { pickup } from "@/lib/config";
 import { whatsappDisplay, whatsappHref } from "@/lib/whatsapp";
 import { OrderPanel } from "@/components/store/OrderPanel";
+import { PriceRequest } from "@/components/store/PriceRequest";
+import { ShareButtons } from "@/components/store/ShareButtons";
 
 export function generateStaticParams() {
   return products.map((product) => ({ slug: product.slug }));
@@ -27,8 +29,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title,
     description,
     alternates: { canonical: `/product/${product.slug}` },
-    openGraph: { title: `${title} | ProPrint`, description, url: `/product/${product.slug}`, images: [{ url: productImage(product), alt: product.title }] },
-    twitter: { card: "summary_large_image", title: `${title} | ProPrint`, description, images: [productImage(product)] },
+    openGraph: { title: `${title} | ProPrint`, description, url: `/product/${product.slug}` },
+    twitter: { card: "summary_large_image", title: `${title} | ProPrint`, description },
   };
 }
 
@@ -58,6 +60,8 @@ export default async function ProductPage({ params, searchParams }: { params: Pr
   // Gift set titles carry their contents in brackets; on a phone that makes a six-line heading.
   const bracket = product.title.match(/^(.*?)\s*\((.+)\)\s*$/);
   const titleMain = bracket ? bracket[1] : product.title;
+  const shelf = shelfPriceLabel(product);
+  const shareText = shelf.price === "Quoted" ? `${product.title} from ProPrint` : `${product.title} from ProPrint: ${shelf.price.toLowerCase()} ${shelf.detail}`;
   const titleDetail = bracket ? bracket[2] : null;
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 pb-28 sm:px-6 md:pb-10 lg:py-10">
@@ -76,9 +80,15 @@ export default async function ProductPage({ params, searchParams }: { params: Pr
           <div className="mt-6">
             <OrderPanel product={product} initialQuantity={Number.isFinite(quantity) && quantity > 0 ? quantity : undefined} hint={query.hint} />
           </div>
-          <a href={whatsappHref(`Hello ProPrint, I want to order ${product.title}.`)} className="mt-4 inline-flex h-11 items-center text-sm text-neutral-600" target="_blank" rel="noopener noreferrer">
-            Ask on WhatsApp {whatsappDisplay()}
+          <div className="mt-4">
+            <PriceRequest kind="product" slug={product.slug} cta="Send me the price on WhatsApp" note="Not ready to order? Leave your number and we'll WhatsApp you the price for your quantity." />
+          </div>
+          <a href={whatsappHref(`Hello ProPrint, I want to order ${product.title}.`)} className="mt-2 inline-flex h-11 items-center text-sm text-neutral-600" target="_blank" rel="noopener noreferrer">
+            Or chat with us on WhatsApp {whatsappDisplay()}
           </a>
+          <div className="mt-4 border-t border-neutral-100 pt-4">
+            <ShareButtons path={`/product/${product.slug}`} text={shareText} label="Share" />
+          </div>
         </div>
       </div>
       <section className="mt-12 max-w-3xl">
