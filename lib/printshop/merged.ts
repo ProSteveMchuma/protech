@@ -19,3 +19,8 @@ export const mergedSlugs: Record<string, string> = {
 export const retiredSlugs: Record<string, string> = {
   "document-printing": "/bulk-printing",
 };
+
+/** Products whose URL changed; the old slug still resolves and redirects. */
+export const renamedSlugs: Record<string, string> = {
+  "2026-calendar-printing": "2027-calendar-printing",
+};
