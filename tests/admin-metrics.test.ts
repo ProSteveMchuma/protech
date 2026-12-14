@@ -14,7 +14,7 @@ test("sales count only paid, live orders on their Nairobi day", () => {
 
 test("to-do counts match the desk steps", () => {
   const todo = todoCounts([order({ status: "received", payment: { state: "unreviewed" } }), order({ status: "confirmed", lines: [{ title: "A", totalKes: 1, fileState: "received" }] }), order({ status: "dispatched" }), order({ status: "ready", fulfillment: "pickup" })], [{ createdAt: now.toISOString(), validUntil: new Date(now.getTime() + 86_400_000).toISOString(), status: "open", totalKes: 1 }], now);
-  assert.deepEqual(todo, { confirmPayment: 1, checkArtwork: 1, startPrinting: 1, sendOut: 0, markDelivered: 2, quotesExpiring: 1 });
+  assert.deepEqual(todo, { confirmPayment: 1, checkArtwork: 1, startPrinting: 1, sendOut: 0, markDelivered: 2, quotesExpiring: 1, replyToLeads: 0 });
 });
 
 test("top products rank by paid revenue", () => {
@@ -28,4 +28,10 @@ test("quotes are open, ordered or expired, with a win rate", () => {
   assert.equal(quoteState({ createdAt: past, validUntil: past, status: "open", totalKes: 1 }, now), "expired");
   const summary = quoteSummary([{ createdAt: past, validUntil: future, status: "open", totalKes: 100 }, { createdAt: past, validUntil: past, status: "ordered", totalKes: 300 }, { createdAt: past, validUntil: past, status: "open", totalKes: 50 }], now);
   assert.deepEqual(summary, { openKes: 100, openCount: 1, wonKes: 300, wonCount: 1, winRate: 50 });
+});
+
+test("new leads show up as a reply-to to-do", async () => {
+  const { todoCounts } = await import("../lib/admin-metrics.ts");
+  const todo = todoCounts([], [], new Date(), [{ status: "new" }, { status: "contacted" }, { status: "new" }]);
+  assert.equal(todo.replyToLeads, 2);
 });

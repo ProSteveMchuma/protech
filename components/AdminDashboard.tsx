@@ -222,7 +222,7 @@ export function AdminDashboard({ initialLeads, initialPayments, initialOrders, i
                 </div>
 
                 {tab === "overview" ? (
-                    <AdminOverview orders={orders} quotes={initialQuotes} onOpen={(next, status) => { setTab(next); if (next === "orders") setStatusFilter((status ?? "all") as "all" | PrintOrderStatus); }} />
+                    <AdminOverview orders={orders} quotes={initialQuotes} leads={leads} onOpen={(next, status) => { setTab(next); if (next === "orders") setStatusFilter((status ?? "all") as "all" | PrintOrderStatus); }} />
                 ) : tab === "quotes" ? (
                     <QuotesTable quotes={initialQuotes} filter={filter} />
                 ) : tab === "orders" ? (
@@ -475,12 +475,21 @@ function LeadsTable({
                                                     </span>
                                                 )}
                                             </div>
-                                            <a
-                                                href={`mailto:${d.email as string}`}
-                                                className="text-xs text-blue-600 hover:underline"
-                                            >
-                                                {d.email as string}
-                                            </a>
+                                            {typeof d.email === "string" && d.email ? (
+                                                <a href={`mailto:${d.email}`} className="block text-xs text-blue-600 hover:underline">
+                                                    {d.email}
+                                                </a>
+                                            ) : null}
+                                            {typeof d.phone === "string" && /^254\d{9}$/.test(d.phone) ? (
+                                                <a
+                                                    href={`https://wa.me/${d.phone}?text=${encodeURIComponent(leadFollowUp(l.type, d))}`}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="mt-1 inline-flex rounded-full bg-green-50 px-2 py-0.5 text-xs font-bold text-green-700 hover:bg-green-100"
+                                                >
+                                                    WhatsApp +{d.phone}
+                                                </a>
+                                            ) : null}
                                             {d.organisation || (isTender && d.companyName) ? (
                                                 <div className="text-xs text-slate-500">
                                                     {(d.organisation as string) || (d.companyName as string)}
@@ -557,7 +566,25 @@ function newLeadSummary(type: string, d: Record<string, unknown>): string {
         const total = typeof d.totalKes === "number" ? `KES ${d.totalKes.toLocaleString("en-KE")}` : "";
         return [d.quoteNumber, d.items, total].filter(Boolean).join(" · ");
     }
+    if (type === "Price Request") {
+        return [d.product, d.shelfPrice, d.message].filter(Boolean).join(" · ");
+    }
+    if (type === "Saved Cart") {
+        const total = typeof d.totalKes === "number" ? `KES ${d.totalKes.toLocaleString("en-KE")}` : "";
+        return [total, d.items, d.message].filter(Boolean).join(" · ");
+    }
     return typeof d.message === "string" ? d.message : "";
+}
+
+/** Opening line for a WhatsApp follow-up, so whoever is on the desk replies the same way. */
+function leadFollowUp(type: string, d: Record<string, unknown>): string {
+    const first = String(d.name ?? d.fullName ?? "").split(" ")[0];
+    const hello = `Hello${first ? ` ${first}` : ""}, this is ProPrint.`;
+    if (type === "Price Request") return `${hello} Thanks for asking about ${d.product}. What quantity do you need, and by when? I'll send the exact price.`;
+    if (type === "Saved Cart") return `${hello} You saved a cart with us (${d.items}). Any questions before you order? We can deliver across Kenya.`;
+    if (type === "Tender Quote Request") return `${hello} Thanks for your tender request${d.tenderRef && d.tenderRef !== "not given" ? ` for ${d.tenderRef}` : ""}. Could you send the tender document so we can quote?`;
+    if (type === "quote") return `${hello} Following up on your quotation ${d.quoteNumber ?? ""}. Any questions before you confirm?`;
+    return `${hello} Thanks for getting in touch. How can we help?`;
 }
 
 function renderTenderSummary(d: Record<string, unknown>): string {

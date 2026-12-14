@@ -65,11 +65,11 @@ const groupKeywords: Record<ShopGroupSlug, string> = {
   "business-cards": "business cards calling cards visiting cards postcards bookmarks vouchers",
   "flyers-posters": "flyers leaflets brochures posters handouts",
   banners: "banners roll up pull up x banner backdrop media wall pvc vinyl large format",
-  events: "events conference wedding campaign election name tags wristbands flags tent cards calendars",
+  events: "events conference wedding campaign election name tags wristbands flags tent cards",
   apparel: "apparel clothing t shirts tshirts polo hoodies caps aprons jerseys reflector uniforms",
   "mugs-promo": "mugs promotional items giveaways bottles pens caps notebooks umbrellas",
   "stickers-signage": "stickers labels decals car branding vehicle signage signs door plates",
-  stationery: "stationery letterheads receipt books envelopes certificates booklets diaries menus",
+  stationery: "stationery letterheads receipt books envelopes certificates booklets diaries calendars menus",
   "packaging-photo": "packaging bags boxes photo prints canvas frames design documents",
   "corporate-gifts": "corporate gifts executive gift sets client gifts staff gifts giveaways merchandise swag",
 };
@@ -319,6 +319,7 @@ export function matchCategories(query: string) {
 }
 
 const sitePages: { href: string; label: string; words: string }[] = [
+  { href: "/find", label: "Need finder: what should I print?", words: "help ideas recommend suggestion kit package starter launch opening new shop agm meeting event wedding school term not sure what need" },
   { href: "/corporate-gifts", label: "All corporate gifts", words: "corporate gifts gift sets executive client staff giveaways merchandise" },
   { href: "/diaries", label: "2027 diaries", words: "diary diaries 2027 a4 b5 a5 planner organiser" },
   { href: "/web-design", label: "Website design", words: "website websites web design site developer ecommerce online shop landing page domain hosting" },

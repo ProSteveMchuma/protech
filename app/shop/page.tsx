@@ -66,6 +66,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
             Nothing matches that yet. <Link href="/shop" className="text-neutral-950 underline">See every product</Link> or{" "}
             <a href={whatsappHref(`Hello ProPrint, do you print or supply: ${q}?`)} target="_blank" rel="noopener noreferrer" className="font-bold text-[#ff0030] underline">ask us on WhatsApp</a>. We make most things to order.
           </p>
+          <Link href="/find" className="mt-4 inline-flex h-11 items-center rounded-xl bg-[#ff0030] px-4 text-xs font-black uppercase tracking-widest text-white">Not sure what you need? Find your kit →</Link>
           <h2 className="mt-10 text-lg font-black tracking-tight">Popular right now</h2>
           <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
             {fallback.map((product) => <ProductCard key={product.slug} product={product} />)}

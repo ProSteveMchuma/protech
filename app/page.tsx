@@ -50,6 +50,13 @@ const featured = featuredSlugs.flatMap((slug) => {
 
 const standardTurnaround = turnaroundChoices[0].label.replace(/^Standard · /, "");
 
+const finderShortcuts = [
+  { href: "/find?who=business&need=launch", label: "Opening a shop" },
+  { href: "/find?who=company&need=gifts", label: "Staff gifts" },
+  { href: "/find?who=school&need=newyear", label: "New school term" },
+  { href: "/find?who=sacco&need=meeting", label: "AGM" },
+];
+
 const tiles = [
   { href: "/category/business-cards", label: "Business cards", hint: "Thick art card, short runs" },
   { href: "/category/banners", label: "Banners", hint: "Roll-ups, vinyl, backdrops" },
@@ -78,6 +85,21 @@ export default function HomePage() {
                 Shop now <span aria-hidden="true">→</span>
               </Link>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto mb-4 max-w-7xl px-4 sm:px-8 lg:px-12" aria-labelledby="finder-h">
+        <div className="rounded-2xl border border-red-100 bg-white p-4 shadow-sm sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-5">
+          <div>
+            <p id="finder-h" className="text-base font-black tracking-tight text-neutral-950">Not sure what to print?</p>
+            <p className="text-xs text-neutral-500">Tap who you are and get a ready kit with prices.</p>
+          </div>
+          <div className="mt-3 flex flex-wrap gap-2 sm:mt-0">
+            {finderShortcuts.map((item) => (
+              <Link key={item.href} href={item.href} className="inline-flex h-10 items-center rounded-xl border border-neutral-200 px-3 text-xs font-bold text-neutral-800 hover:border-red-200 hover:text-[#ff0030]">{item.label}</Link>
+            ))}
+            <Link href="/find" className="inline-flex h-10 items-center rounded-xl bg-[#ff0030] px-4 text-xs font-black uppercase tracking-widest text-white">Find my kit →</Link>
           </div>
         </div>
       </section>

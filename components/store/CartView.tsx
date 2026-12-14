@@ -1,5 +1,6 @@
 "use client";
 
+import { PriceRequest } from "./PriceRequest";
 import Image from "next/image";
 import Link from "next/link";
 import { productBySlug } from "@/lib/printshop/catalog";
@@ -72,6 +73,9 @@ export function CartView() {
             <p className="mt-4 text-xs leading-5 text-neutral-500">Free delivery over {formatKes(FREE_DELIVERY_FROM_KES)}. Collection at Karen Green, Langata Road is free. Pay by M-Pesa Paybill. We confirm the code before printing.</p>
             <Link href="/order" className="mt-6 hidden h-12 items-center justify-center rounded-full bg-[#ff0030] text-sm font-bold text-white lg:flex">Checkout now</Link>
             <QuoteBuilder />
+            <div className="mt-4">
+              <PriceRequest kind="cart" cta="Not ready to pay? Save this cart" note="Leave your number and we'll send the cart to you on WhatsApp, with any questions answered." />
+            </div>
           </div>
         </aside>
       </div>
