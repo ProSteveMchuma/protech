@@ -32,7 +32,7 @@ export const gifts: Gift[] = [
   { code: "PP-GS-10", category: "gift-sets", name: "Executive Set 021", colours: "Black", priceKes: 4200, moq: 1, image: "/images/gifts/pp-gs-10.jpg" },
   { code: "PP-GS-11", category: "gift-sets", name: "Executive Set 022", colours: "Blue, Red", priceKes: 3500, moq: 1, image: "/images/gifts/pp-gs-11.jpg" },
   { code: "PP-GS-12", category: "gift-sets", name: "Flask and Cups Set 025", colours: "Black, Blue, Red", priceKes: 2950, moq: 1, image: "/images/gifts/pp-gs-12.jpg" },
-  { code: "PP-GS-13", category: "gift-sets", name: "Executive Set GF026 (flask, notebook, mug, pen, keyholder)", colours: "", priceKes: 5350, moq: 1, image: "/images/gifts/pp-gs-13.jpg" },
+  { code: "PP-GS-13", category: "gift-sets", name: "Executive Set GF026 (flask, notebook, mug, pen, keyholder)", colours: "Black with bamboo", priceKes: 5350, moq: 1, image: "/images/gifts/pp-gs-13.jpg" },
   { code: "PP-GS-14", category: "gift-sets", name: "Executive Set GF027 (flask, notebook, mug, pen, keyholder)", colours: "Blue", priceKes: 5600, moq: 1, image: "/images/gifts/pp-gs-14.jpg" },
   { code: "PP-GS-15", category: "gift-sets", name: "Chess Gift Set", colours: "Brown, Blue", priceKes: 2950, moq: 1, image: "/images/gifts/pp-gs-15.jpg" },
   { code: "PP-DW-01", category: "drinkware", name: "Stanley-style Tumbler 1.2 L TM39", colours: "Beige, Orange, Brown, White, Purple, Red, Pink, Green, Grey, Black", priceKes: 1850, moq: 1, image: "/images/gifts/pp-dw-01.jpg" },
