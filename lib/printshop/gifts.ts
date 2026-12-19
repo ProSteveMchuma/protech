@@ -217,7 +217,7 @@ export const gifts: Gift[] = [
   { code: "PP-ID-15", category: "id", name: "Fabric Event Wristband", colours: "Pink, Grey, Mint green, Royal blue", priceKes: 90, moq: 1, image: "/images/gifts/pp-id-15.jpg" },
   { code: "PP-NB-19", category: "notebooks", name: "Notebook A5 038", colours: "Black, Blue, Green, Grey", priceKes: 680, moq: 1, image: "/images/gifts/pp-nb-19.jpg" },
   { code: "PP-DK-21", category: "desk", name: "Mouse Pad Leather", colours: "Black", priceKes: 770, moq: 1, image: "/images/gifts/pp-dk-21.jpg" },
-  { code: "PP-DK-22", category: "desk", name: "Leather Document Folder", colours: "", priceKes: 1850, moq: 1, image: "/images/gifts/pp-dk-22.jpg" },
+  { code: "PP-DK-22", category: "desk", name: "Executive Folder", colours: "", priceKes: 1850, moq: 1, image: "/images/gifts/pp-dk-22.jpg" },
   { code: "PP-BG-18", category: "bags", name: "Drawstring Bag", colours: "Black, Red, Blue, Green", priceKes: 260, moq: 1, image: "/images/gifts/pp-bg-18.jpg" },
   { code: "PP-NB-20", category: "notebooks", name: "Notebook A5 003", colours: "Grey, Brown", priceKes: 560, moq: 1, image: "/images/gifts/pp-nb-20.jpg" },
   { code: "PP-DW-39", category: "drinkware", name: "Sublimation Metal Bottle 600 ml (white)", colours: "", priceKes: 630, moq: 1, image: "/images/gifts/pp-dw-39.jpg" },
@@ -245,7 +245,7 @@ export const gifts: Gift[] = [
   { code: "PP-PN-30", category: "pens", name: "Metal Pen MP23", colours: "Red, White, Blue, Black", priceKes: 350, moq: 1, image: "/images/gifts/pp-pn-30.jpg" },
   { code: "PP-OR-07", category: "organizers", name: "Desk Organizer 002", colours: "", priceKes: 4150, moq: 1, image: "/images/gifts/pp-or-07.jpg" },
   { code: "PP-DW-45", category: "drinkware", name: "Metal Water Bottle 750 ml (silver)", colours: "Silver", priceKes: 680, moq: 1, image: "/images/gifts/pp-dw-45.jpg" },
-  { code: "PP-DK-27", category: "desk", name: "Balance Ball BB01", colours: "", priceKes: 1050, moq: 1, image: "/images/gifts/pp-dk-27.jpg" },
+  { code: "PP-DK-27", category: "desk", name: "Newton's Cradle Desk Toy BB01", colours: "", priceKes: 1050, moq: 1, image: "/images/gifts/pp-dk-27.jpg" },
   { code: "PP-PN-31", category: "pens", name: "Wooden Pen 003", colours: "", priceKes: 260, moq: 1, image: "/images/gifts/pp-pn-31.jpg" },
   { code: "PP-NB-31", category: "notebooks", name: "Notebook A5 061", colours: "Green, Grey, Black", priceKes: 770, moq: 1, image: "/images/gifts/pp-nb-31.jpg" },
   { code: "PP-DW-46", category: "drinkware", name: "Thermal Flask TF012", colours: "Black, Blue", priceKes: 2200, moq: 1, image: "/images/gifts/pp-dw-46.jpg" },
@@ -275,7 +275,7 @@ export const gifts: Gift[] = [
   { code: "PP-PN-37", category: "pens", name: "Metal Pen MP25", colours: "Grey, Blue, Black, Green", priceKes: 420, moq: 1, image: "/images/gifts/pp-pn-37.jpg" },
   { code: "PP-NB-41", category: "notebooks", name: "Notebook A5 025", colours: "", priceKes: 560, moq: 1, image: "/images/gifts/pp-nb-41.jpg" },
   { code: "PP-PN-38", category: "pens", name: "Metal Pen MP12", colours: "Orange, Red", priceKes: 280, moq: 1, image: "/images/gifts/pp-pn-38.jpg" },
-  { code: "PP-DK-28", category: "desk", name: "Balance Ball BB02", colours: "", priceKes: 1050, moq: 1, image: "/images/gifts/pp-dk-28.jpg" },
+  { code: "PP-DK-28", category: "desk", name: "Newton's Cradle Desk Toy BB02", colours: "", priceKes: 1050, moq: 1, image: "/images/gifts/pp-dk-28.jpg" },
 ];
 
 export function giftSlug(gift: Pick<Gift, "code" | "name">) {
