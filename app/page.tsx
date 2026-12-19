@@ -3,15 +3,18 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
-import { ProductCard } from "@/components/store/ProductCard";
+import { BudgetTiles } from "@/components/gifts/BudgetTiles";
+import { GiftShelfRow } from "@/components/gifts/GiftShelfRow";
+import { ProductRail } from "@/components/store/ProductRail";
 import { business, pickup } from "@/lib/config";
-import { productBySlug, shopGroups } from "@/lib/printshop/catalog";
+import { productBySlug, products, productsInGroup, shopGroups } from "@/lib/printshop/catalog";
+import { allGiftShelves } from "@/lib/printshop/gift-shelves";
+import { gifts, giftSlug } from "@/lib/printshop/gifts";
 import { groupImage } from "@/lib/printshop/images";
 import { formatKes, FREE_DELIVERY_FROM_KES, NAIROBI_DELIVERY_KES, OUTSIDE_NAIROBI_DELIVERY_KES, turnaroundChoices } from "@/lib/printshop/pricing";
 import { solutions } from "@/lib/printshop/solutions";
 import { towns } from "@/lib/printshop/towns";
 import { faqJsonLd, shopFaqs } from "@/lib/seo";
-import { whatsappDisplay, whatsappHref } from "@/lib/whatsapp";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -26,27 +29,28 @@ const featuredSlugs = [
   "branded-kraft-bags",
 ];
 
-// Year-end gifting is the busiest season for diaries and executive sets.
-const featuredGiftSlugs = [
-  "branded-2027-diary",
-  "pp-gs-04-executive-set-gf030",
-  "pp-gs-01-executive-set-014",
-  "pp-dw-01-stanley-style-tumbler-1-2-l-tm39",
-  "pp-dw-11-thermal-flask-tf17",
-  "pp-te-05-power-bank-10-000-mah-pb010",
-  "pp-pn-01-metal-pen-mp07",
-  "pp-bg-02-jute-bag-jb007-landscape",
-];
-
-const featuredGifts = featuredGiftSlugs.flatMap((slug) => {
-  const product = productBySlug(slug);
-  return product ? [product] : [];
-});
-
 const featured = featuredSlugs.flatMap((slug) => {
   const product = productBySlug(slug);
   return product ? [product] : [];
 });
+
+// Year-end gifting is the busiest season for diaries and executive sets.
+const featuredGiftCodes = ["PP-GS-04", "PP-GS-16", "PP-GS-01", "PP-DW-01", "PP-DW-11", "PP-TE-05", "PP-PN-01", "PP-NB-11", "PP-BG-02", "PP-OR-01"];
+const featuredGifts = [productBySlug("branded-2027-diary"), ...featuredGiftCodes.flatMap((code) => {
+  const gift = gifts.find((item) => item.code === code);
+  const product = gift ? productBySlug(giftSlug(gift)) : undefined;
+  return product ? [product] : [];
+})].filter((product) => product !== undefined);
+
+// One row per print category, best known first; gifts have their own rows above.
+const printRails = shopGroups
+  .filter((group) => group.slug !== "corporate-gifts")
+  .map((group) => ({ ...group, items: productsInGroup(group.slug).slice(0, 10) }))
+  .filter((rail) => rail.items.length);
+
+const shelves = allGiftShelves();
+const budgetGiftShelves = shelves.filter((shelf) => shelf.kind === "budget");
+const newGifts = shelves.find((shelf) => shelf.kind === "new");
 
 const standardTurnaround = turnaroundChoices[0].label.replace(/^Standard · /, "");
 
@@ -55,12 +59,6 @@ const finderShortcuts = [
   { href: "/find?who=company&need=gifts", label: "Staff gifts" },
   { href: "/find?who=school&need=newyear", label: "New school term" },
   { href: "/find?who=sacco&need=meeting", label: "AGM" },
-];
-
-const tiles = [
-  { href: "/category/business-cards", label: "Business cards", hint: "Thick art card, short runs" },
-  { href: "/category/banners", label: "Banners", hint: "Roll-ups, vinyl, backdrops" },
-  { href: "/category/apparel", label: "Apparel", hint: "T-shirts, hoodies, jackets" },
 ];
 
 const linkClass = "font-semibold text-neutral-950 underline decoration-red-200 underline-offset-2 hover:text-[#ff0030]";
@@ -104,19 +102,44 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="pricing" className="mx-auto mb-8 max-w-7xl px-4 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          {tiles.map((tile) => (
-            <Link key={tile.href} href={tile.href} className="group flex min-h-16 items-center justify-between rounded-2xl border border-neutral-100 bg-[#fff8f8] px-5 py-4 transition hover:border-red-200 hover:bg-white">
-              <span>
-                <span className="block text-sm font-black tracking-tight text-neutral-950">{tile.label}</span>
-                <span className="text-[11px] font-medium text-neutral-500">{tile.hint}</span>
-              </span>
-              <span className="text-[#ff0030] transition group-hover:translate-x-0.5" aria-hidden="true">→</span>
-            </Link>
+      <section className="mx-auto max-w-7xl px-4 pb-4 sm:px-8 lg:px-12" aria-labelledby="shop-by-category">
+        <h2 id="shop-by-category" className="sr-only">Shop by category</h2>
+        <ul className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-5 sm:overflow-visible sm:px-0 lg:grid-cols-10">
+          {shopGroups.map((group) => (
+            <li key={group.slug} className="w-[22%] shrink-0 snap-start sm:w-auto">
+              <Link href={group.slug === "corporate-gifts" ? "/corporate-gifts" : `/category/${group.slug}`} className="group flex flex-col items-center gap-2 text-center">
+                <span className="relative block aspect-square w-full overflow-hidden rounded-2xl border border-neutral-100 bg-[#f8f6f4]">
+                  <Image src={groupImage[group.slug]} alt="" fill sizes="120px" className={`transition duration-500 group-hover:scale-105 ${group.slug === "corporate-gifts" ? "object-contain" : "object-cover"}`} />
+                </span>
+                <span className="line-clamp-2 text-[11px] font-bold leading-tight text-neutral-800 group-hover:text-[#ff0030] sm:text-xs">{group.nav}</span>
+              </Link>
+            </li>
           ))}
-        </div>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+        </ul>
+      </section>
+
+      <div className="mx-auto max-w-7xl px-4 sm:px-8 lg:px-12">
+        <ProductRail id="best-sellers" title="Best sellers" blurb="What Nairobi businesses order most. The price is on the product." href="/shop" products={featured} total={products.length} />
+
+        <section aria-labelledby="gift-budget-h" className="pt-12">
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-black uppercase tracking-[0.18em] text-[#ff0030]">Corporate gifts</p>
+              <h2 id="gift-budget-h" className="mt-1 font-display text-2xl font-medium tracking-tight sm:text-3xl">Gifts by budget per person</h2>
+              <p className="mt-1 text-sm text-neutral-600">{gifts.length} gifts, each priced with your logo on it.</p>
+            </div>
+            <Link href="/corporate-gifts" className="inline-flex min-h-11 shrink-0 items-center text-sm font-bold text-[#ff0030]">All gifts →</Link>
+          </div>
+          <div className="mt-4"><BudgetTiles shelves={budgetGiftShelves} /></div>
+        </section>
+        <ProductRail id="gift-picks" title="Popular corporate gifts" blurb="Executive sets, flasks, power banks and pens for staff and clients." href="/corporate-gifts" products={featuredGifts} total={gifts.length} />
+
+        {printRails.map((rail) => (
+          <ProductRail key={rail.slug} id={rail.slug} title={rail.label} blurb={rail.summary} href={`/category/${rail.slug}`} products={rail.items} />
+        ))}
+
+        {newGifts && <GiftShelfRow shelf={newGifts} />}
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-3">
           <p className="min-w-0 basis-full text-xs leading-relaxed text-neutral-500 sm:basis-auto sm:flex-1">
             <span>Standard turnaround {standardTurnaround}</span>
             <span className="mx-2">·</span>
@@ -128,9 +151,9 @@ export default function HomePage() {
           </p>
           <Link href="/shop" className="-my-3 py-3 text-xs font-black uppercase tracking-widest text-[#ff0030]">Browse all</Link>
         </div>
-      </section>
+      </div>
 
-      <section className="mx-auto mb-10 max-w-7xl px-4 sm:px-8 lg:px-12" aria-labelledby="what-we-do-heading">
+      <section className="mx-auto mb-12 mt-14 max-w-7xl px-4 sm:px-8 lg:px-12" aria-labelledby="what-we-do-heading">
         <div className="rounded-3xl bg-neutral-950 p-5 text-white sm:p-8">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
@@ -154,70 +177,6 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      <section className="mx-auto mb-8 max-w-7xl px-4 sm:px-8 lg:hidden lg:px-12" aria-labelledby="mobile-categories-heading">
-        <div className="mb-4 flex items-end justify-between">
-          <h2 id="mobile-categories-heading" className="text-lg font-black tracking-tight">Categories</h2>
-          <Link href="/shop" className="-my-3 py-3 text-xs font-bold text-[#ff0030]">All →</Link>
-        </div>
-        <div className="grid grid-cols-2 gap-3">
-          {shopGroups.map((group) => (
-            <Link key={group.slug} href={`/category/${group.slug}`} className="flex min-h-12 items-center rounded-2xl border border-neutral-100 bg-neutral-50 px-4 py-3 text-xs font-bold text-neutral-700 hover:border-red-200">
-              <span className="truncate">{group.label}</span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section id="products" className="mx-auto max-w-7xl px-4 pb-16 sm:px-8 lg:px-12">
-        <div className="flex flex-col gap-8 lg:flex-row">
-          <aside className="hidden w-1/4 shrink-0 lg:block">
-            <div className="sticky top-36 overflow-hidden rounded-3xl border border-neutral-100 bg-white shadow-sm">
-              <div className="border-b border-neutral-100 bg-neutral-50/80 p-6">
-                <h2 className="flex items-center gap-2 text-xs font-black uppercase tracking-widest">
-                  <span className="size-2 rounded-full bg-[#ff0030]" aria-hidden="true" />
-                  Categories
-                </h2>
-              </div>
-              <nav className="p-2">
-                <ul className="space-y-1">
-                  {shopGroups.map((group) => (
-                    <li key={group.slug}>
-                      <Link href={`/category/${group.slug}`} className="block rounded-2xl px-4 py-3 text-sm font-bold text-neutral-600 hover:bg-[#fff5f6] hover:text-[#ff0030]">{group.label}</Link>
-                    </li>
-                  ))}
-                  <li className="mt-2 border-t border-neutral-100 pt-2">
-                    <Link href="/shop" className="block rounded-2xl border border-dashed border-red-200 px-4 py-3 text-xs font-black uppercase tracking-widest text-[#ff0030] hover:bg-[#fff5f6]">Shop all products</Link>
-                  </li>
-                </ul>
-              </nav>
-              <div className="bg-[#fff5f6] p-6">
-                <p className="text-[11px] font-bold uppercase tracking-tight text-[#ff0030]">Need a file checked?</p>
-                <a href={whatsappHref("Hello ProPrint, I have a question before I order.")} className="mt-1 block text-xs text-neutral-600" target="_blank" rel="noopener noreferrer">WhatsApp {whatsappDisplay()}</a>
-              </div>
-            </div>
-          </aside>
-          <div className="min-w-0 flex-1">
-            <div className="mb-5 flex items-end justify-between">
-              <h2 className="text-lg font-black tracking-tight sm:text-2xl">Featured</h2>
-              <Link href="/shop" className="-my-3 py-3 text-xs font-bold text-[#ff0030]">All products</Link>
-            </div>
-            <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-4">
-              {featured.map((product) => <ProductCard key={product.slug} product={product} />)}
-            </div>
-            <div className="mb-5 mt-12 flex items-end justify-between">
-              <div>
-                <h2 className="text-lg font-black tracking-tight sm:text-2xl">Featured corporate gifts</h2>
-                <p className="mt-1 text-xs text-neutral-500 sm:text-sm">Priced with your logo on it, delivered across Kenya.</p>
-              </div>
-              <Link href="/corporate-gifts" className="-my-3 shrink-0 py-3 text-xs font-bold text-[#ff0030]">All gifts</Link>
-            </div>
-            <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-4">
-              {featuredGifts.map((product) => <ProductCard key={product.slug} product={product} />)}
-            </div>
-          </div>
         </div>
       </section>
 

@@ -24,3 +24,19 @@ export function whatsappHrefFor(phone: string, text?: string) {
   const base = `https://wa.me/${number}`;
   return text ? `${base}?text=${encodeURIComponent(text)}` : base;
 }
+
+/**
+ * The message behind "Order on WhatsApp": everything we need to confirm the order without
+ * asking again, so the chat starts at the price rather than at "which one?".
+ */
+export function whatsappOrderText(order: { title: string; summary?: string; quantity: number; totalKes: number; url: string }) {
+  const lines = [
+    "Hello ProPrint, I'd like to order:",
+    `${order.title}`,
+    order.summary ? `Spec: ${order.summary}` : "",
+    `Quantity: ${order.quantity.toLocaleString("en-KE")}`,
+    `Price shown: KES ${order.totalKes.toLocaleString("en-KE")}`,
+    order.url,
+  ];
+  return lines.filter(Boolean).join("\n");
+}
