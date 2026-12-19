@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { business, pickup } from "@/lib/config";
+import { BudgetTiles } from "@/components/gifts/BudgetTiles";
 import { GiftShelfRow } from "@/components/gifts/GiftShelfRow";
 import { allGiftShelves } from "@/lib/printshop/gift-shelves";
 import { gifts } from "@/lib/printshop/gifts";
@@ -44,22 +45,7 @@ export default function CorporateGiftsPage() {
       </a>
       <section aria-labelledby="by-budget" className="pt-10">
         <h2 id="by-budget" className="text-xs font-black uppercase tracking-[0.18em] text-[#ff0030]">Shop by budget per person</h2>
-        <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          {budgets.map((shelf) => (
-            <li key={shelf.slug}>
-              <Link href={`/corporate-gifts/${shelf.slug}`} className="flex h-full flex-col rounded-2xl border border-neutral-200 bg-white p-3 hover:border-red-200 sm:p-4">
-                <div className="grid grid-cols-3 gap-1">
-                  {shelf.items.slice(0, 3).map((gift) => (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img key={gift.code} src={gift.image} alt="" loading="lazy" className="aspect-square w-full rounded-lg bg-white object-contain" />
-                  ))}
-                </div>
-                <span className="mt-3 text-sm font-black leading-snug text-neutral-950 sm:text-base">{shelf.title}</span>
-                <span className="mt-auto pt-1 text-xs text-neutral-500">{shelf.items.length} gifts</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-4"><BudgetTiles shelves={budgets} /></div>
       </section>
 
       <section aria-labelledby="by-occasion" className="pt-10">

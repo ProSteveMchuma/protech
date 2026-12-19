@@ -146,10 +146,14 @@ test("every corporate gift is a priced shop product with its own photo", () => {
 test("homepage featured gifts all resolve to shop products", async () => {
   const { readFileSync } = await import("node:fs");
   const source = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
-  const list = source.match(/featuredGiftSlugs = \[([\s\S]*?)\]/)?.[1] ?? "";
-  const slugs = [...list.matchAll(/"([^"]+)"/g)].map((match) => match[1]);
-  assert.equal(slugs.length, 8);
-  for (const slug of slugs) assert.ok(productBySlug(slug), slug);
+  const list = source.match(/featuredGiftCodes = \[([\s\S]*?)\]/)?.[1] ?? "";
+  const codes = [...list.matchAll(/"([^"]+)"/g)].map((match) => match[1]);
+  assert.equal(codes.length, 10);
+  for (const code of codes) {
+    const gift = gifts.find((item) => item.code === code);
+    assert.ok(gift && productBySlug(giftSlug(gift)), code);
+  }
+  assert.match(source, /productBySlug\("branded-2027-diary"\)/);
 });
 
 test("gifts sell from one piece at a flat price per piece", () => {

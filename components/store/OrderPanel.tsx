@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { Check, ShoppingBag } from "lucide-react";
 import type { CatalogProduct } from "@/lib/printshop/catalog";
@@ -18,6 +18,17 @@ import {
   type Turnaround,
 } from "@/lib/printshop/pricing";
 import { useCart } from "./CartProvider";
+import { whatsappHref, whatsappOrderText } from "@/lib/whatsapp";
+
+const noop = () => () => {};
+
+function WhatsAppGlyph({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" className={className}>
+      <path d="M20.5 3.5A11 11 0 0 0 2.1 17.2L1 23l6-1.6A11 11 0 0 0 20.5 3.5Zm-8.5 17a9.1 9.1 0 0 1-4.6-1.3l-.3-.2-3.6.9.9-3.5-.2-.3A9.1 9.1 0 1 1 12 20.5Zm5-6.8c-.3-.1-1.6-.8-1.8-.9s-.4-.1-.6.1-.7.9-.8 1-.3.2-.6.1a7.4 7.4 0 0 1-2.2-1.4 8.2 8.2 0 0 1-1.5-1.9c-.2-.3 0-.4.1-.6l.4-.5.2-.3a.5.5 0 0 0 0-.5c0-.1-.6-1.4-.8-1.9s-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 12 12 0 0 0 4.5 4 15 15 0 0 0 1.5.6 3.6 3.6 0 0 0 1.7.1 2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3Z" />
+    </svg>
+  );
+}
 
 const fieldClass = "mt-2 h-11 w-full rounded-xl border border-neutral-200 bg-white px-3 text-sm font-semibold";
 
@@ -31,6 +42,7 @@ export function OrderPanel({ product, initialQuantity, hint }: { product: Catalo
 
   const turnaround: Turnaround = spec && spec.turnaround === "rush" && !allowsRush(product.slug, spec) ? "standard" : spec?.turnaround ?? "standard";
   const priced = useMemo(() => (spec ? quoteProduct(product, { ...spec, turnaround }) : null), [product, spec, turnaround]);
+  const origin = useSyncExternalStore(noop, () => window.location.origin, () => "https://www.proinnovationtech.co.ke");
 
   if (!entry || !spec || !priced) {
     return (
@@ -66,6 +78,7 @@ export function OrderPanel({ product, initialQuantity, hint }: { product: Catalo
   }
 
   const facets = entry.groups ? groupFacetKeys(entry.groups) : null;
+  const orderHref = whatsappHref(whatsappOrderText({ title: product.title, summary: priced.summary, quantity: priced.quantity, totalKes: priced.totalKes, url: `${origin}/product/${product.slug}` }));
   const activeGroup = entry.groups?.find((group) => group.label === spec.group) ?? entry.groups?.[0];
 
   return (
@@ -172,9 +185,18 @@ export function OrderPanel({ product, initialQuantity, hint }: { product: Catalo
       <button type="submit" className="mt-5 hidden min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#ff0030] font-bold text-white md:inline-flex">
         <ShoppingBag className="size-4" /> Add to cart
       </button>
-      <button type="submit" className="fixed inset-x-4 bottom-4 z-30 h-12 rounded-full bg-[#ff0030] text-sm font-bold text-white md:hidden">
-        Add to cart · {formatKes(priced.totalKes)}
-      </button>
+      <a href={orderHref} target="_blank" rel="noopener noreferrer" className="mt-3 hidden min-h-12 w-full items-center justify-center gap-2 rounded-full border border-neutral-300 font-bold text-neutral-900 hover:border-[#25d366] md:inline-flex">
+        <WhatsAppGlyph className="size-4 text-[#1da851]" /> Order on WhatsApp
+      </a>
+      {/* On phones the buy bar stays in reach while the options scroll. */}
+      <div className="fixed inset-x-4 bottom-4 z-30 flex gap-2 md:hidden">
+        <a href={orderHref} target="_blank" rel="noopener noreferrer" aria-label="Order on WhatsApp" className="grid size-12 shrink-0 place-items-center rounded-full border border-neutral-200 bg-white text-[#1da851] shadow-md">
+          <WhatsAppGlyph className="size-5" />
+        </a>
+        <button type="submit" className="h-12 flex-1 rounded-full bg-[#ff0030] text-sm font-bold text-white shadow-md">
+          Add to cart · {formatKes(priced.totalKes)}
+        </button>
+      </div>
       <div className="mt-3 flex items-center justify-between gap-3 text-sm">
         <button type="button" className="-my-2 py-3 font-semibold text-neutral-500" onClick={repeatLast}>
           Use last specification
