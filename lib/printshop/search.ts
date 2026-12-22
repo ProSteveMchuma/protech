@@ -1,5 +1,6 @@
 import { products, shopGroups, type CatalogProduct, type ShopGroupSlug } from "./catalog.ts";
 import { gifts, giftSlug } from "./gifts.ts";
+import { merch, merchSlug } from "./merch.ts";
 
 const aliases: { pattern: RegExp; slug: string; hint?: string }[] = [
   { pattern: /\bpolo\b/, slug: "branded-t-shirt", hint: "Polo" },
@@ -116,7 +117,10 @@ function normalize(text: string) {
     .replace(/roll[- ]?up|pull[- ]?up/g, "rollup")
     .replace(/pop[- ]?up/g, "popup")
     .replace(/name ?tag/g, "nametag")
-    .replace(/key (chain|ring|holder)/g, "key$1");
+    .replace(/key (chain|ring|holder)/g, "key$1")
+    // "a5notebook", "b5diary", "diary2027": paper sizes and years typed against a word
+    .replace(/\b([ab][0-6])(?=[a-z]{3,})/g, "$1 ")
+    .replace(/([a-z]{3,})(20\d\d)\b/g, "$1 $2");
 }
 
 function stem(token: string) {
@@ -160,7 +164,7 @@ for (const group of synonymGroups) {
   }
 }
 
-type Field = { tokens: string[]; weight: number };
+type Field = { tokens: string[]; weight: number; exact?: boolean; names?: boolean };
 type Doc = { product: CatalogProduct; fields: Field[]; code?: string; vocabulary: Set<string> };
 
 let docsCache: Doc[] | null = null;
@@ -168,15 +172,18 @@ let vocabularyCache: string[] | null = null;
 
 function buildDocs(products: CatalogProduct[]) {
   const giftsBySlug = new Map(gifts.map((gift) => [giftSlug(gift), gift]));
+  const merchBySlug = new Map(merch.map((item) => [merchSlug(item), item]));
   return products.map((product) => {
     const gift = giftsBySlug.get(product.slug);
+    const item = merchBySlug.get(product.slug);
     const group = shopGroups.find((item) => item.slug === product.group);
     const fields: Field[] = [
-      { tokens: tokenize(product.title), weight: 4 },
-      { tokens: tokenize(product.category), weight: 2 },
+      { tokens: tokenize(product.title), weight: 4, names: true },
+      { tokens: tokenize(product.category), weight: 2, names: true },
       { tokens: tokenize(`${group?.label ?? ""} ${groupKeywords[product.group] ?? ""}`), weight: 1 },
     ];
     if (gift) fields.push({ tokens: tokenize(gift.colours), weight: 1.5 });
+    if (item) fields.push({ tokens: tokenize(`${item.brand} ${item.colours}`), weight: 2 }, { tokens: tokenize(item.description), weight: 0.5 });
     const vocabulary = new Set(fields.flatMap((field) => field.tokens));
     return { product, fields, code: gift?.code.toLowerCase(), vocabulary };
   });
@@ -189,6 +196,7 @@ function tokenScore(token: string, doc: Doc, fields = doc.fields) {
     for (const word of field.tokens) {
       let match = 0;
       if (word === token) match = 1;
+      else if (field.exact) continue;
       else if (token.length >= 2 && word.startsWith(token)) match = 0.85;
       else if (synonyms?.has(word)) match = 0.75;
       else if (token.length >= 4 && word.length >= 4) {
@@ -220,7 +228,77 @@ function queryTokens(query: string) {
   const text = normalize(query)
     .replace(/(?:under|below|less than|cheaper than|max|up to|within|over|above|more than|from|min)\s*(?:kes|ksh|sh)?\s*\d[\d,]*\s*k?/g, " ")
     .replace(/\b(cheap|cheapest|budget|affordable|kes|ksh)\b/g, " ");
-  return tokenize(text).filter((token) => !stopWords.has(token) && !/^\d+$/.test(token));
+  return fixSpacing(tokenize(text)).filter((token) => !stopWords.has(token) && !/^\d+$/.test(token));
+}
+
+// Every word the search knows: product names, categories, colours, section keywords, synonyms
+// and site pages. Used to undo spacing mistakes in what people type.
+let knownWords: Set<string> | null = null;
+let productWords: Set<string> | null = null;
+function known() {
+  if (!knownWords) {
+    productWords = new Set(buildDocs(products).flatMap((doc) => [...doc.vocabulary]));
+    knownWords = new Set([
+      ...productWords,
+      ...synonymIndex.keys(),
+      ...sitePages.flatMap((page) => tokenize(page.words)),
+    ]);
+    for (const word of stopWords) knownWords.delete(word);
+  }
+  return knownWords;
+}
+const isKnown = (word: string) => known().has(word) || known().has(stem(word));
+
+/** Splits a run-together word into known words ("kambanation" -> "kamba nation"), or null. */
+function splitCompound(word: string, depth = 0): string[] | null {
+  if (depth > 2 || word.length < 5) return null;
+  for (let cut = word.length - 2; cut >= 2; cut--) {
+    const left = word.slice(0, cut);
+    const right = word.slice(cut);
+    if (!isKnown(left) || left.length < 3) continue;
+    if (right.length >= 3 && isKnown(right)) return [stem(left), stem(right)];
+    const rest = splitCompound(right, depth + 1);
+    if (rest) return [stem(left), ...rest];
+  }
+  return null;
+}
+
+/**
+ * People type "t shirt", "note book", "kambanation" or "giftset". Joins neighbours that make a
+ * known word, and splits a run-together word into known words, so spacing never hides a product.
+ */
+export function fixSpacing(tokens: string[]) {
+  const joined: string[] = [];
+  for (let i = 0; i < tokens.length; i++) {
+    const next = tokens[i + 1];
+    if (next) {
+      const both = stem(tokens[i] + next);
+      if (isKnown(both) && (!isKnown(tokens[i]) || !isKnown(next) || tokens[i].length < 3 || next.length < 3)) {
+        joined.push(both);
+        i++;
+        continue;
+      }
+    }
+    joined.push(tokens[i]);
+  }
+  // A word that names a product stays whole; anything else is split if it splits into known words.
+  return joined.flatMap((token) => {
+    known();
+    if (productWords!.has(token) || productWords!.has(stem(token))) return [token];
+    return splitCompound(token) ?? [token];
+  });
+}
+
+/** Lets a product named "mousepad" match "mouse pad", and "mouse pad" match "mousepad". */
+function withSpacingVariants(doc: Doc): Doc {
+  // Kept apart from the real words and matched exactly, so "keyholder" does not fuzzy-match "penholder".
+  const variants = doc.fields.map((field) => {
+    const extra: string[] = [];
+    for (let i = 0; i + 1 < field.tokens.length; i++) extra.push(stem(field.tokens[i] + field.tokens[i + 1]));
+    for (const word of field.tokens) extra.push(...(splitCompound(word) ?? []));
+    return { tokens: extra, weight: field.weight, exact: true, names: field.names };
+  });
+  return { ...doc, fields: [...doc.fields, ...variants] };
 }
 
 // Best sellers win ties, so "busines card" shows standard cards before Spot UV.
@@ -236,7 +314,7 @@ export type SearchResult = { hits: SearchHit[]; corrected: string | null; tokens
  */
 export function searchProducts(query: string, products: CatalogProduct[], priceOf: (product: CatalogProduct) => number | null): SearchResult {
   if (!docsCache || docsCache.length !== products.length) {
-    docsCache = buildDocs(products);
+    docsCache = buildDocs(products).map(withSpacingVariants);
     vocabularyCache = [...new Set(docsCache.flatMap((doc) => [...doc.vocabulary]))];
   }
   const docs = docsCache;
@@ -256,6 +334,7 @@ export function searchProducts(query: string, products: CatalogProduct[], priceO
   }
 
   const raw = normalize(query).trim();
+  const squashed = raw.replace(/[^a-z0-9]/g, "");
   // Item codes from the catalogue PDF ("PP-GS-04", "pp gs 4") go straight to that item.
   const code = raw.match(/\bpp[\s-]?([a-z]{2})[\s-]?(\d{1,2})\b/);
   if (code) {
@@ -269,12 +348,13 @@ export function searchProducts(query: string, products: CatalogProduct[], priceO
       const perToken = tokens.map((token) => (doc.code && doc.code.replace(/-/g, "").includes(token.replace(/-/g, "")) && token.length >= 3 ? 6 : tokenScore(token, doc)));
       const matched = perToken.filter((score) => score > 0).length;
       // At least one word has to hit the product's own name or category, not just its shop section.
-      const named = tokens.some((token) => tokenScore(token, doc, doc.fields.slice(0, 2)) > 0) || perToken.some((score) => score >= 6);
+      const named = tokens.some((token) => tokenScore(token, doc, doc.fields.filter((field) => field.names)) > 0) || perToken.some((score) => score >= 6);
       let score = perToken.reduce((sum, value) => sum + value, 0);
       // Whole phrase in the title beats scattered words.
       const title = normalize(doc.product.title);
       if (bestSellers.has(doc.product.slug)) score += 0.5;
       if (raw.length >= 3 && title.includes(raw)) score += title.startsWith(raw) ? 4 : 3;
+      else if (squashed.length >= 5 && title.replace(/[^a-z0-9]/g, "").includes(squashed)) score += 3;
       return { product: doc.product, score, matched, named };
     });
 

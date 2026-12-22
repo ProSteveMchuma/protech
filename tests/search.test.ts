@@ -38,3 +38,32 @@ test("suggests site pages for diaries and gifts", () => {
   assert.ok(matchPages("diaries").some((page) => page.href === "/diaries"));
   assert.ok(matchPages("gift ideas").some((page) => page.href === "/corporate-gifts"));
 });
+
+test("case, hyphens and spacing never change what search finds", async () => {
+  const { searchProducts } = await import("../lib/printshop/search.ts");
+  const { products } = await import("../lib/printshop/catalog.ts");
+  const top = (query: string) => searchProducts(query, products, () => 500).hits.map((hit) => hit.product.slug);
+  const same = (...queries: string[]) => {
+    const [first, ...rest] = queries.map(top);
+    assert.ok(first.length > 0, queries[0]);
+    for (const [i, hits] of rest.entries()) assert.deepEqual([...hits].sort(), [...first].sort(), queries[i + 1]);
+  };
+  same("Kamba Nation", "KAMBA NATION", "kambanation", "Kamba-Nation");
+  same("t shirt", "T-SHIRT", "tshirt");
+  same("business cards", "BusinessCards", "businesscards");
+  same("gift set", "giftset", "GIFT SET");
+  same("mouse pad", "mousepad");
+  same("flash drive", "flashdrive");
+  same("thermal flask", "ThermalFlask");
+  same("water bottle", "waterbottle");
+  same("note book", "notebook");
+  same("a5 notebook", "a5notebook");
+  assert.ok(top("kambanation").every((slug) => slug.startsWith("kn-")));
+});
+
+test("joining words does not make loose matches", async () => {
+  const { searchProducts } = await import("../lib/printshop/search.ts");
+  const { products } = await import("../lib/printshop/catalog.ts");
+  const hits = searchProducts("keyholder", products, () => 500).hits.map((hit) => hit.product.title.toLowerCase());
+  assert.ok(hits.length > 0 && hits.every((title) => /key/.test(title)), hits.join(", "));
+});
