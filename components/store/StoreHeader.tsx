@@ -62,6 +62,7 @@ export function StoreHeader() {
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-4">
           <Link href="/shop" className="hidden text-sm font-black text-neutral-950 lg:inline">Shop</Link>
+          <Link href="/merchandise" className="hidden text-sm font-black text-neutral-950 lg:inline">Merch</Link>
           <Link href="/find" className="hidden text-sm font-black text-[#ff0030] lg:inline">Find my kit</Link>
           <div className="relative hidden lg:block" ref={servicesRef}>
             <button type="button" className="flex items-center gap-1 text-sm font-black text-neutral-950" aria-expanded={servicesOpen} aria-controls="services-menu" onClick={() => setServicesOpen((open) => !open)}>

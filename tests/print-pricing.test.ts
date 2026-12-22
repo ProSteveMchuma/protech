@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { merch } from "../lib/printshop/merch.ts";
 import { productBySlug, products } from "../lib/printshop/catalog.ts";
 import { gifts, giftSlug } from "../lib/printshop/gifts.ts";
 import { productImage } from "../lib/printshop/images.ts";
@@ -8,7 +9,7 @@ import { allowsRush, defaultSpec, deliveryFee, formatKes, priceModel, quoteProdu
 
 test("catalog has the full made-to-order range", () => {
   // 84 print products, less the 11 merged into gifts or retired (lib/printshop/merged.ts).
-  assert.equal(products.length, 73 + gifts.length);
+  assert.equal(products.length, 73 + gifts.length + merch.length);
   assert.ok(products.every((product) => product.slug && product.title && product.group));
   assert.equal(new Set(products.map((product) => product.slug)).size, products.length);
 });

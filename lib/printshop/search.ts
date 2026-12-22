@@ -71,7 +71,8 @@ const groupKeywords: Record<ShopGroupSlug, string> = {
   "stickers-signage": "stickers labels decals car branding vehicle signage signs door plates",
   stationery: "stationery letterheads receipt books envelopes certificates booklets diaries calendars menus",
   "packaging-photo": "packaging bags boxes photo prints canvas frames design documents",
-  "corporate-gifts": "corporate gifts executive gift sets client gifts staff gifts giveaways merchandise swag",
+  "corporate-gifts": "corporate gifts executive gift sets client gifts staff gifts giveaways swag",
+  merchandise: "merch merchandise kamba nation hoodies hoodie tshirts t shirts tracksuit sweatshirt streetwear clothing",
 };
 
 // Each entry: words a customer might type -> words our catalogue uses.
@@ -320,6 +321,7 @@ export function matchCategories(query: string) {
 
 const sitePages: { href: string; label: string; words: string }[] = [
   { href: "/find", label: "Need finder: what should I print?", words: "help ideas recommend suggestion kit package starter launch opening new shop agm meeting event wedding school term not sure what need" },
+  { href: "/merchandise", label: "Kamba Nation merch", words: "merch merchandise kamba nation hoodies tshirts tracksuits sweatshirts clothing" },
   { href: "/corporate-gifts", label: "All corporate gifts", words: "corporate gifts gift sets executive client staff giveaways merchandise" },
   { href: "/diaries", label: "2027 diaries", words: "diary diaries 2027 a4 b5 a5 planner organiser" },
   { href: "/web-design", label: "Website design", words: "website websites web design site developer ecommerce online shop landing page domain hosting" },

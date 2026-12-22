@@ -1,5 +1,6 @@
 import { mergedSlugs, renamedSlugs } from "./merged.ts";
 import { giftCategories, gifts, giftSlug } from "./gifts.ts";
+import { merch, merchSlug } from "./merch.ts";
 export type ShopGroupSlug =
   | "business-cards"
   | "flyers-posters"
@@ -10,7 +11,8 @@ export type ShopGroupSlug =
   | "stickers-signage"
   | "stationery"
   | "packaging-photo"
-  | "corporate-gifts";
+  | "corporate-gifts"
+  | "merchandise";
 
 export type CatalogProduct = {
   slug: string;
@@ -30,6 +32,7 @@ export const shopGroups: { slug: ShopGroupSlug; label: string; nav: string; head
   { slug: "stickers-signage", label: "Stickers & Signage", nav: "Stickers", heading: "Sticker and Signage Printing in Nairobi", summary: "Labels, vehicle decals, floor stickers and rigid signs." },
   { slug: "stationery", label: "Stationery & Booklets", nav: "Stationery", heading: "Stationery and Booklet Printing in Nairobi", summary: "Letterheads, receipt books, envelopes, menus and booklets." },
   { slug: "corporate-gifts", label: "Corporate Gifts", nav: "Gifts", heading: "Branded Corporate Gifts in Nairobi", summary: "Mugs, bottles, flasks, bags, pens, power banks and executive gift sets with your logo." },
+  { slug: "merchandise", label: "Merchandise", nav: "Merch", heading: "Merchandise from Nairobi Brands", summary: "T-shirts, hoodies and tracksuits from Kamba Nation, plus hoodies branded with your own design." },
   { slug: "packaging-photo", label: "Packaging, Photo & Design", nav: "Packaging & Photo", heading: "Packaging, Photo Printing and Design in Nairobi", summary: "Bags, boxes, photo prints, documents and design support." },
 ];
 
@@ -113,6 +116,13 @@ export const products: CatalogProduct[] = [
     category: giftCategories.find((item) => item.slug === gift.category)?.title ?? "Corporate Gifts",
     group: "corporate-gifts" as const,
     fromKes: gift.priceKes,
+  })),
+  ...merch.map((item) => ({
+    slug: merchSlug(item),
+    title: item.name,
+    category: item.kind,
+    group: "merchandise" as const,
+    fromKes: item.priceKes,
   })),
 ];
 
