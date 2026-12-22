@@ -11,7 +11,7 @@ import { whatsappDisplay, whatsappHref } from "@/lib/whatsapp";
 const description = `${diaryStyles.length} branded 2027 diary styles in A4, B5 and A5 with your logo on the cover. Corporate gifts for staff and clients, delivered across Kenya.`;
 
 export const metadata: Metadata = {
-  title: "Branded 2027 Diaries in Kenya: A4, B5 and A5 with Your Logo",
+  title: "Branded 2027 Diaries in Kenya: A4, B5 and A5",
   description,
   alternates: { canonical: "/diaries" },
   openGraph: { title: "Branded 2027 Diaries | ProPrint", description, url: "/diaries", images: [{ url: "/images/diaries/b5-lat.jpg", alt: "Branded 2027 diaries" }] },

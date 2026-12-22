@@ -5,19 +5,15 @@ import "./globals.css";
 import { AppChrome } from "@/components/store/AppChrome";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { JsonLd } from "@/components/JsonLd";
-import { localBusinessJsonLd, SITE_URL, websiteJsonLd } from "@/lib/seo";
+import { localBusinessJsonLd, shareImage, SITE_URL, websiteJsonLd } from "@/lib/seo";
 
 const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
 const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
 
-const shopDescription = "Online printing and branding in Kenya: business cards, flyers, roll-up banners, branded T-shirts, corporate gifts and AGM kits. Ready in about 3 days, pay by M-Pesa, delivered to all 47 counties.";
+const shopDescription = "Online printing and branding in Kenya: business cards, flyers, banners, T-shirts, merch and corporate gifts. Pay by M-Pesa, delivered to all 47 counties.";
 
 const homeTitle = "Online Printing and Branding in Nairobi, Kenya | ProPrint";
-
-// A designed card reads far better in WhatsApp link previews than a bare product photo.
-// Bump the file name when it changes: WhatsApp and Facebook cache previews by image URL.
-const shareImage = "/og/proprint-home-v2.jpg";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

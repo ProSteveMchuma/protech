@@ -401,6 +401,7 @@ export function matchCategories(query: string) {
 
 const sitePages: { href: string; label: string; words: string }[] = [
   { href: "/find", label: "Need finder: what should I print?", words: "help ideas recommend suggestion kit package starter launch opening new shop agm meeting event wedding school term not sure what need" },
+  { href: "/prices", label: "Price list: every product and service", words: "price list prices cost how much rates charges pricelist" },
   { href: "/merchandise", label: "Kamba Nation merch", words: "merch merchandise kamba nation hoodies tshirts tracksuits sweatshirts clothing" },
   { href: "/corporate-gifts", label: "All corporate gifts", words: "corporate gifts gift sets executive client staff giveaways merchandise" },
   { href: "/diaries", label: "2027 diaries", words: "diary diaries 2027 a4 b5 a5 planner organiser" },

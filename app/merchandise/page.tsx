@@ -12,7 +12,7 @@ const cheapest = Math.min(...merch.map((item) => item.priceKes));
 
 export const metadata: Metadata = {
   title: "Kamba Nation Merch: T-Shirts, Hoodies and Tracksuits",
-  description: `Kamba Nation T-shirts, hoodies, sweatshirts and tracksuits, plus plain and personalised hoodies, from ${formatKes(cheapest)}. Order online, pay by M-Pesa, delivered across Kenya.`,
+  description: `Kamba Nation T-shirts, hoodies, sweatshirts and tracksuits from ${formatKes(cheapest)}, plus plain and personalised hoodies. Delivered across Kenya.`,
   alternates: { canonical: "/merchandise" },
   openGraph: { title: "Merchandise | ProPrint", url: "/merchandise", images: [{ url: "/images/merch/kn-12-7.jpg", alt: "Kamba Nation hoodie" }] },
 };

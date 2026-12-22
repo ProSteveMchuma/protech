@@ -127,7 +127,6 @@ export default function HomePage() {
       <section className="bg-white py-3 sm:py-6">
         <div className="mx-auto max-w-7xl px-4 sm:px-8 lg:px-12">
           <p className="mb-3 text-[11px] font-black uppercase tracking-[0.2em] text-[#ff0030]">ProPrint · Online printing in Nairobi</p>
-          <h1 className="sr-only">Online printing in Kenya, made to order</h1>
           <HeroCarousel slides={heroSlides} />
         </div>
       </section>

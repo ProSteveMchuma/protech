@@ -13,7 +13,7 @@ import { whatsappHref } from "@/lib/whatsapp";
 const description = `${gifts.length} branded corporate gifts in Kenya: executive gift sets, thermal mugs, flasks, power banks, pens, jute bags and more, priced with your logo.`;
 
 export const metadata: Metadata = {
-  title: "Branded Corporate Gifts in Kenya: Gift Sets, Mugs, Power Banks",
+  title: "Branded Corporate Gifts in Kenya: Sets, Mugs, Flasks",
   description,
   alternates: { canonical: "/corporate-gifts" },
   openGraph: { title: "Branded Corporate Gifts | ProPrint", description, url: "/corporate-gifts", images: [{ url: gifts[0].image, alt: "Branded executive gift set" }] },

@@ -2,16 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { DEPOSIT_PERCENT, servicePriceLabel, services } from "@/lib/printshop/services";
-import { absoluteUrl, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
+import { absoluteUrl, breadcrumbJsonLd, faqJsonLd, shareImage } from "@/lib/seo";
 import { whatsappHref } from "@/lib/whatsapp";
 
-const description = "Everything ProPrint does in one place: printing, corporate gifts, 2027 diaries, website design, bulk document printing, scanning, graphic design and tender bids. Prices you see before you order, delivery across Kenya.";
+const description = "Printing, corporate gifts, 2027 diaries, websites, bulk printing, scanning, design and tender bids from one Nairobi shop. Prices shown up front.";
 
 export const metadata: Metadata = {
-  title: "All Services: Printing, Gifts, Websites, Scanning and Tenders",
+  title: "Printing, Gifts, Websites, Scanning and Tenders",
   description,
   alternates: { canonical: "/business-services" },
-  openGraph: { title: "All ProPrint services | ProPrint", description, url: "/business-services" },
+  openGraph: { title: "All ProPrint services | ProPrint", description, url: "/business-services", images: [shareImage] },
   keywords: ["business services Nairobi", "office services Kenya", "website design Nairobi", "bulk printing Nairobi", "document scanning Nairobi", "graphic design Nairobi", "tender preparation Kenya", "corporate gifts Kenya"],
 };
 

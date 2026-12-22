@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ shelf: st
   const shelf = giftShelf(slug);
   if (!shelf) return { title: "Corporate gifts" };
   const cheapest = Math.min(...shelf.items.map((gift) => gift.priceKes));
-  const title = shelf.kind === "category" ? `Branded ${shelf.title.toLowerCase()} in Kenya` : `${shelf.title}: branded corporate gifts in Kenya`;
+  const title = shelf.kind === "category" ? `Branded ${shelf.title.toLowerCase()} in Kenya` : `${shelf.title}: corporate gifts in Kenya`;
   const description = `${shelf.items.length} ${shelf.blurb.charAt(0).toLowerCase()}${shelf.blurb.slice(1)} From ${formatKes(cheapest)} each with your logo, delivered across Kenya.`;
   return {
     title,

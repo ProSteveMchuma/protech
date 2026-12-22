@@ -4,7 +4,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { counties } from "@/lib/printshop/content";
 import { FREE_DELIVERY_FROM_KES, formatKes, NAIROBI_DELIVERY_KES, OUTSIDE_NAIROBI_DELIVERY_KES } from "@/lib/printshop/pricing";
 import { towns } from "@/lib/printshop/towns";
-import { breadcrumbJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, shareImage } from "@/lib/seo";
 
 const description = `Printing and branding delivered to all 47 counties: ${formatKes(NAIROBI_DELIVERY_KES)} in Nairobi, ${formatKes(OUTSIDE_NAIROBI_DELIVERY_KES)} elsewhere, free over ${formatKes(FREE_DELIVERY_FROM_KES)}. Order online and pay by M-Pesa.`;
 
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: "Printing Delivered Across Kenya",
   description,
   alternates: { canonical: "/printing" },
-  openGraph: { title: "Printing Delivered Across Kenya | ProPrint", description, url: "/printing" },
+  openGraph: { title: "Printing Delivered Across Kenya | ProPrint", description, url: "/printing", images: [shareImage] },
 };
 
 export default function PrintingAcrossKenyaPage() {
