@@ -1,4 +1,4 @@
-import { servicePriceLabel, services } from "@/lib/printshop/services";
+import { serviceBySlug, servicePriceLabel, services } from "@/lib/printshop/services";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -6,12 +6,14 @@ import { JsonLd } from "@/components/JsonLd";
 import { BudgetTiles } from "@/components/gifts/BudgetTiles";
 import { GiftShelfRow } from "@/components/gifts/GiftShelfRow";
 import { ProductRail } from "@/components/store/ProductRail";
+import { HeroCarousel, type HeroSlide } from "@/components/store/HeroCarousel";
+import { merch } from "@/lib/printshop/merch";
 import { business, pickup } from "@/lib/config";
 import { productBySlug, products, productsInGroup, shopGroups } from "@/lib/printshop/catalog";
 import { allGiftShelves } from "@/lib/printshop/gift-shelves";
 import { gifts, giftSlug } from "@/lib/printshop/gifts";
-import { groupImage } from "@/lib/printshop/images";
-import { formatKes, FREE_DELIVERY_FROM_KES, NAIROBI_DELIVERY_KES, OUTSIDE_NAIROBI_DELIVERY_KES, turnaroundChoices } from "@/lib/printshop/pricing";
+import { groupImage, productImage } from "@/lib/printshop/images";
+import { formatKes, shelfPriceLabel, FREE_DELIVERY_FROM_KES, NAIROBI_DELIVERY_KES, OUTSIDE_NAIROBI_DELIVERY_KES, turnaroundChoices } from "@/lib/printshop/pricing";
 import { solutions } from "@/lib/printshop/solutions";
 import { towns } from "@/lib/printshop/towns";
 import { faqJsonLd, shopFaqs } from "@/lib/seo";
@@ -52,6 +54,60 @@ const shelves = allGiftShelves();
 const budgetGiftShelves = shelves.filter((shelf) => shelf.kind === "budget");
 const newGifts = shelves.find((shelf) => shelf.kind === "new");
 
+const fromLabel = (slug: string) => {
+  const product = productBySlug(slug);
+  if (!product) return undefined;
+  const label = shelfPriceLabel(product);
+  return `${label.price} ${label.detail}`;
+};
+const merchFrom = Math.min(...merch.map((item) => item.priceKes));
+const giftsFrom = Math.min(...gifts.filter((gift) => gift.category === "gift-sets").map((gift) => gift.priceKes));
+
+// The homepage leads with what we most want to sell this season, one slide each.
+const heroSlides: HeroSlide[] = [
+  {
+    id: "print", tab: "Printing", kind: "photo", image: groupImage["business-cards"],
+    eyebrow: "Nairobi press", title: "Online printing in Kenya, made to order.",
+    body: "Business cards, banners, T-shirts and packaging, printed in Nairobi and delivered across Kenya. The price is on the product. You pay by M-Pesa.",
+    cta: { label: "Shop now", href: "/shop" }, price: fromLabel("business-cards-printing"),
+  },
+  {
+    id: "merch", tab: "Kamba Nation merch", kind: "showcase", accent: "#ff0030",
+    background: "radial-gradient(120% 120% at 80% 30%, #3a1d14 0%, #120c0a 60%)",
+    images: ["/images/merch/kn-06-2.jpg", "/images/merch/kn-12-7.jpg", "/images/merch/kn-05-2.jpg"],
+    eyebrow: "New · Merchandise", title: "Wear the tribe.",
+    body: "Kamba Nation T-shirts, hoodies and tracksuits on heavy fabric, or your own design on the same hoodie.",
+    cta: { label: "Shop merch", href: "/merchandise" }, price: `From ${formatKes(merchFrom)}`,
+  },
+  {
+    id: "gifts", tab: "Corporate gifts", kind: "showcase", accent: "#0f5132",
+    background: "radial-gradient(120% 120% at 80% 30%, #ff4766 0%, #c8001f 55%, #7a0013 100%)",
+    images: ["/images/gifts/pp-gs-04.jpg", "/images/gifts/pp-gs-16.jpg", "/images/gifts/pp-gs-07.jpg"],
+    eyebrow: "Year-end gifting", title: "Gifts they keep on the desk.",
+    body: `${gifts.length} branded gifts and executive sets, shopped by budget per person, with your logo in the price.`,
+    cta: { label: "Shop gifts", href: "/corporate-gifts" }, price: `Sets from ${formatKes(giftsFrom)}`,
+  },
+  {
+    id: "diaries", tab: "2027 diaries", kind: "photo", image: productImage({ slug: "branded-2027-diary", group: "stationery" }),
+    eyebrow: "Ready for January", title: "Your 2027 diary, with your logo.",
+    body: "A5, B5 and A4 executive diaries in the colours we have in stock, branded in Nairobi.",
+    cta: { label: "Order diaries", href: "/diaries" }, price: fromLabel("branded-2027-diary"),
+  },
+  {
+    id: "events", tab: "Banners & events", kind: "photo", image: groupImage.banners,
+    eyebrow: "Events and launches", title: "Stand out at the event.",
+    body: "Roll-up banners, backdrops, teardrops and tent cards, printed and delivered before the date.",
+    cta: { label: "Shop banners", href: "/category/banners" }, price: fromLabel("roll-up-banner-printing"),
+  },
+  {
+    id: "web", tab: "Websites", kind: "browser", accent: "#ff0030",
+    background: "radial-gradient(120% 120% at 85% 20%, #2b2f6b 0%, #11132b 65%)",
+    eyebrow: "Digital services", title: "A website that takes M\u2011Pesa.",
+    body: "Business sites and online shops, built, hosted and looked after for you.",
+    cta: { label: "See packages", href: "/web-design" }, price: servicePriceLabel(serviceBySlug("web-design")),
+  },
+];
+
 const standardTurnaround = turnaroundChoices[0].label.replace(/^Standard · /, "");
 
 const finderShortcuts = [
@@ -71,19 +127,8 @@ export default function HomePage() {
       <section className="bg-white py-3 sm:py-6">
         <div className="mx-auto max-w-7xl px-4 sm:px-8 lg:px-12">
           <p className="mb-3 text-[11px] font-black uppercase tracking-[0.2em] text-[#ff0030]">ProPrint · Online printing in Nairobi</p>
-          <div className="relative overflow-hidden rounded-2xl shadow-2xl sm:h-[400px] sm:rounded-[2rem] md:h-[480px] md:rounded-[3rem]">
-            <Image src={groupImage["business-cards"]} alt="Business cards printed by ProPrint in Nairobi" fill priority sizes="100vw" className="object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/55 to-black/30 sm:bg-gradient-to-r sm:from-black/80 sm:via-black/35 sm:to-transparent" />
-            {/* Content sets the height on phones, so long copy never squeezes the button out of the card. */}
-            <div className="relative flex h-full max-w-2xl flex-col justify-end px-5 pb-6 pt-24 text-white sm:justify-center sm:px-10 sm:pb-8 sm:pt-8 md:px-16">
-              <span className="mb-4 w-fit rounded-lg bg-[#ff0030] px-3 py-1.5 text-[11px] font-black uppercase tracking-[0.2em]">Nairobi press</span>
-              <h1 className="font-display text-[2.15rem] font-medium leading-[0.98] tracking-tight sm:text-6xl">Online printing in Kenya, made to order.</h1>
-              <p className="mt-4 max-w-sm text-sm font-medium leading-relaxed text-white/80 sm:text-lg">Business cards, banners, T-shirts and packaging, printed in Nairobi and delivered across Kenya. The price is on the product. You pay by M-Pesa.</p>
-              <Link href="/shop" className="mt-6 inline-flex h-12 w-full shrink-0 items-center justify-center gap-2 rounded-2xl bg-white px-8 text-xs font-black uppercase tracking-widest text-neutral-950 sm:w-fit">
-                Shop now <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-          </div>
+          <h1 className="sr-only">Online printing in Kenya, made to order</h1>
+          <HeroCarousel slides={heroSlides} />
         </div>
       </section>
 
