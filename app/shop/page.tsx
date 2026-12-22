@@ -9,8 +9,8 @@ import { interpretSearch, matchCategories, matchPages, searchProducts } from "@/
 import { whatsappHref } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
-  title: "Printing Products, Corporate Gifts and Prices in Nairobi",
-  description: "Business cards, flyers, banners, apparel, mugs, stickers, signage and corporate gifts. Search or filter by category and price, then order online for Nairobi and all 47 counties.",
+  title: "Printing Products, Gifts and Prices in Nairobi",
+  description: "Business cards, flyers, banners, apparel, stickers and corporate gifts with the price on every product. Order online, delivered across Kenya.",
   alternates: { canonical: "/shop" },
 };
 

@@ -8,6 +8,9 @@ import { FREE_DELIVERY_FROM_KES, formatKes, NAIROBI_DELIVERY_KES, OUTSIDE_NAIROB
 import { whatsappNumber } from "./whatsapp.ts";
 import { services, type ServiceSlug } from "./printshop/services.ts";
 
+// The designed link-preview card; bump the file name when it changes, since WhatsApp caches by URL.
+export const shareImage = "/og/proprint-home-v2.jpg";
+
 export const SITE_URL = "https://www.proinnovationtech.co.ke";
 const BUSINESS_ID = `${SITE_URL}/#business`;
 
@@ -19,16 +22,14 @@ export function absoluteUrl(path: string) {
 }
 
 // Product names often already end in "Printing"; "in Kenya" is added only when the name lacks it.
-export function productSeoTitle(product: Pick<CatalogProduct, "title">) {
-  return /kenya/i.test(product.title) ? product.title.replace(/\s+in\s+Kenya$/i, " in Nairobi, Kenya") : `${product.title} in Nairobi, Kenya`;
-}
+export { productSeoTitle } from "./printshop/seo-title.ts";
 
 export function productSeoDescription(product: CatalogProduct) {
   const offer = shelfOffer(product);
   const price = offer
     ? `From ${formatKes(offer.totalKes)}${offer.quantity > 1 ? ` for ${offer.quantity.toLocaleString("en-KE")} pcs` : ""}.`
     : "Priced per specification.";
-  return `${product.title} in Nairobi. ${price} Order online, pay by M-Pesa, collect in Karen or get delivery across Kenya.`;
+  return `${product.title.replace(/\s*\([^)]*,[^)]*\)/g, "")} in Nairobi. ${price} Order online, pay by M-Pesa, collect in Karen or get delivery across Kenya.`;
 }
 
 export const localBusinessJsonLd = {

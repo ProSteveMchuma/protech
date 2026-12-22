@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareImage } from "@/lib/seo";
 import { NeedFinder } from "@/components/finder/NeedFinder";
 import { isFinderNeed, isFinderWho, recommendKit } from "@/lib/printshop/finder";
 
@@ -12,7 +13,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
     title,
     description,
     alternates: { canonical: "/find" },
-    openGraph: { title: `${title} | ProPrint`, description, url: "/find" },
+    openGraph: { title: `${title} | ProPrint`, description, url: "/find", images: [shareImage] },
   };
 }
 

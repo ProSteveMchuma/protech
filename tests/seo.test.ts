@@ -40,3 +40,13 @@ test("every solution page lists real products and has FAQs", async () => {
     for (const slug of solution.products) assert.ok(productBySlug(slug), `${solution.slug} lists unknown product ${slug}`);
   }
 });
+
+test("product search titles fit Google's title width", async () => {
+  const { productSeoTitle } = await import("../lib/printshop/seo-title.ts");
+  for (const product of products) {
+    const title = `${productSeoTitle(product)} | ProPrint`;
+    // About 65 characters is what Google shows before cutting the title off.
+    assert.ok(title.length <= 70, `${product.slug}: ${title} (${title.length})`);
+    assert.doesNotMatch(title, /\([^)]*,/, `${product.slug} keeps bracketed contents in its search title`);
+  }
+});

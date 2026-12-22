@@ -29,6 +29,7 @@ export function StoreFooter() {
           <h2 className="mb-5 text-xs font-bold uppercase tracking-wider text-white">Buying on ProPrint</h2>
           <ul className="space-y-3 text-sm">
             <li><Link href="/shop" className="text-neutral-400 hover:text-white">All products</Link></li>
+            <li><Link href="/prices" className="text-neutral-400 hover:text-white">Price list</Link></li>
             <li><Link href="/cart" className="text-neutral-400 hover:text-white">Cart</Link></li>
             <li><Link href="/order" className="text-neutral-400 hover:text-white">Checkout</Link></li>
             <li><Link href="/track" className="text-neutral-400 hover:text-white">Track an order</Link></li>

@@ -9,16 +9,16 @@ import { RelatedServices } from "@/components/services/RelatedServices";
 import { formatKes } from "@/lib/printshop/pricing";
 import { printTiers } from "@/lib/printshop/services";
 import { tenderDocuments, tenderServices } from "@/lib/printshop/tenders";
-import { absoluteUrl, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
+import { absoluteUrl, breadcrumbJsonLd, faqJsonLd, shareImage } from "@/lib/seo";
 import { whatsappHref } from "@/lib/whatsapp";
 
-const description = "Tender bid preparation in Kenya: we prepare your bid documents, organise your compliance papers, find matching tenders and print, bind and deliver your bid before the closing date. Fixed quote per tender.";
+const description = "Tender bid preparation in Kenya: bid documents, compliance papers, tender alerts, then your bid printed, bound and delivered before closing.";
 
 export const metadata: Metadata = {
-  title: "Tender Bid Preparation in Kenya | Bid Documents, Printing and Delivery",
+  title: "Tender Bid Preparation and Printing in Kenya",
   description,
   alternates: { canonical: "/tenders" },
-  openGraph: { title: "Tender bid preparation | ProPrint", description, url: "/tenders" },
+  openGraph: { title: "Tender bid preparation | ProPrint", description, url: "/tenders", images: [shareImage] },
   keywords: ["tender preparation Kenya", "bid document preparation Nairobi", "tender documents Kenya", "AGPO tenders", "tender compliance documents", "tender printing and binding"],
 };
 

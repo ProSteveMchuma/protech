@@ -153,7 +153,7 @@ export const solutions: Solution[] = [
     nav: "NGO visibility materials",
     h1: "NGO visibility and IEC materials",
     seoTitle: "NGO Visibility Materials and IEC Printing in Kenya",
-    description: "Programme T-shirts, caps, reflector vests, roll-ups, IEC posters and leaflets, training manuals and certificates for NGOs, delivered to field sites in all 47 counties.",
+    description: "Programme T-shirts, caps, reflector vests, roll-ups, IEC posters, training manuals and certificates for NGOs, delivered to field sites across Kenya.",
     intro: [
       "Programmes need visibility materials that follow donor branding rules and reach field sites on time. ProPrint prints IEC posters and leaflets, training manuals, certificates, roll-ups and branded T-shirts, caps and reflector vests, and delivers to county project sites as well as head office.",
       "Send the specification or the RFQ. We quote in writing, follow your branding guidelines and issue invoices for your finance team.",

@@ -108,6 +108,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
 }
 
 function Slide({ slide, active, first, position }: { slide: HeroSlide; active: boolean; first: boolean; position: string }) {
+  const Heading = first ? "h1" : "h2";
   const dark = slide.kind !== "showcase" || !slide.background?.includes("#fff");
   return (
     <div
@@ -168,10 +169,10 @@ function Slide({ slide, active, first, position }: { slide: HeroSlide; active: b
       )}
 
       <div className={`relative z-10 flex h-full flex-col justify-end px-5 pb-6 sm:max-w-[52%] sm:justify-center sm:px-10 sm:pb-8 md:px-16 ${dark ? "text-white" : "text-neutral-950"}`}>
-        {active && (
-          <>
+        {/* Every slide's words are in the HTML so search engines see each offer and its link; only the active one animates. */}
+        <div key={active ? "on" : "off"} className="contents">
             <span className="hero-rise mb-4 w-fit rounded-lg px-3 py-1.5 text-[11px] font-black uppercase tracking-[0.2em] text-white" style={{ background: slide.accent ?? "#ff0030" }}>{slide.eyebrow}</span>
-            <h2 className="hero-rise font-display text-[2.1rem] font-medium leading-[0.98] tracking-tight sm:text-5xl md:text-6xl" style={{ animationDelay: "80ms" }}>{slide.title}</h2>
+            <Heading className="hero-rise font-display text-[2.1rem] font-medium leading-[0.98] tracking-tight sm:text-5xl md:text-6xl" style={{ animationDelay: "80ms" }}>{slide.title}</Heading>
             <p className={`hero-rise mt-4 max-w-md text-sm font-medium leading-relaxed sm:text-lg ${dark ? "text-white/80" : "text-neutral-700"}`} style={{ animationDelay: "160ms" }}>{slide.body}</p>
             <div className="hero-rise mt-6 flex flex-wrap items-center gap-4" style={{ animationDelay: "240ms" }}>
               <Link href={slide.cta.href} tabIndex={active ? 0 : -1} className={`inline-flex h-12 items-center justify-center gap-2 rounded-2xl px-7 text-xs font-black uppercase tracking-widest ${dark ? "bg-white text-neutral-950" : "bg-neutral-950 text-white"}`}>
@@ -179,8 +180,7 @@ function Slide({ slide, active, first, position }: { slide: HeroSlide; active: b
               </Link>
               {slide.price && <span className={`font-mono text-sm font-bold tabular-nums ${dark ? "text-white" : "text-neutral-950"}`}>{slide.price}</span>}
             </div>
-          </>
-        )}
+        </div>
       </div>
     </div>
   );

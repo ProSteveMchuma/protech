@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { solutions } from "@/lib/printshop/solutions";
-import { breadcrumbJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, shareImage } from "@/lib/seo";
 
 const description = "Printing and branding for Saccos, schools, churches, NGOs, campaigns and companies: AGM kits, house T-shirts, corporate gifts, IEC materials and 2027 calendars.";
 
 export const metadata: Metadata = {
-  title: "Printing and Branding Solutions for Organisations in Kenya",
+  title: "Printing Solutions for Organisations in Kenya",
   description,
   alternates: { canonical: "/solutions" },
-  openGraph: { title: "Printing and Branding Solutions | ProPrint", description, url: "/solutions" },
+  openGraph: { title: "Printing and Branding Solutions | ProPrint", description, url: "/solutions", images: [shareImage] },
 };
 
 export default function SolutionsPage() {

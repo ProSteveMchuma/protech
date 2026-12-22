@@ -30,7 +30,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!group) return { title: "Category" };
   const count = productsInGroup(group.slug).length;
   const cheapest = cheapestLabel(group.slug);
-  const description = `${group.summary} ${count} products${cheapest ? `, ${cheapest}` : ""}. Order online, pay by M-Pesa, delivered across Kenya in about 3 days.`;
+  const full = `${group.summary} ${count} products${cheapest ? `, ${cheapest}` : ""}. Order online, pay by M-Pesa, delivered across Kenya in about 3 days.`;
+  // Google cuts snippets at about 160 characters, so long summaries drop the delivery tail rather than get truncated mid-word.
+  const description = full.length <= 160 ? full : `${group.summary} ${cheapest ? `${cheapest[0].toUpperCase()}${cheapest.slice(1)}` : `${count} products`}, delivered across Kenya.`;
   return {
     title: categorySeo[group.slug].title,
     description,

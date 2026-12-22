@@ -13,10 +13,10 @@ import { RelatedServices } from "@/components/services/RelatedServices";
 import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from "@/lib/seo";
 import { whatsappHref } from "@/lib/whatsapp";
 
-const description = `Website design in Nairobi from ${formatKes(webPackages[0].priceKes)}: landing pages, business websites and online shops with M-Pesa checkout. Domain and hosting included for the first year.`;
+const description = `Website design in Nairobi from ${formatKes(webPackages[0].priceKes)}: landing pages, business websites and online shops with M-Pesa checkout. Hosting included for year one.`;
 
 export const metadata: Metadata = {
-  title: `Website Design in Nairobi, Kenya | From ${formatKes(webPackages[0].priceKes)}`,
+  title: `Website Design in Nairobi from ${formatKes(webPackages[0].priceKes)}`,
   description,
   alternates: { canonical: "/web-design" },
   openGraph: { title: "Website design in Nairobi | ProPrint", description, url: "/web-design" },
