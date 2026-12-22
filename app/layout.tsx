@@ -4,7 +4,6 @@ import { Fraunces, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { AppChrome } from "@/components/store/AppChrome";
 import { ScrollProgress } from "@/components/ScrollProgress";
-import { groupImage } from "@/lib/printshop/images";
 import { JsonLd } from "@/components/JsonLd";
 import { localBusinessJsonLd, SITE_URL, websiteJsonLd } from "@/lib/seo";
 
@@ -15,6 +14,10 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", 
 const shopDescription = "Online printing and branding in Kenya: business cards, flyers, roll-up banners, branded T-shirts, corporate gifts and AGM kits. Ready in about 3 days, pay by M-Pesa, delivered to all 47 counties.";
 
 const homeTitle = "Online Printing and Branding in Nairobi, Kenya | ProPrint";
+
+// A designed card reads far better in WhatsApp link previews than a bare product photo.
+// Bump the file name when it changes: WhatsApp and Facebook cache previews by image URL.
+const shareImage = "/og/proprint-home-v2.jpg";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -28,9 +31,9 @@ export const metadata: Metadata = {
     title: homeTitle,
     description: shopDescription,
     siteName: "ProPrint",
-    images: [{ url: groupImage["business-cards"], alt: "Printed business cards from ProPrint" }],
+    images: [{ url: shareImage, width: 1200, height: 630, alt: "ProPrint: corporate gifts, merch, 2027 diaries and banners, ordered online and paid by M-Pesa" }],
   },
-  twitter: { card: "summary_large_image", title: homeTitle, description: shopDescription, images: [groupImage["business-cards"]] },
+  twitter: { card: "summary_large_image", title: homeTitle, description: shopDescription, images: [shareImage] },
   ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
 };
 
