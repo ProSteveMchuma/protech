@@ -6,6 +6,8 @@ import { ProductCard } from "@/components/store/ProductCard";
 import { groupBySlug, productBySlug, products, productsInGroup } from "@/lib/printshop/catalog";
 import { describe } from "@/lib/printshop/content";
 import { productImage } from "@/lib/printshop/images";
+import { merchBySlug } from "@/lib/printshop/merch";
+import { ProductGallery } from "@/components/store/ProductGallery";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd, faqJsonLd, productFaqs, productJsonLd, productSeoDescription, productSeoTitle } from "@/lib/seo";
 import { FREE_DELIVERY_FROM_KES, formatKes, NAIROBI_DELIVERY_KES, OUTSIDE_NAIROBI_DELIVERY_KES, shelfOffer, shelfPriceLabel } from "@/lib/printshop/pricing";
@@ -45,7 +47,8 @@ export default async function ProductPage({ params, searchParams }: { params: Pr
   const offer = shelfOffer(product);
   const shelfLabel = shelfPriceLabel(product);
   const priceLine = offer ? `${shelfLabel.price} ${shelfLabel.detail}` : "Quoted per specification";
-  const details = describe(product);
+  const merchItem = merchBySlug(product.slug);
+  const details = merchItem ? `${merchItem.description} Sold by ProPrint for ${merchItem.brand}, in sizes S to XXL. ${describe(product)}` : describe(product);
   const faqs = productFaqs(product);
   const structuredData = [
     productJsonLd(product, details),
@@ -67,11 +70,13 @@ export default async function ProductPage({ params, searchParams }: { params: Pr
     <div className="mx-auto max-w-7xl px-4 py-8 pb-28 sm:px-6 md:pb-10 lg:py-10">
       <JsonLd data={structuredData} />
       <div className="grid items-start gap-10 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
-        <Image src={productImage(product)} alt={product.title} width={1200} height={900} priority className={`aspect-[4/3] w-full bg-[#f6f4f1] lg:sticky lg:top-24 ${product.group === "corporate-gifts" ? "object-contain" : "object-cover"}`} />
+        {merchItem ? <ProductGallery images={merchItem.images} alt={product.title} /> : (
+          <Image src={productImage(product)} alt={product.title} width={1200} height={900} priority className={`aspect-[4/3] w-full bg-[#f6f4f1] lg:sticky lg:top-24 ${product.group === "corporate-gifts" ? "object-contain" : "object-cover"}`} />
+        )}
         <div>
           <nav aria-label="Breadcrumb" className="text-sm text-neutral-500">
             <Link href="/shop">Catalogue</Link>
-            {group && <> / <Link href={`/category/${group.slug}`}>{group.label}</Link></>}
+            {group && <> / <Link href={group.slug === "merchandise" ? "/merchandise" : `/category/${group.slug}`}>{group.label}</Link></>}
           </nav>
           <h1 className="mt-3 font-display text-[2rem] font-medium leading-tight tracking-tight sm:text-5xl">{titleMain}</h1>
           {titleDetail && <p className="mt-2 text-sm font-semibold text-neutral-600 sm:text-base">Includes {titleDetail}</p>}

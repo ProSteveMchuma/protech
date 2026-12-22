@@ -44,7 +44,7 @@ const featuredGifts = [productBySlug("branded-2027-diary"), ...featuredGiftCodes
 
 // One row per print category, best known first; gifts have their own rows above.
 const printRails = shopGroups
-  .filter((group) => group.slug !== "corporate-gifts")
+  .filter((group) => group.slug !== "corporate-gifts" && group.slug !== "merchandise")
   .map((group) => ({ ...group, items: productsInGroup(group.slug).slice(0, 10) }))
   .filter((rail) => rail.items.length);
 
@@ -107,7 +107,7 @@ export default function HomePage() {
         <ul className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-5 sm:overflow-visible sm:px-0 lg:grid-cols-10">
           {shopGroups.map((group) => (
             <li key={group.slug} className="w-[22%] shrink-0 snap-start sm:w-auto">
-              <Link href={group.slug === "corporate-gifts" ? "/corporate-gifts" : `/category/${group.slug}`} className="group flex flex-col items-center gap-2 text-center">
+              <Link href={group.slug === "corporate-gifts" ? "/corporate-gifts" : group.slug === "merchandise" ? "/merchandise" : `/category/${group.slug}`} className="group flex flex-col items-center gap-2 text-center">
                 <span className="relative block aspect-square w-full overflow-hidden rounded-2xl border border-neutral-100 bg-[#f8f6f4]">
                   <Image src={groupImage[group.slug]} alt="" fill sizes="120px" className={`transition duration-500 group-hover:scale-105 ${group.slug === "corporate-gifts" ? "object-contain" : "object-cover"}`} />
                 </span>
@@ -133,6 +133,7 @@ export default function HomePage() {
           <div className="mt-4"><BudgetTiles shelves={budgetGiftShelves} /></div>
         </section>
         <ProductRail id="gift-picks" title="Popular corporate gifts" blurb="Executive sets, flasks, power banks and pens for staff and clients." href="/corporate-gifts" products={featuredGifts} total={gifts.length} />
+        <ProductRail id="merch" title="Kamba Nation merch" blurb="T-shirts, hoodies and tracksuits on heavy fabric, or your own design." href="/merchandise" products={productsInGroup("merchandise")} />
 
         {printRails.map((rail) => (
           <ProductRail key={rail.slug} id={rail.slug} title={rail.label} blurb={rail.summary} href={`/category/${rail.slug}`} products={rail.items} />
