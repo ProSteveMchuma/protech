@@ -7,6 +7,7 @@ import { pickup } from "@/lib/config";
 import { formatKes, FREE_DELIVERY_FROM_KES } from "@/lib/printshop/pricing";
 import { servicePriceLabel, services } from "@/lib/printshop/services";
 import { useCart } from "./CartProvider";
+import { FestiveBar, FestiveHat, useFestive } from "./Festive";
 import { SearchBox } from "./SearchBox";
 
 const helpLinks = [
@@ -20,6 +21,7 @@ const helpLinks = [
 
 export function StoreHeader() {
   const cart = useCart();
+  const festive = useFestive();
   const [helpOpen, setHelpOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const helpRef = useRef<HTMLDivElement>(null);
@@ -46,15 +48,20 @@ export function StoreHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-neutral-100 bg-white/90 backdrop-blur-md">
-      <div className="border-b border-neutral-100 bg-[#fff5f6] py-1.5">
-        <p className="px-4 text-center text-[11px] font-medium uppercase tracking-wider text-neutral-700 md:text-xs md:tracking-widest">
-          Free delivery on orders over <span className="font-black text-[#ff0030] underline decoration-red-200 decoration-2">{formatKes(FREE_DELIVERY_FROM_KES)}</span>
-          <span className="hidden md:inline"> — collect free at {pickup.address}</span>
-        </p>
-      </div>
+      {festive ? (
+        <FestiveBar freeDelivery={formatKes(FREE_DELIVERY_FROM_KES)} />
+      ) : (
+        <div className="border-b border-neutral-100 bg-[#fff5f6] py-1.5">
+          <p className="px-4 text-center text-[11px] font-medium uppercase tracking-wider text-neutral-700 md:text-xs md:tracking-widest">
+            Free delivery on orders over <span className="font-black text-[#ff0030] underline decoration-red-200 decoration-2">{formatKes(FREE_DELIVERY_FROM_KES)}</span>
+            <span className="hidden md:inline"> — collect free at {pickup.address}</span>
+          </p>
+        </div>
+      )}
 
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:gap-6 sm:px-8 lg:px-12">
-        <Link href="/" aria-label="ProPrint home" className="shrink-0">
+        <Link href="/" aria-label="ProPrint home" className="relative shrink-0">
+          {festive && <FestiveHat />}
           <Logo tone="shop" size={28} />
         </Link>
 

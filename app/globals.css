@@ -444,3 +444,19 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-rise, .hero-zoom, .hero-float { animation: none; }
 }
+
+/* Christmas theme, on from 1 December to 6 January (lib/season.ts) */
+@keyframes snow-fall {
+  from { transform: translate3d(0, -12px, 0); opacity: 0; }
+  10% { opacity: .9; }
+  to { transform: translate3d(var(--drift, 0), 620px, 0); opacity: .15; }
+}
+@keyframes lights-run { to { background-position: 48px 0; } }
+.festive-lights {
+  background: repeating-linear-gradient(90deg, #ff0030 0 12px, #ffd166 12px 24px, #2fbf71 24px 36px, #ffffff 36px 48px);
+  animation: lights-run 2.4s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .festive-snow { display: none; }
+  .festive-lights { animation: none; }
+}

@@ -66,7 +66,15 @@ const giftsFrom = Math.min(...gifts.filter((gift) => gift.category === "gift-set
 // The homepage leads with what we most want to sell this season, one slide each.
 const heroSlides: HeroSlide[] = [
   {
-    id: "print", tab: "Printing", kind: "photo", image: groupImage["business-cards"],
+    id: "christmas", tab: "Christmas gifts", kind: "showcase", festive: true, accent: "#c8102e",
+    background: "radial-gradient(120% 120% at 80% 25%, #1f6b45 0%, #0d3b2a 55%, #06200f 100%)",
+    images: ["/images/gifts/pp-gs-13.jpg", "/images/gifts/pp-gs-04.jpg", "/images/gifts/pp-gs-06.jpg"],
+    eyebrow: "Merry Christmas", title: "Christmas gifts with your logo.",
+    body: "Boxed executive sets, flasks, mugs and notebooks for staff and clients, branded in Nairobi and delivered across Kenya.",
+    cta: { label: "Shop Christmas gifts", href: "/corporate-gifts/staff-christmas" }, price: `Sets from ${formatKes(giftsFrom)}`,
+  },
+  {
+    id: "print", tab: "Printing", kind: "photo", primary: true, image: groupImage["business-cards"],
     eyebrow: "Nairobi press", title: "Online printing in Kenya, made to order.",
     body: "Business cards, banners, T-shirts and packaging, printed in Nairobi and delivered across Kenya. The price is on the product. You pay by M-Pesa.",
     cta: { label: "Shop now", href: "/shop" }, price: fromLabel("business-cards-printing"),
