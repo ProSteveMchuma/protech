@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { Snowfall, useFestive } from "./Festive";
 
 export type HeroSlide = {
   id: string;
@@ -18,12 +19,18 @@ export type HeroSlide = {
   images?: string[];
   background?: string;
   accent?: string;
+  /** Carries the page h1. */
+  primary?: boolean;
+  /** Shown only while the Christmas theme is on. */
+  festive?: boolean;
 };
 
 const SLIDE_MS = 6500;
 const tilts = ["-7deg", "4deg", "-2deg"];
 
-export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
+export function HeroCarousel({ slides: allSlides }: { slides: HeroSlide[] }) {
+  const festive = useFestive();
+  const slides = festive ? allSlides : allSlides.filter((slide) => !slide.festive);
   const [index, setIndex] = useState(0);
   const [hovered, setHovered] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -65,6 +72,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
           touch.current = null;
         }}
       >
+        {festive && <Snowfall />}
         {slides.map((slide, i) => (
           <Slide key={slide.id} slide={slide} active={i === index} first={i === 0} position={`${i + 1} of ${slides.length}`} />
         ))}
@@ -108,7 +116,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
 }
 
 function Slide({ slide, active, first, position }: { slide: HeroSlide; active: boolean; first: boolean; position: string }) {
-  const Heading = first ? "h1" : "h2";
+  const Heading = slide.primary ? "h1" : "h2";
   const dark = slide.kind !== "showcase" || !slide.background?.includes("#fff");
   return (
     <div

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Fraunces, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { AppChrome } from "@/components/store/AppChrome";
+import { isFestive } from "@/lib/season";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { JsonLd } from "@/components/JsonLd";
 import { localBusinessJsonLd, shareImage, SITE_URL, websiteJsonLd } from "@/lib/seo";
@@ -40,7 +41,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <JsonLd data={[localBusinessJsonLd, websiteJsonLd]} />
         <a href="#main-content" className="skip-link">Skip to content</a>
         <ScrollProgress />
-        <AppChrome>
+        <AppChrome festive={isFestive()}>
           <main id="main-content">{children}</main>
         </AppChrome>
       </body>

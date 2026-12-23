@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { CartDrawer } from "./CartDrawer";
 import { CartProvider } from "./CartProvider";
+import { FestiveProvider } from "./Festive";
 import { StoreFooter } from "./StoreFooter";
 import { StoreHeader } from "./StoreHeader";
 import { StoreTabBar } from "./StoreTabBar";
@@ -13,10 +14,11 @@ import { WhatsAppButton } from "./WhatsAppButton";
 
 const studioPrefixes = ["/tools", "/admin", "/beta", "/feedback", "/legal", "/checkout"];
 
-export function AppChrome({ children }: { children: ReactNode }) {
+export function AppChrome({ children, festive = false }: { children: ReactNode; festive?: boolean }) {
   const pathname = usePathname();
   const studio = studioPrefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
   return (
+    <FestiveProvider initial={festive}>
     <CartProvider>
       {studio ? (
         <>
@@ -38,5 +40,6 @@ export function AppChrome({ children }: { children: ReactNode }) {
         </div>
       )}
     </CartProvider>
+    </FestiveProvider>
   );
 }
