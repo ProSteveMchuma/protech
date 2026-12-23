@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CorporatePackageCard } from "@/components/store/CorporatePackageCard";
 import { bundleItems, bundles } from "@/lib/printshop/content";
-import { defaultSpec, formatKes, quoteProduct } from "@/lib/printshop/pricing";
+import { corporatePackages } from "@/lib/printshop/corporate-packages";
+import { defaultSpec, formatKes, FREE_DELIVERY_FROM_KES, quoteProduct } from "@/lib/printshop/pricing";
 
 export const metadata: Metadata = {
-  title: "Business Printing Packages and Bundles",
-  description: "Printing bundles for Kenyan businesses: stationery, startup kits, branding and event sets. Bundle pricing is 10% under the separate shelf prices.",
+  title: "Corporate Staff Packages and Printing Bundles",
+  description: "Staff welcome kits and Bronze, Silver and Gold staff packages priced per person, plus printing bundles for launches, front desks and events.",
   alternates: { canonical: "/packages" },
 };
 
@@ -21,8 +23,26 @@ function bundlePrice(slugs: string[]) {
 export default function PackagesPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-      <p className="text-xs font-bold uppercase tracking-[.16em] text-[#ff0030]">Bundles</p>
-      <h1 className="mt-2 text-4xl font-black tracking-tight">Business packages</h1>
+      <p className="text-xs font-bold uppercase tracking-[.16em] text-[#ff0030]">Packages</p>
+      <h1 className="mt-2 text-4xl font-black tracking-tight">Corporate and business packages</h1>
+      <p className="mt-3 max-w-2xl text-neutral-600">Branded packages priced per person for your whole team. Every item carries your logo, and the price is exactly what the items cost on their own, so you can swap any piece.</p>
+
+      <section aria-labelledby="tiers-h" className="mt-10">
+        <h2 id="tiers-h" className="text-2xl font-black tracking-tight">Staff packages: Bronze, Silver and Gold</h2>
+        <div className="mt-5 grid gap-5 md:grid-cols-3">
+          {corporatePackages.filter((pkg) => pkg.family === "tier").map((pkg) => <CorporatePackageCard key={pkg.slug} pkg={pkg} />)}
+        </div>
+      </section>
+
+      <section aria-labelledby="kits-h" className="mt-12">
+        <h2 id="kits-h" className="text-2xl font-black tracking-tight">Staff kits</h2>
+        <div className="mt-5 grid gap-5 md:grid-cols-2">
+          {corporatePackages.filter((pkg) => pkg.family === "kit").map((pkg) => <CorporatePackageCard key={pkg.slug} pkg={pkg} />)}
+        </div>
+        <p className="mt-3 text-xs text-neutral-500">Shirts get cheaper per piece as the team grows; other items have one price per piece. Hoodies are priced at S or M; L to XXL cost a little more. Delivery is free on orders over {formatKes(FREE_DELIVERY_FROM_KES)}.</p>
+      </section>
+
+      <h2 className="mt-14 text-2xl font-black tracking-tight">Printing bundles</h2>
       <p className="mt-3 max-w-2xl text-neutral-600">Curated sets for a launch, a front desk or an exhibition. Each package is priced at 10% under ordering the same pieces separately. Adjust quantities on the product pages, or ask for a custom mix.</p>
       <div className="mt-8 grid gap-4 md:grid-cols-2">
         {bundles.map((bundle) => {

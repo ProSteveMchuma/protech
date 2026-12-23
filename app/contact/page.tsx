@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ContactForm } from "@/components/store/ContactForm";
 import { business } from "@/lib/config";
 import { productBySlug } from "@/lib/printshop/catalog";
+import { packageBySlug } from "@/lib/printshop/corporate-packages";
 import { whatsappDisplay, whatsappHref } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
@@ -12,7 +13,9 @@ export const metadata: Metadata = {
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ product?: string }> }) {
   const query = await searchParams;
-  const product = query.product ? productBySlug(query.product) : undefined;
+  // Corporate packages link here too; name them properly rather than showing the slug.
+  const pkg = query.product ? packageBySlug(query.product) : undefined;
+  const product = query.product ? productBySlug(query.product) ?? (pkg ? { title: pkg.name } : undefined) : undefined;
   const subject = product ? `Quote for ${product.title}` : query.product ? `Quote for ${query.product}` : "Printing quote";
   return (
     <div className="mx-auto grid max-w-5xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[.8fr_1.2fr]">
